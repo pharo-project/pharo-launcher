@@ -262,20 +262,32 @@ PhLImagesPresenter >> defaultKeyboardFocus [
 { #category : 'layout' }
 PhLImagesPresenter >> defaultLayout [
 
-	| listAndPanel |
-	listAndPanel := SpPanedLayout newTopToBottom
-		positionOfSlider: (self isCompactMode
-			ifTrue: [ self initialExtent y - self compactDescriptionPanelHeight ]
-			ifFalse: [ 50 percent ]);
-		add: imageTable;
-		add: descriptionPanel;
-		yourself.
 	^ SpBoxLayout newTopToBottom
 		  borderWidth: 5;
 		  spacing: 5;
 		  add: toolbar expand: false;
 		  add: imageFilter expand: false;
-		  add: listAndPanel;
+		  add: self listAndDescriptionLayout;
+		  yourself
+]
+
+{ #category : 'layout' }
+PhLImagesPresenter >> listAndDescriptionLayout [
+	"In compact mode, the description panel keeps the same small height whatever the window size, so there is no slider: a paned layout can only place its slider from the top."
+
+	self isCompactMode ifTrue: [
+		^ SpBoxLayout newTopToBottom
+			  spacing: 5;
+			  add: imageTable;
+			  add: descriptionPanel withConstraints: [ :constraints |
+				  constraints
+					  height: self compactDescriptionPanelHeight;
+					  expand: false ];
+			  yourself ].
+	^ SpPanedLayout newTopToBottom
+		  positionOfSlider: 50 percent;
+		  add: imageTable;
+		  add: descriptionPanel;
 		  yourself
 ]
 

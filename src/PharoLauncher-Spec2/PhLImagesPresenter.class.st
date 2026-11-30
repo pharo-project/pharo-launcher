@@ -273,13 +273,17 @@ PhLImagesPresenter >> defaultLayout [
 
 { #category : 'layout' }
 PhLImagesPresenter >> listAndDescriptionLayout [
-	"In compact mode, the description panel keeps the same small height whatever the window size, so there is no slider: a paned layout can only place its slider from the top."
+	"In compact mode, the description panel keeps the same small height whatever the window size, so there is no slider: a paned layout can only place its slider from the top.
+	The fixed height is set on a box wrapping the description panel: Spec fixes a height with the cell size of the morph, which also applies to the panels inside the description panel and pushes its status bar out of view."
 
 	self isCompactMode ifTrue: [
 		^ SpBoxLayout newTopToBottom
 			  spacing: 5;
 			  add: imageTable;
-			  add: descriptionPanel withConstraints: [ :constraints |
+			  add: (SpBoxLayout newTopToBottom
+					   add: descriptionPanel;
+					   yourself)
+			  withConstraints: [ :constraints |
 				  constraints
 					  height: self compactDescriptionPanelHeight;
 					  expand: false ];

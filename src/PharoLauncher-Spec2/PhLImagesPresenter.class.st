@@ -266,7 +266,7 @@ PhLImagesPresenter >> defaultLayout [
 	listAndPanel := SpPanedLayout newTopToBottom
 		positionOfSlider: (self isCompactMode
 			ifTrue: [ self initialExtent y - self compactDescriptionPanelHeight ]
-			ifFalse: [ self initialExtent y * 50 percent ]);
+			ifFalse: [ 50 percent ]);
 		add: imageTable;
 		add: descriptionPanel;
 		yourself.

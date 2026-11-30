@@ -36,6 +36,26 @@ PhLTemplatesPresenterTest >> testCanCreateImageIfOneTemplateSelected [
 ]
 
 { #category : 'tests' }
+PhLTemplatesPresenterTest >> testCanCreateImageAfterNameNotAvailable [
+	| template openAlerts |
+	template := presenter createLocalTemplateNamed: 'Foo'.
+	presenter
+		selectCategory: 1;
+		selectTemplateNamed: 'Foo'.
+	presenter imageRepository extractTemplate: template to: presenter imageName.
+	openAlerts := SpModalWindowPresenter allInstances select: #isOpen.
+	SpWindowForceOpenNonModal during: [ presenter clickOnCreateButton ]. "name already taken"
+	((SpModalWindowPresenter allInstances select: #isOpen) copyWithoutAll: openAlerts) do: #close.
+
+	presenter imageRepository deleteImageNamed: presenter imageName.
+	presenter imageName: 'another name'.
+	self assert: presenter createButtonEnabled.
+	presenter clickOnCreateButton.
+
+	self assert: (presenter imageRepository hasImageNamed: presenter imageName)
+]
+
+{ #category : 'tests' }
 PhLTemplatesPresenterTest >> testCannotCreateImageIfNoTemplateSelected [
 	presenter imageName: 'foo'.
 	

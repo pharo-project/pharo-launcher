@@ -74,9 +74,12 @@ PhLImageCreationPresenter >> createImageWithCommand: createCommand [
 	[ createCommand execute.
 		self application newImageCreated.
 		self close ] 
-	on: PhLNameNotAvailableError 
-	do: [ 
-		self newInformation 
+	on: PhLNameNotAvailableError
+	do: [
+		self refreshReservedImageNames.
+		isNameValid := nil. "force the name check to update the create button"
+		self checkNewName: self imageName.
+		self newInformation
 			message: 'An image with the same name already exists! Please choose a new one.';
 			beAlert;
 			inform ] 
@@ -88,7 +91,7 @@ PhLImageCreationPresenter >> creatingWhile: aBlock [
 	creating ifTrue: [ ^ self ].
 	creating := true.
 	createButton enabled: false.
-	aBlock value
+	aBlock ensure: [ creating := false ]
 ]
 
 { #category : 'layout' }
@@ -162,7 +165,7 @@ PhLImageCreationPresenter >> initialize [
 
 	creating := false.
 	super initialize.
-	reservedImagesNamesCache := self application imageRepository imageNames collect: #asLowercase
+	self refreshReservedImageNames
 ]
 
 { #category : 'initialization' }
@@ -225,6 +228,12 @@ PhLImageCreationPresenter >> openScriptPresenter [
 		  whenScriptListChanged: [ self refreshInitializationScriptList ];
 		  openModal;
 		yourself
+]
+
+{ #category : 'refreshing' }
+PhLImageCreationPresenter >> refreshReservedImageNames [
+
+	reservedImagesNamesCache := self application imageRepository imageNames collect: #asLowercase
 ]
 
 { #category : 'refreshing' }

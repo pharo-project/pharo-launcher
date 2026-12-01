@@ -4,10 +4,12 @@ In order to launch Pharo images, Pharo Launcher needs some information. The most
 
 With this information, Pharo Launcher generates a *Default* launch configuration that will be used to launch the image.
 
+The launch configuration of the selected image is shown in the **Configuration** drop list of the image details panel, below the images list.
+
 ![Launch configuration drop list](images/launch-configuration-toolbar.png)
 
 You could want to customize this Default configuration or create additional ones, by example, to use another VM (e.g. headless VM), or to give extra arguments to the virtual machine and / or to the image.
-That's why, if you select the *Edit configurations ...* entry in the Launch configuration drop list (in the toolbar), Pharo Launcher will open a new window with the Launch configuration editor.
+That's why, if you click on the edit button at the right of the **Configuration** drop list (or select *Edit launch configurations* in the contextual menu of the image), Pharo Launcher will open a new window with the Launch configuration editor.
 
 ![Launch configuration drop list](images/launch-configuration-editor.png)
 
@@ -18,4 +20,6 @@ From this editor, you can:
 * add/remove arguments to the Virtual Machine,
 * add/remove arguments to the image.
 
-Clicking an **Save & select** will close the editor and select the edited Launch configuration in the Pharo Launcher toolbar, the ready to be launched.
+Clicking on **Apply** saves your changes. Clicking on **Save & select** saves them, closes the editor and selects the edited Launch configuration for the image, ready to be launched.
+
+To launch images from a shell and get the environment variables of your shell startup files, enable the *Launch image from a login shell* [setting](../settings).

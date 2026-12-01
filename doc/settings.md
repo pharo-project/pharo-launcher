@@ -36,7 +36,11 @@ Use this option only if you know what you are doing!
 ## Appearance
 Choose the **light** or the **dark** theme of Pharo Launcher by clicking on its picture.
 
+![Pharo Launcher appearance settings](images/settings-appearance.png)
+
 ## Network
+![Pharo Launcher network settings](images/settings-network.png)
+
 * Use HTTP Proxy: If enabled, then you will be able to set the proxy server and port. If disabled, then no HTTP proxy is used.
 * HTTP Proxy server and HTTP Proxy port: The HTTP proxy to use (e.g. `proxy.mycompany.org` and `8080`).
 * Exceptions: Domains that must not go through the proxy, separated by `;`.

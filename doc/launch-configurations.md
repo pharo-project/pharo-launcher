@@ -6,7 +6,7 @@ With this information, Pharo Launcher generates a *Default* launch configuration
 
 The launch configuration of the selected image is shown in the **Configuration** drop list of the image details panel, below the images list.
 
-![Launch configuration drop list](images/launch-configuration-toolbar.png)
+![Launch configuration drop list in the image details panel](images/image-description.png)
 
 You could want to customize this Default configuration or create additional ones, by example, to use another VM (e.g. headless VM), or to give extra arguments to the virtual machine and / or to the image.
 That's why, if you click on the edit button at the right of the **Configuration** drop list (or select *Edit launch configurations* in the contextual menu of the image), Pharo Launcher will open a new window with the Launch configuration editor.

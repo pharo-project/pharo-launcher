@@ -107,40 +107,65 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <p><img alt="Screenshot of Pharo Launcher taskbar" src="../images/taskbar.png" /></p>
-<h1 id="global-commands">Global Commands</h1>
-<p><img alt="VM command" src="../images/vm-command.png" /> Open a window to list and manage Pharo Virtual Machines that can be used by Pharo Launcher. More information in the <a href="../manage-vms">Manage vms section</a>.</p>
-<p><img alt="Settings command" src="../images/settings-command.png" /> Open Pharo Launcher Settings window. More information on the various settings in the <a href="../settings">Settings section</a>.</p>
-<p><img alt="About command" src="../images/about-command.png" /> Open a dialog with information about the current Pharo Launcher version. When a newer version of Pharo Launcher is published, a red badge is shown on this button, and the dialog has a link to download it (see the setting <em>Check for Pharo Launcher update?</em>).</p>
-<p><img alt="Quit command" src="../images/quit-command.png" /> Exit Pharo Launcher.</p>
-<h1 id="image-commands">Image Commands</h1>
-<p><img alt="New image command" src="../images/new-command.png" /> Create a new Pharo image.</p>
-<p><img alt="Launch command" src="../images/launch-command.png" /> Launch the selected Pharo image with the selected launch configuration.</p>
-<p><img alt="Basic launch command" src="../images/basic-launch-command.png" /> Launch the selected Pharo image with the selected launch configuration <strong>without global settings</strong> (e.g. settings loaded for all you Pharo image or by Pharo image version).</p>
-<p><img alt="Launch image from disk command" src="../images/launch-from-disk-command.png" /> Launch an image from anywhere on the file system.</p>
-<p><img alt="Import image command" src="../images/import-command.png" /> Import an image from the file system. A pop-up will ask you if you want to import the whole image parent folder or just the image file and associated files (changes, sources, etc.).</p>
-<p><img alt="Refresh image command" src="../images/refresh-command.png" /> Refresh the list of images by scanning again the image repository.</p>
-<p><img alt="Show image command" src="../images/show-command.png" /> Open a system file browser on the selected image file.</p>
-<p><img alt="Delete image command" src="../images/delete-command.png" /> Delete the currently selected image.</p>
-<p><img alt="Image contextal menu commands" src="../images/image-contextual-menu-commands.png" /> Additional commands available through the contextual menu: </p>
+                <p><img alt="Screenshot of Pharo Launcher toolbar" src="../images/taskbar.png" /></p>
+<h1 id="toolbar">Toolbar</h1>
+<p>The toolbar of the main window has two groups of buttons.</p>
+<p>On the left, commands to add images:</p>
 <ul>
-<li>Rename an image</li>
-<li>Copy the full path name of the selected image to the clipboard</li>
-<li>Copy the launch command used to by Pharo Launcher to launch the selected launch configuration (and image) to the clipboard.</li>
-<li>Create a template from the currently selected image. Template will become available in the <strong>Templates</strong> category.</li>
-<li>Create a template from the currently selected image and delete the image. Template will become available in the <strong>Templates</strong> category.</li>
+<li><strong>New</strong>: create a new Pharo image from a template. More information in <a href="../create-images">Create images</a>.</li>
+<li><strong>Import</strong>: import an image from the file system. A pop-up will ask you if you want to import the whole image parent folder or just the image file and associated files (changes, sources, etc.).</li>
+<li><strong>From disk</strong>: launch an image from anywhere on the file system.</li>
+<li><strong>Refresh</strong>: refresh the list of images by scanning again the image repository.</li>
 </ul>
-<h1 id="template-commands">Template Commands</h1>
-<p><img alt="Template contextal menu commands" src="../images/template-commands.png" /> Template commands are available through the contextual menu: </p>
+<p>On the right, global commands:</p>
+<ul>
+<li><strong>VMs</strong>: open a window to list and manage the Pharo Virtual Machines that can be used by Pharo Launcher. More information in the <a href="../manage-vms">Manage vms section</a>.</li>
+<li><strong>Settings</strong>: open the Pharo Launcher Settings window. More information on the various settings in the <a href="../settings">Settings section</a>.</li>
+<li><strong>About</strong>: open a dialog with information about the current Pharo Launcher version. When a newer version of Pharo Launcher is published, a red badge is shown on this button, and the dialog has a link to download it (see the setting <em>Check for Pharo Launcher update?</em>).</li>
+<li><strong>Quit</strong>: exit Pharo Launcher.</li>
+</ul>
+<p>You can also import an image by dropping its folder on the Pharo Launcher window.</p>
+<h1 id="images-list">Images list</h1>
+<p>The main window lists your images with their name, architecture, Pharo version and last modification. Type in the filter field above the list to only show the images whose name matches.
+The color of the last modification helps to find recent images: teal for less than 3 days, green for less than a week, orange for less than a month, grey for older images.</p>
+<h1 id="image-commands">Image commands</h1>
+<p>The panel below the list shows the selected image.
+<img alt="Image details panel" src="../images/image-description.png" /></p>
+<p>At its top:</p>
+<ul>
+<li><strong>Delete</strong>: delete the selected image.</li>
+<li><strong>Show in folder</strong>: open a system file browser on the selected image file.</li>
+<li><strong>Launch</strong>: launch the selected image with the selected launch configuration.</li>
+</ul>
+<p>Below, you can edit the description of the image, choose its launch configuration (see <a href="../launch-configurations">Launch configurations</a>) and its initialization script (see <a href="../create-images#image-initialization-script">Image initialization script</a>). The panel also shows the template the image was created from and its location.</p>
+<p><img alt="Image contextual menu commands" src="../images/image-contextual-menu-commands.png" /> Right-click an image to get all image commands:</p>
+<ul>
+<li><strong>Launch</strong>: launch the selected image with the selected launch configuration.</li>
+<li><strong>Launch without settings</strong>: launch the selected image with the selected launch configuration <strong>without global settings</strong> (e.g. settings loaded for all your Pharo images or by Pharo image version).</li>
+<li><strong>Edit launch configurations</strong>: open the <a href="../launch-configurations">Launch configuration</a> editor.</li>
+<li><strong>Rename</strong>: rename the image and move its files accordingly.</li>
+<li><strong>Copy image</strong>: copy the image to a new name.</li>
+<li><strong>Show in folder</strong>: open a system file browser on the image file.</li>
+<li><strong>Copy pathname</strong>: copy the full path of the image file to the clipboard.</li>
+<li><strong>Copy launch command</strong>: copy the command used by Pharo Launcher to launch the image with the selected launch configuration to the clipboard.</li>
+<li><strong>Create Template</strong>: create a template from the image. The template will become available in the <strong>Templates</strong> category.</li>
+<li><strong>Create Template and delete image</strong>: same as above, then delete the image.</li>
+<li><strong>Recreate</strong>: delete the image and create it again from a fresh download of its template. The name of the image is kept.</li>
+<li><strong>Delete</strong>: delete the image.</li>
+</ul>
+<h1 id="template-commands">Template commands</h1>
+<p><img alt="Template contextual menu commands" src="../images/template-commands.png" /> Template commands are available through the contextual menu of the templates list, in the image creation window:</p>
 <ul>
 <li>you can rename a template</li>
 <li>or delete a template from the local cache.</li>
 </ul>
-<h1 id="virtual-machine-commands">Virtual Machine Commands</h1>
-<p><img alt="Update vm command" src="../images/refresh-command.png" /> Will update the selected virtual machines by fetching them again from their known location.</p>
-<p><img alt="Show vm command" src="../images/show-command.png" /> Open a system file browser on the selected Pharo Virtual Machine.</p>
-<p><img alt="Delete vm command" src="../images/delete-command.png" /> Delete the currently selected Pharo Virtual Machine.</p>
-<p><img alt="Private vm command" src="../images/vm-private-toggle-command.png" /> Toggle button used to select either Virtual Machines used to run Pharo image, or Virtual Machines used to determine Pharo version of an image (based on the image format number).</p>
+<h1 id="virtual-machine-commands">Virtual Machine commands</h1>
+<p>In the <a href="../manage-vms">Virtual Machine manager</a>, the toolbar and the contextual menu of the list give:</p>
+<ul>
+<li><strong>Update</strong>: update the selected virtual machines by fetching them again from their known location.</li>
+<li><strong>Show in Folder</strong> (contextual menu): open a system file browser on the selected virtual machine. You can also click its location in the details panel.</li>
+<li><strong>Delete</strong>: delete the selected virtual machines.</li>
+</ul>
               
             </div>
           </div><footer>

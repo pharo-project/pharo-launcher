@@ -108,9 +108,10 @@
                 <p>In order to launch Pharo images, Pharo Launcher needs some information. The most important one is: <strong>Which VM to use?</strong> Pharo Launcher can solve this problem for you by using the recommended VM for the Pharo version of the image to launch.</p>
 <p><em>Example: For a Pharo 8.0, 64-bit image, Pharo Launcher will use the stable 64-bit virtual machine of Pharo 8.</em></p>
 <p>With this information, Pharo Launcher generates a <em>Default</em> launch configuration that will be used to launch the image.</p>
-<p><img alt="Launch configuration drop list" src="../images/launch-configuration-toolbar.png" /></p>
+<p>The launch configuration of the selected image is shown in the <strong>Configuration</strong> drop list of the image details panel, below the images list.</p>
+<p><img alt="Launch configuration drop list in the image details panel" src="../images/image-description.png" /></p>
 <p>You could want to customize this Default configuration or create additional ones, by example, to use another VM (e.g. headless VM), or to give extra arguments to the virtual machine and / or to the image.
-That's why, if you select the <em>Edit configurations ...</em> entry in the Launch configuration drop list (in the toolbar), Pharo Launcher will open a new window with the Launch configuration editor.</p>
+That's why, if you click on the edit button at the right of the <strong>Configuration</strong> drop list (or select <em>Edit launch configurations</em> in the contextual menu of the image), Pharo Launcher will open a new window with the Launch configuration editor.</p>
 <p><img alt="Launch configuration drop list" src="../images/launch-configuration-editor.png" /></p>
 <p>From this editor, you can:</p>
 <ul>
@@ -119,7 +120,8 @@ That's why, if you select the <em>Edit configurations ...</em> entry in the Laun
 <li>add/remove arguments to the Virtual Machine,</li>
 <li>add/remove arguments to the image.</li>
 </ul>
-<p>Clicking an <strong>Save &amp; select</strong> will close the editor and select the edited Launch configuration in the Pharo Launcher toolbar, the ready to be launched.</p>
+<p>Clicking on <strong>Apply</strong> saves your changes. Clicking on <strong>Save &amp; select</strong> saves them, closes the editor and selects the edited Launch configuration for the image, ready to be launched.</p>
+<p>To launch images from a shell and get the environment variables of your shell startup files, enable the <em>Launch image from a login shell</em> <a href="../settings">setting</a>.</p>
               
             </div>
           </div><footer>

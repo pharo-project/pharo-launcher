@@ -76,6 +76,14 @@
               <ul class="current">
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">Settings</a>
     <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#updates-and-templates">Updates and templates</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#launch">Launch</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#locations">Locations</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#reset">Reset</a>
+    </li>
     </ul>
                 </li>
               </ul>
@@ -107,36 +115,49 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <p>Pharo Launcher comes with a few settings you can customize.</p>
-<p><strong>WARNING: Settings are only persisted by clicking on the "Store settings" button!</strong> If you do not click on "Store settings", settings changes will only apply for the current Pharo Launcher session (i.e. until you quit Pharo Launcher).</p>
+                <p>Pharo Launcher comes with a few settings you can customize. Open them with the <strong>Settings</strong> button of the main toolbar.</p>
+<p>Settings are saved as soon as you change them, in the <code>pharo-launcher/settings.ston</code> file of your preferences folder (e.g. <code>~/Library/Preferences/pharo-launcher</code> on macOS, <code>~/.config/pharo-launcher</code> on Linux, <code>%APPDATA%\pharo-launcher</code> on Windows). They are used again the next time you open Pharo Launcher.</p>
+<p>The settings window has three tabs: <strong>General</strong>, <strong>Appearance</strong> and <strong>Network</strong>.</p>
 <p><img alt="Pharo Launcher settings" src="../images/pharo-launcher-settings-browser.png" /></p>
-<h2 id="network">Network</h2>
+<h2 id="general">General</h2>
+<h3 id="updates-and-templates">Updates and templates</h3>
 <ul>
-<li>Use HTTP proxy ? If checked then the you will be able to set a port number and a server name. If unchecked, then no http proxy is used.</li>
-</ul>
-<h2 id="behavior">Behavior</h2>
-<ul>
-<li>Templates cleared at startup: When enabled, Launcher startup clears the Templates List. When disabled, Launcher startup retains the Templates List from last run.</li>
-<li>Quit on Launch: When enabled, Pharo Launcher quits when an image is launched. When disabled, Pharo Launcher stays alive when an image is launched.</li>
-<li>Warn on architecture mismatch? Get a warning when trying to launch an image with a different architecture than the Launcher (i.e. trying to launch a 32-bit image from Pharo Launcher 64-bit).</li>
 <li>Check for Pharo Launcher update? Check regularly (each day) if a newer version of Pharo Launcher is published (needs internet access). When one is, a red badge is shown on the About button, and the About dialog has a link to download it. A development version of Pharo Launcher is never checked.</li>
-<li>Check for template sources update? Check regularly (each day) if Pharo Launcher Template official sources has an update available (needs internet access)</li>
+<li>Check for template sources update? Check regularly (each day) if Pharo Launcher Template official sources has an update available (needs internet access). When one is, Pharo Launcher asks you whether to update the list of templates.</li>
 <li>Check for virtual machines update? Check regularly (each day) if an update is available for the installed virtual machines (needs internet access). When disabled, the server is not asked, and the status of virtual machines is the one of the last check.</li>
+<li>Templates cleared at startup: When enabled, Launcher startup clears the Templates List. When disabled, Launcher startup retains the Templates List from last run.</li>
+<li><strong>Force template sources update</strong> button: download the official list of templates now, without waiting for the daily check.</li>
 </ul>
-<h2 id="paths">Paths</h2>
+<h3 id="launch">Launch</h3>
 <ul>
-<li>Location of the template sources file: Path to the directory that will contain Pharo Launcher template sources file.</li>
-<li>Template sources URL: URL for downloading the template list.</li>
-<li>Location of image initialization scripts: A directory where all your Pharo images initialization scripts will be saved (executed once at image creation).</li>
-<li>Location of images: A directory where all your Pharo images will be saved and launched.</li>
-<li>Virtual Machines directory: Path to the directory containing all the VMs to launch your Pharo images.</li>
+<li>Quit On Launch: When enabled, Pharo Launcher quits when an image is launched. When disabled, Pharo Launcher stays alive when an image is launched.</li>
+<li>Launch image from a login shell: When enabled, Pharo Launcher starts a shell and launches the image from it, so that the image gets the environment variables defined in your shell startup files.</li>
+<li>Warn on image architecture mismatch? Get a warning when trying to launch an image with a different architecture than the Launcher (i.e. trying to launch a 32-bit image from Pharo Launcher 64-bit).</li>
 </ul>
-<p>WARNING: You must have the read/write rights on folders.The path might need to escape some whitespace characters.</p>
-<h2 id="danger-zone">Danger zone</h2>
-<p>Use these options only if you know what you are doing!</p>
+<h3 id="locations">Locations</h3>
 <ul>
-<li>Enable development environment: closes Pharo Launcher UI and restore Pharo IDE for development purposes.</li>
+<li>Template sources Url: URL for downloading the template list.</li>
+<li>Location of template sources file: Path to the directory that will contain Pharo Launcher template sources file.</li>
+<li>Location of your images: A directory where all your Pharo images will be saved and launched.</li>
+<li>Location of your image initialization scripts: A directory where all your Pharo images initialization scripts will be saved (executed once at image creation).</li>
+<li>VMs Directory: Path to the directory containing all the VMs to launch your Pharo images.</li>
+</ul>
+<p>WARNING: You must have the read/write rights on folders. The path might need to escape some whitespace characters.</p>
+<h3 id="reset">Reset</h3>
+<p>Use this option only if you know what you are doing!</p>
+<ul>
 <li>Hard reset persistent state: One-shot action. Will put nil in all class variables of Pharo Launcher packages and restart the UI.</li>
+</ul>
+<h2 id="appearance">Appearance</h2>
+<p>Choose the <strong>light</strong> or the <strong>dark</strong> theme of Pharo Launcher by clicking on its picture.</p>
+<p><img alt="Pharo Launcher appearance settings" src="../images/settings-appearance.png" /></p>
+<h2 id="network">Network</h2>
+<p><img alt="Pharo Launcher network settings" src="../images/settings-network.png" /></p>
+<ul>
+<li>Use HTTP Proxy: If enabled, then you will be able to set the proxy server and port. If disabled, then no HTTP proxy is used.</li>
+<li>HTTP Proxy server and HTTP Proxy port: The HTTP proxy to use (e.g. <code>proxy.mycompany.org</code> and <code>8080</code>).</li>
+<li>Exceptions: Domains that must not go through the proxy, separated by <code>;</code>.</li>
+<li>HTTP Proxy username and HTTP Proxy password: Credentials sent to the proxy if it requires an authentication.</li>
 </ul>
               
             </div>

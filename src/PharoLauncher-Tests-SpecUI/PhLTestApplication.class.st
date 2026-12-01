@@ -8,7 +8,9 @@ Class {
 	#instVars : [
 		'requestAnswer',
 		'requestAttributes',
-		'text'
+		'text',
+		'templateSourcesUpdateRequests',
+		'whileAskingTemplateSourcesUpdate'
 	],
 	#category : 'PharoLauncher-Tests-SpecUI',
 	#package : 'PharoLauncher-Tests-SpecUI'
@@ -137,7 +139,23 @@ PhLTestApplication >> scriptsDirectory [
 
 { #category : 'asserting' }
 PhLTestApplication >> shouldUpdateTemplateSources [
+	"Evaluate the block given with #whileAskingTemplateSourcesUpdateDo: once, as if it happened while the user is asked"
+
+	templateSourcesUpdateRequests := self templateSourcesUpdateRequests + 1.
+	whileAskingTemplateSourcesUpdate ifNotNil: [ :block |
+		whileAskingTemplateSourcesUpdate := nil.
+		block value ].
 	^ false
+]
+
+{ #category : 'accessing' }
+PhLTestApplication >> templateSourcesUpdateRequests [
+	^ templateSourcesUpdateRequests ifNil: [ 0 ]
+]
+
+{ #category : 'configuring' }
+PhLTestApplication >> whileAskingTemplateSourcesUpdateDo: aBlock [
+	whileAskingTemplateSourcesUpdate := aBlock
 ]
 
 { #category : 'ui' }

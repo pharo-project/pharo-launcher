@@ -57,6 +57,19 @@ PharoLauncherApplicationTest >> temporaryFolderNamed: aName containing: aFileNam
 ]
 
 { #category : 'tests' }
+PharoLauncherApplicationTest >> testTemplateSourcesUpdateIsNotAskedAgainWhileAsking [
+	"The update checker runs again after 24 hours, even if the user did not answer yet"
+
+	| testApplication |
+	testApplication := PhLTestApplication new.
+	testApplication whileAskingTemplateSourcesUpdateDo: [ testApplication sourcesFileUpdateAvailable ].
+
+	testApplication sourcesFileUpdateAvailable.
+
+	self assert: testApplication templateSourcesUpdateRequests equals: 1
+]
+
+{ #category : 'tests' }
 PharoLauncherApplicationTest >> testApplicationIsSubscribedToAnnouncers [
 
 	self assert: (PhLTemplateSourcesAnnouncer default hasSubscriber: application)

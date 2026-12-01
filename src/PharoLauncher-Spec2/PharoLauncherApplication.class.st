@@ -14,7 +14,8 @@ Class {
 		'openAsWorld',
 		'standalone',
 		'vmUpdateChecker',
-		'launcherUpdateChecker'
+		'launcherUpdateChecker',
+		'isAskingTemplateSourcesUpdate'
 	],
 	#classVars : [
 		'Default',
@@ -612,10 +613,20 @@ PharoLauncherApplication >> showError: anError [
 ]
 
 { #category : 'events' }
-PharoLauncherApplication >> sourcesFileUpdateAvailable [
+PharoLauncherApplication >> isAskingTemplateSourcesUpdate [
 
-	self shouldUpdateTemplateSources ifFalse: [ ^ self ].
-	
+	^ isAskingTemplateSourcesUpdate ifNil: [ false ]
+]
+
+{ #category : 'events' }
+PharoLauncherApplication >> sourcesFileUpdateAvailable [
+	"The update checker runs again after 24 hours: do not ask again while the user did not answer yet"
+
+	self isAskingTemplateSourcesUpdate ifTrue: [ ^ self ].
+	isAskingTemplateSourcesUpdate := true.
+	[ self shouldUpdateTemplateSources ifFalse: [ ^ self ] ]
+		ensure: [ isAskingTemplateSourcesUpdate := false ].
+
 	PhLPharoTemplateSources fromFile updateSourcesFile.
 	self resetTemplateRepository
 ]

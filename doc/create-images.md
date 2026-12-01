@@ -62,5 +62,5 @@ Metacello new
 	load
 ```
 
-If you need to execute the initialization script again at image launch, select the image in the list of images and then click on the checkbox **Initialization script**. The script will be executed at next image launch and then disabled.
+If you need to execute an initialization script again at image launch, select the image in the list of images, then select the script in the **Initialization script** drop list of the image details panel. The script will be executed at next image launch and then disabled.
 ![Initialization script editor](images/image-description.png){: style="border:1px solid black;"}

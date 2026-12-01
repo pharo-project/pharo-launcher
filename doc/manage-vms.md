@@ -19,12 +19,3 @@ When updates are available, a red badge with their number is shown on the **VMs*
 Open the Virtual Machine manager: the virtual machines to update are selected. Click on the **update** button to download and install them.
 Selected virtual machines already up to date are skipped, and a non-available virtual machine is downloaded.
 A virtual machine that cannot be updated (e.g. on Windows, when an image is running on it) is left as it was, and reported. Close the images running on a virtual machine before updating it.
-
-## Private virtual machines
-
-A click on the private button will toggle the view between:
-
-* the list of VMs used by Pharo Launcher to launch Pharo images,
-* the list of VMs used by Pharo Launcher to determine the Pharo version of images (indeed, we must run the image to get its Pharo version number if not found in metadata aside the image).
-
-![Virtual Machines manager, private VMs](images/vm-presenter-private.png)vms-presenter-private.png

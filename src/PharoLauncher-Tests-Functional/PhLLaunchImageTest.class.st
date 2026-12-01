@@ -40,11 +40,10 @@ PhLLaunchImageTest >> copyCurrentImageToTestDir [
 
 { #category : 'utils' }
 PhLLaunchImageTest >> copyCurrentVmTo: aDirectory [
-	| vmDirectory imageVersion vmId |
-	
+	| vmDirectory vmId |
+
 	vmDirectory := Smalltalk vmDirectory asFileReference.
-	imageVersion := SystemVersion current major asString , SystemVersion current minor asString.
-	vmId := imageVersion, '-x64'.
+	vmId := self currentVmId.
 	vmDirectory basename = 'pharo-vm'
 		ifTrue: [ vmDirectory renameTo: vmId ].
 	
@@ -61,11 +60,18 @@ PhLLaunchImageTest >> launchHeadless: anImage [
 ]
 
 { #category : 'utils' }
-PhLLaunchImageTest >> pharo110x64Vm [
+PhLLaunchImageTest >> currentVm [
+	"The VM running the tests, copied to the VM store in #setUp: no download needed"
+
 	^ PhLVirtualMachineManager new virtualMachines
-		detect: [ :each | each id = '110-x64' ]
-		ifFound: [ :vm | vm isValidAfterUpdate. vm ]
+		detect: [ :each | each id = self currentVmId ]
 		ifNone: [ self fail: 'cannot find VM!' ]
+]
+
+{ #category : 'utils' }
+PhLLaunchImageTest >> currentVmId [
+
+	^ SystemVersion current major asString , SystemVersion current minor asString , '-x64'
 ]
 
 { #category : 'running' }
@@ -144,7 +150,7 @@ PhLLaunchImageTest >> testCanRun64bitImageOn64BitOnlyOS [
 	commandToEval := '"''' , imageDir fullName , '/result'' asFileReference writeStreamDo:[ :s | s nextPutAll: (1 + 1) asString ]"'.
 	config := image64 defaultLaunchConfiguration asLaunchConfiguration.
 	config
-		vm: self pharo110x64Vm;
+		vm: self currentVm;
 		imageArguments: {'eval' . commandToEval}.
 	self addHeadlessVmArgumentTo: config.
 	

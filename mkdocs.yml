@@ -1,4 +1,5 @@
 site_name: Pharo Launcher documentation
+site_url: https://pharo-project.github.io/pharo-launcher/
 repo_url: https://github.com/pharo-project/pharo-launcher/
 docs_dir: doc
 edit_uri: edit/dev/doc/
@@ -22,3 +23,8 @@ extra_css:
 
 markdown_extensions:
   - attr_list
+
+plugins:
+  - search
+  - mike:
+      canonical_version: latest

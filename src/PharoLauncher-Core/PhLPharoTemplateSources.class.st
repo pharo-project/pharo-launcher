@@ -239,6 +239,8 @@ PhLPharoTemplateSources >> sourcesNeedUpdate [
 		self downloadedSourcesFile ensureDelete.
 		self silentlyFetchSourcesFile.
 		downloadedSources := self downloadedSources ].
+	"The lock is held by another Pharo Launcher: no sources downloaded to compare with"
+	downloadedSources ifNil: [ ^ false ].
 	^ self sources ~= downloadedSources
 ]
 

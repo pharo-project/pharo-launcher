@@ -187,6 +187,23 @@ PhLTemplateSourcesTest >> testNoUpdateNotifiedWhenDownloadedSourcesIsSameAsSourc
 ]
 
 { #category : 'tests' }
+PhLTemplateSourcesTest >> testNoUpdateNotifiedWhenDownloadedSourcesFileIsLocked [
+	| nbNotifications sources subscription |
+	sourcesFile writeStreamDo: [ :stream | stream nextPutAll: (STON toString: true) ].
+	sources := PhLPharoTemplateSources withFile: sourcesFile.
+	"Another Pharo Launcher is downloading the sources"
+	sources downloadedSourcesFileLockFile writeStreamDo: [ :stream | stream nextPutAll: DateAndTime now asString ].
+	nbNotifications := 0.
+	subscription := PhLTemplateSourcesAnnouncer default
+		when: PhLTemplateSourcesUpdateAvailable do: [ nbNotifications := nbNotifications + 1 ] for: self.
+
+	sources checkForUpdates.
+
+	PhLTemplateSourcesAnnouncer default removeSubscription: subscription.
+	self assert: nbNotifications equals: 0
+]
+
+{ #category : 'tests' }
 PhLTemplateSourcesTest >> testSourcesFileNotFetchIfPresentWhenCallingEnsureSourcesFile [
 	sourcesFile ensureCreateFile.	
 	

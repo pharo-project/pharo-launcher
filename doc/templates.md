@@ -10,13 +10,13 @@ For example, the Pharo 8 official template is composed of:
 ## Template categories
 ![List of official template categories](images/template-categories.png){: style="width:200px"}
 
-* Official distributions : list of templates officialy supported by Pharo. You will find here latest Pharo images (development, stabl, old stable) and Moose images.
-* Pharo Mooc: convenient category for newcomers to discover Pharo. It contains the MOOC image needed for the practical part of the MOOC.
+* Pharo Courses: images used by Pharo courses: the Pharo MOOC image, a Pharo 10 image and the Smic image of the Compiler Course.
+* Official distributions : list of templates officialy supported by Pharo. You will find here latest Pharo images (development, stable, old stable) and Moose images.
+* Spec-Toplo, Pharo-Music distributions, Pharo-LLM distributions: images of these projects, with their libraries already loaded.
 * Deprecated distributions: old Pharo and Moose images version (since Pharo 2.0)
-* Pharo Contribution Jenkins: This category represents jobs available on the Jenkins server https://ci.inria.fr/pharo-contribution. If the job provides a zip file as artefact, it will be used as a template to create an image.
-* Moose Jenkins: This category represents jobs available on the Jenkins server https://ci.inria.fr/moose. If the job provides a zip file as artefact, it will be used as a template to create an image.
 * Pharo xx (stable): all versions of the current stable Pharo version
 * Pharo xx (development version): all versions of the current development Pharo version
+* Pharo IoT (PharoThings) and Pharo Remote Development (TelePharo): images published by these projects.
 * Templates: This category contains templates that are available locally (i.e. without network connection). By default, it only contains the current Pharo stable image that is shipped with Pharo Launcher. Once you start downloading some templates, they are cached in this category for further reuse. When you create an image from a remote template again, Pharo Launcher asks the server whether the template changed (without downloading it): the cached archive is reused if it did not change, and downloaded again otherwise. Warning: creating an image from this category directly always uses the cached version, even if the template was updated on the server since.
 
 There are different kind of categories:
@@ -29,9 +29,9 @@ There are different kind of categories:
 ## Make my own templates available
 There are different ways:
 
-- The easiest way would be to add a CI job on https://ci.inria.fr/pharo-contribution/. This job should archive a zip file with your image and the changes file. Then you will be able to browse your image as a template from *Pharo contribution Jenkins* / *<your job name>* / *Latest successful build*.
-- Another way is to [create your own template](#create-your-own-template).
-- Last but not least, you can [add your own list of template categories](#create-your-own-list-of-template-categories).
+- [Create your own template](#create-your-own-template) from one of your images.
+- [Add your own list of template categories](#create-your-own-list-of-template-categories), e.g. pointing to the zip files published by your CI.
+- Propose to add your template to the official list of templates: open a pull request changing the `sources.list` file of the [Pharo Launcher repository](https://github.com/pharo-project/pharo-launcher).
 
 ## Create your own template
 You can create your own templates from Pharo Launcher. From any image in the image list, right-click and select `Create template` or `Create template and delete image`. It will create a zip file from the selected image and put it in the Templates category under the provided name.

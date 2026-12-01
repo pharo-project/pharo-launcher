@@ -169,9 +169,9 @@ pharo-launcher image create myNewImageName
 ```
 pharo-launcher image create myNewImageName "Pharo 7.0 - 64bit (old stable)"
 ```
-**#3:** Creates an image based on the template `Pharo Mooc` from template category `Pharo Mooc`:
+**#3:** Creates an image based on the template `Pharo Mooc` from template category `Pharo Courses`:
 ```
-pharo-launcher image create myNewImageName "Pharo Mooc" --templateCategory "Pharo Mooc"
+pharo-launcher image create myNewImageName "Pharo Mooc" --templateCategory "Pharo Courses"
 ```
 
 ## Image create from build number

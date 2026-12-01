@@ -6,7 +6,7 @@ It will open the image creation window.
 ![Image creation panel](images/image-creation.png)
 
 In Pharo Launcher, images are created using a template. A template is just a zip file with the pharo image and its associated files (sources, changes).
-Pharo Launcher comes with an official list of templates containing core Pharo images but also other commonly used templates (Pharo MOOC, Moose, etc).
+Pharo Launcher comes with an official list of templates containing core Pharo images but also other commonly used templates (Pharo courses, Moose, etc).
 
 1. First select the template category  
 Templates are sorted by category to improve searchability. The most popular category is **Official distributions**. It is the default selection.

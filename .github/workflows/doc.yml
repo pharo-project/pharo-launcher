@@ -1,29 +1,88 @@
 name: documentation
+# The documentation is published on GitHub pages with mike: one folder per version
+# (dev, 3.4, 4.0, ...). The alias "latest" points to the newest release and is the
+# default version (the site root redirects to it).
 on:
+  push:
+    branches: [dev]
+    # paths only apply to branch pushes, not to tag pushes
+    paths: ['doc/**', 'mkdocs.yml', '.github/workflows/doc.yml']
+    # release tags only (no -alpha, -beta, ...)
+    tags: ['[0-9]+.[0-9]+', '[0-9]+.[0-9]+.[0-9]+']
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
     inputs:
+      ref:
+        description: Branch (dev) or release tag (e.g. 3.4.5) to build the documentation from
+        default: dev
       deploy-to-gh-pages:
         type: boolean
-        description: Deploy the documentation built with mkdocs to GitHub pages?
+        description: Deploy the documentation to GitHub pages? (otherwise, upload it as an artifact)
+        default: true
+
+permissions:
+  contents: write
+
+# mike commits to the gh-pages branch: never run two deployments at the same time
+concurrency:
+  group: documentation
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      DOC_REF: ${{ inputs.ref || github.ref_name }}
+      DEPLOY: ${{ github.event_name == 'push' || inputs.deploy-to-gh-pages }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          fetch-depth: 0 # tags to find the latest release, gh-pages for mike
       - uses: actions/setup-python@v7
         with:
           python-version: 3.x
-      - run: pip install mkdocs
+      - run: pip install mkdocs 'mike>=2,<3'
+
+      - name: Use the current mkdocs configuration for releases made before mike
+        run: |
+          if ! grep -q -- '- mike' mkdocs.yml; then
+            git show "$GITHUB_SHA:mkdocs.yml" > mkdocs.yml
+          fi
+
+      - name: Compute the documentation version
+        run: |
+          RELEASE_TAG='^[0-9]+\.[0-9]+(\.[0-9]+)?$'
+          if [ "$DOC_REF" = dev ]; then
+            DOC_VERSION=dev
+          elif echo "$DOC_REF" | grep -Eq "$RELEASE_TAG"; then
+            DOC_VERSION=$(echo "$DOC_REF" | cut -d. -f1,2)
+            LATEST_RELEASE=$(git tag --list | grep -E "$RELEASE_TAG" | sort -V | tail -1 | cut -d. -f1,2)
+            [ "$DOC_VERSION" = "$LATEST_RELEASE" ] && DOC_ALIAS=latest
+          else
+            echo "::error::$DOC_REF is neither dev nor a release tag"
+            exit 1
+          fi
+          echo "DOC_VERSION=$DOC_VERSION" >> $GITHUB_ENV
+          echo "DOC_ALIAS=$DOC_ALIAS" >> $GITHUB_ENV
+          echo "Documentation version: $DOC_VERSION ${DOC_ALIAS:+(alias $DOC_ALIAS)}"
 
       - run: mkdocs build
-        if: github.event.inputs.deploy-to-gh-pages == 'false'
+        if: env.DEPLOY != 'true'
       - uses: actions/upload-artifact@v7
         with:
           name: pharo-launcher-documentation
           path: site
-        if: github.event.inputs.deploy-to-gh-pages == 'false'
+        if: env.DEPLOY != 'true'
 
-      - run: mkdocs gh-deploy --force
-        if: github.event.inputs.deploy-to-gh-pages == 'true'
+      - name: Deploy to GitHub pages
+        if: env.DEPLOY == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$DOC_ALIAS" ]; then
+            mike deploy --push --update-aliases "$DOC_VERSION" "$DOC_ALIAS"
+            mike set-default --push "$DOC_ALIAS"
+          else
+            mike deploy --push "$DOC_VERSION"
+          fi

@@ -289,7 +289,7 @@ PhLImagesPresenter >> listAndDescriptionLayout [
 					  expand: false ];
 			  yourself ].
 	^ SpPanedLayout newTopToBottom
-		  positionOfSlider: 50 percent;
+		  positionOfSlider: 60 percent;
 		  add: imageTable;
 		  add: descriptionPanel;
 		  yourself

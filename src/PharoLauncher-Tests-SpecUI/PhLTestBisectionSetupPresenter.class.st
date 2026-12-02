@@ -90,3 +90,9 @@ PhLTestBisectionSetupPresenter >> versionList [
 
 	^ versionList
 ]
+
+{ #category : 'private' }
+PhLTestBisectionSetupPresenter >> newSessionOn: anImageFinder [
+
+	^ PhLTestBisectionSession imageFinder: anImageFinder
+]

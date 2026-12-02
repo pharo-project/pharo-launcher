@@ -168,7 +168,7 @@ PhLBisectionSetupPresenter >> loadBuildsOf: aVersion [
 	self enableInputs: false.
 	startButton disable.
 	statusLabel label: ('Fetching the builds of Pharo {1}...' format: { aVersion }).
-	newSession := PhLBisectionSession imageFinder: (self imageFinderClass pharoVersion: aVersion build: nil).
+	newSession := self newSessionOn: (self imageFinderClass pharoVersion: aVersion build: nil).
 	self
 		fetch: [ newSession builds. newSession ]
 		thenDo: [ :loadedSession |
@@ -307,4 +307,10 @@ PhLBisectionSetupPresenter >> pluralize: aNumber [
 	^ aNumber = 1
 		  ifTrue: [ '1 build' ]
 		  ifFalse: [ aNumber asString , ' builds' ]
+]
+
+{ #category : 'private' }
+PhLBisectionSetupPresenter >> newSessionOn: anImageFinder [
+
+	^ PhLBisectionSession imageFinder: anImageFinder
 ]

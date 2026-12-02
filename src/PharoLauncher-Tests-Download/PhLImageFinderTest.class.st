@@ -96,3 +96,11 @@ PhLImageFinderTest >> testShouldRaiseNotFoundWhenInvalidShaProvided [
 		raise: NotFound
 
 ]
+
+{ #category : 'tests' }
+PhLImageFinderTest >> testDownloadErrorWhenListingCannotBeDownloaded [
+
+	self
+		should: [ PhLImageFinder new htmlListingFor: 'http://localhost:1/' ]
+		raise: PhLDownloadError
+]

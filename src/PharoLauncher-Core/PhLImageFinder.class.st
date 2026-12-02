@@ -118,7 +118,11 @@ PhLImageFinder >> findUrl [
 
 { #category : 'fetching' }
 PhLImageFinder >> htmlListingFor: url [
-	^ ZnClient new get: url
+	"A PhLDownloadError is signaled to the caller if the listing cannot be downloaded"
+
+	^ (PhLDownloadManager default newHTTPClientForUrl: url)
+		  accept: ZnMimeType textHtml;
+		  get
 ]
 
 { #category : 'accessing' }

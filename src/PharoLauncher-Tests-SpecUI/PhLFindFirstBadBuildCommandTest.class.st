@@ -52,6 +52,15 @@ PhLFindFirstBadBuildCommandTest >> testCommandIsInTheContextMenu [
 ]
 
 { #category : 'tests' }
+PhLFindFirstBadBuildCommandTest >> testCommandIsInTheToolbar [
+
+	| command |
+	command := imagesPresenter toolbarGroup allCommands detect: [ :each | each decoratedCommand isKindOf: PhLFindFirstBadBuildCommand ].
+
+	self assert: command name equals: 'Bisect'
+]
+
+{ #category : 'tests' }
 PhLFindFirstBadBuildCommandTest >> testOpensTheWindowWithTheVersionOfTheSelectedImage [
 
 	imagesPresenter selectImageAt: 1. "a Pharo 7 image"

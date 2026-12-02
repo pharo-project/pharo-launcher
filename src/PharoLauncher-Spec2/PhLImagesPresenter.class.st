@@ -97,6 +97,9 @@ PhLImagesPresenter class >> buildToolbarGroupContext: aContext [
 			register: (PhLDeleteImageCommand forSpecContext: aContext);
 			yourself);
 		register: ((CmCommandGroup named: 'Settings') asSpecGroup
+			register: ((PhLFindFirstBadBuildCommand forSpecContext: aContext)
+				name: 'Bisect';
+				yourself);
 			register: ((PhLOpenVmManagerCommand forSpecContext: aContext)
 				name: 'VMs';
 				yourself);

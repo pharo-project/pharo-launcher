@@ -298,6 +298,18 @@ PhLTemplateSource >> filterPattern: aString [
 	filterPattern := aString
 ]
 
+{ #category : 'ston-core' }
+PhLTemplateSource >> fromSton: stonReader [
+	"Ignore what newer versions of Pharo Launcher may add: unknown variables and templates of unknown classes"
+
+	stonReader parseMapDo: [ :variableName :value |
+		self class
+			slotNamed: variableName
+			ifFound: [ :slot | slot write: value to: self ]
+			ifNone: [ "ignored" ] ].
+	templates ifNotNil: [ templates := templates select: [ :each | each isKindOf: PhLTemplateSource ] ]
+]
+
 { #category : 'private' }
 PhLTemplateSource >> groupClass [
 

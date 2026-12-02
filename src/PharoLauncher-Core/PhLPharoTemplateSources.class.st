@@ -130,10 +130,8 @@ PhLPharoTemplateSources >> checkForUpdates: anObserver [
 
 { #category : 'reading' }
 PhLPharoTemplateSources >> downloadedSources [
-	| sources |
-	self downloadedSourcesFile readStreamDo: [ :stream |
-		 sources := STON fromStream: stream].
-	^ sources
+
+	^ (PhLTemplateSourcesReader on: self downloadedSourcesFile contents) readAll
 ]
 
 { #category : 'accessing' }

@@ -154,12 +154,8 @@ PhLTemplateSources >> select: aBlock [
 { #category : 'accessing' }
 PhLTemplateSources >> sources [
 
-	| sources |
-	file exists ifFalse: [ ^ #(  ) ].
+	"Entries that cannot be read (e.g. made for a newer version of Pharo Launcher) are ignored"
 
-	[ file readStreamDo: [ :stream | sources := STON fromStream: stream ] ]
-		on: STONReaderError , InstanceVariableNotFound
-		do: [ sources := #(  ) ].
-		
-	^ sources
+	file exists ifFalse: [ ^ #(  ) ].
+	^ (PhLTemplateSourcesReader on: file contents) readValid
 ]

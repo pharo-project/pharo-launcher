@@ -20,6 +20,18 @@ PhLTemplateSourcesTest >> setUp [
 	PharoLauncherApplication default: PhLTestApplication new.
 ]
 
+{ #category : 'helpers' }
+PhLTemplateSourcesTest >> sourceNames [
+
+	^ (self sources collect: [ :each | each name ]) asArray
+]
+
+{ #category : 'helpers' }
+PhLTemplateSourcesTest >> sources [
+
+	^ (PhLTemplateSources withFile: sourcesFile) sources
+]
+
 { #category : 'running' }
 PhLTemplateSourcesTest >> tearDown [ 
 	PhLPharoTemplateSources basicSourcesUrl: pharoTemplateSourcesUrlBackup.
@@ -109,6 +121,108 @@ PhLTemplateSourcesTest >> testCheckForUpdatesDoesNotShowTheFirstDownloadOfSource
 
 	self assert: sourcesFile exists.
 	self assertEmpty: runner titles
+]
+
+{ #category : 'tests' }
+PhLTemplateSourcesTest >> testCompleteEntriesOfATruncatedFileAreRead [
+
+	self writeSources: '[
+	PhLTemplateSource {
+		#type : #URLGroup,
+		#name : ''first''
+	},
+	PhLTemplateSource {
+		#type : #URLGroup,
+		#name : ''last''
+	},
+	PhLTemplateSource {
+		#type : #URLGroup,
+		#na'.
+
+	self assert: self sourceNames equals: #( 'first' 'last' )
+]
+
+{ #category : 'tests' }
+PhLTemplateSourcesTest >> testDownloadedEntriesOfUnknownClassesAreIgnored [
+	| sources |
+	sources := PhLPharoTemplateSources withFile: sourcesFile.
+	sources downloadedSourcesFile writeStreamDo: [ :stream |
+		stream nextPutAll: '[
+	FutureSource {
+		#type : #Future,
+		#list : [ 1, 2 ]
+	},
+	PhLTemplateSource {
+		#type : #URLGroup,
+		#name : ''first''
+	}
+]' ].
+
+	self
+		assert: (sources downloadedSources collect: [ :each | each name ]) asArray
+		equals: #( 'first' )
+]
+
+{ #category : 'tests' }
+PhLTemplateSourcesTest >> testDownloadedSourcesThatCannotBeReadAreNotProposedAsAnUpdate [
+	"E.g. the login page of a network"
+	| sources |
+	sources := PhLPharoTemplateSources withFile: sourcesFile.
+	sources downloadedSourcesFile writeStreamDo: [ :stream | stream nextPutAll: '<html>[]</html>' ].
+
+	self should: [ sources downloadedSources ] raise: STONReaderError
+]
+
+{ #category : 'tests' }
+PhLTemplateSourcesTest >> testEntriesOfUnknownClassesAreIgnored [
+
+	self writeSources: '[
+	PhLTemplateSource {
+		#type : #URLGroup,
+		#name : ''first''
+	},
+	FutureSource {
+		#type : #Future,
+		#list : [ 1, 2 ]
+	},
+	PhLTemplateSource {
+		#type : #URLGroup,
+		#name : ''last''
+	}
+]'.
+
+	self assert: self sourceNames equals: #( 'first' 'last' )
+]
+
+{ #category : 'tests' }
+PhLTemplateSourcesTest >> testEntriesThatCannotBeReadAreIgnored [
+
+	self writeSources: 'OrderedCollection [
+	PhLTemplateSource {
+		#type : #URLGroup,
+		#name : ''first'',
+		#templates : [
+			PhLTemplateSource {
+				#type : #URL,
+				#name : ''template''
+			}
+		]
+	},
+	FutureSource [ 1, 2, 3 ],
+	PhLTemplateSource {
+		#type : #URLGroup,,
+	},
+	PhLTemplateSource {
+		#type : #URLGroup,
+		#name : ''with ], } and \'' inside''
+	},
+	PhLTemplateSource {
+		#type : #URLGroup,
+		#name : ''last''
+	}
+]'.
+
+	self assert: self sourceNames equals: #( 'first' 'with ], } and '' inside' 'last' )
 ]
 
 { #category : 'tests' }
@@ -256,6 +370,49 @@ PhLTemplateSourcesTest >> testSourcesFileUpdateAvailableIsNotifiedWhenDownloaded
 ]
 
 { #category : 'tests' }
+PhLTemplateSourcesTest >> testTemplatesOfUnknownClassesAreIgnored [
+
+	self writeSources: '[
+	PhLTemplateSource {
+		#type : #URLGroup,
+		#name : ''group'',
+		#templates : [
+			FutureTemplate {
+				#a : 1
+			},
+			PhLTemplateSource {
+				#type : #URL,
+				#name : ''template''
+			}
+		]
+	}
+]'.
+
+	self assert: self sourceNames equals: #( 'group' ).
+	self
+		assert: (self sources first templates collect: [ :each | each name ]) asArray
+		equals: #( 'template' )
+]
+
+{ #category : 'tests' }
+PhLTemplateSourcesTest >> testUnknownVariablesOfEntriesAreIgnored [
+
+	self writeSources: '[
+	PhLTemplateSource {
+		#type : #URLGroup,
+		#futureVariable : { #a : [ 1 ] },
+		#name : ''first''
+	},
+	PhLTemplateSource {
+		#type : #URLGroup,
+		#name : ''last''
+	}
+]'.
+
+	self assert: self sourceNames equals: #( 'first' 'last' )
+]
+
+{ #category : 'tests' }
 PhLTemplateSourcesTest >> testUserTemplatesAreListedAfterPharoTemplates [
 	| userSources pharoSources sources |
 	userSources := PhLUserTemplateSources example.
@@ -269,4 +426,10 @@ PhLTemplateSourcesTest >> testUserTemplatesAreListedAfterPharoTemplates [
 	self 
 		assert: sources last
 		equals: userSources sources last
+]
+
+{ #category : 'helpers' }
+PhLTemplateSourcesTest >> writeSources: aString [
+
+	sourcesFile writeStreamDo: [ :stream | stream nextPutAll: aString ]
 ]

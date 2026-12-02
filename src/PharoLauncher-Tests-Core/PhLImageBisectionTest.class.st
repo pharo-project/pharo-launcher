@@ -182,3 +182,82 @@ PhLImageBisectionTest >> testSuspectsWhenStartAndEndHaveSameValue [
 
 	self assertCollection: (PhLImageBisection from: 8 to: 8) suspects hasSameElements: #( 8 )
 ]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testUndoMarkGood [
+
+	| bisection |
+	bisection := PhLImageBisection from: 1 to: 20.
+	bisection markGood.
+	self deny: bisection current equals: 11.
+
+	bisection undo.
+
+	self assert: bisection current equals: 11.
+	self assert: bisection lastGood equals: 1.
+	self assert: bisection firstBad equals: 20
+]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testUndoMarkBad [
+
+	| bisection |
+	bisection := PhLImageBisection from: 1 to: 20.
+	bisection markBad.
+	self deny: bisection current equals: 11.
+
+	bisection undo.
+
+	self assert: bisection current equals: 11.
+	self assert: bisection lastGood equals: 1.
+	self assert: bisection firstBad equals: 20
+]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testUndoSkip [
+
+	| bisection |
+	bisection := PhLImageBisection from: 1 to: 20.
+	bisection skip.
+	self deny: bisection current equals: 11.
+
+	bisection undo.
+
+	self assert: bisection current equals: 11.
+	self assert: bisection lastGood equals: 1.
+	self assert: bisection firstBad equals: 20
+]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testUndoSeveralAnswers [
+
+	| bisection |
+	bisection := PhLImageBisection from: 1 to: 20.
+	self deny: bisection canUndo.
+	bisection markBad; skip; markGood.
+
+	bisection undo; undo; undo.
+
+	self deny: bisection canUndo.
+	self assert: bisection current equals: 11
+]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testUndoWhenDone [
+
+	| bisection |
+	bisection := PhLImageBisection from: 1 to: 3.
+	bisection markBad.
+	self assert: bisection isDone.
+
+	bisection undo.
+
+	self deny: bisection isDone.
+	self assert: bisection current equals: 2
+]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testCannotUndoWhenNoAnswer [
+
+	self should: [ (PhLImageBisection from: 1 to: 20) undo ] raise: PhLImageBisectionError
+]

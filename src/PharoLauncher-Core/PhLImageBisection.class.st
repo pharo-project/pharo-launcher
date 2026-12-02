@@ -6,7 +6,7 @@ I will do a dichotomic search of images, evaluating the condition block for each
 
 I can be used in two ways:
 - give me an evaluation block and ask my result,
-- or go step by step: evaluate my current value, tell me the answer with #markGood, #markBad or #skip (the value cannot be evaluated), and go on until I am done.
+- or go step by step: evaluate my current value, tell me the answer with #markGood, #markBad or #skip (the value cannot be evaluated), and go on until I am done. Answers can be undone with #undo.
 "
 Class {
 	#name : 'PhLImageBisection',
@@ -16,7 +16,8 @@ Class {
 		'startIndex',
 		'endIndex',
 		'values',
-		'skippedIndexes'
+		'skippedIndexes',
+		'history'
 	],
 	#category : 'PharoLauncher-Core-Model',
 	#package : 'PharoLauncher-Core',
@@ -78,7 +79,8 @@ PhLImageBisection >> on: someValues from: startValue to: endValue [
 	values := someValues.
 	startIndex := values indexOf: startValue.
 	endIndex := values indexOf: endValue.
-	skippedIndexes := Set new
+	skippedIndexes := Set new.
+	history := Stack new
 ]
 
 { #category : 'accessing' }
@@ -127,21 +129,30 @@ PhLImageBisection >> lastGood [
 PhLImageBisection >> markBad [
 	"The current value has a faulty behavior"
 
-	endIndex := self currentIndex
+	| index |
+	index := self currentIndex.
+	self saveState.
+	endIndex := index
 ]
 
 { #category : 'evaluating' }
 PhLImageBisection >> markGood [
 	"The current value has a correct behavior"
 
-	startIndex := self currentIndex
+	| index |
+	index := self currentIndex.
+	self saveState.
+	startIndex := index
 ]
 
 { #category : 'evaluating' }
 PhLImageBisection >> skip [
 	"The current value cannot be evaluated: evaluate another one"
 
-	skippedIndexes add: self currentIndex
+	| index |
+	index := self currentIndex.
+	self saveState.
+	skippedIndexes add: index
 ]
 
 { #category : 'accessing' }
@@ -156,4 +167,28 @@ PhLImageBisection >> suspects [
 PhLImageBisection >> untestedIndexes [
 
 	^ (startIndex + 1 to: endIndex - 1) reject: [ :index | skippedIndexes includes: index ]
+]
+
+{ #category : 'testing' }
+PhLImageBisection >> canUndo [
+
+	^ history isNotEmpty
+]
+
+{ #category : 'private' }
+PhLImageBisection >> saveState [
+
+	history push: { startIndex. endIndex. skippedIndexes copy }
+]
+
+{ #category : 'evaluating' }
+PhLImageBisection >> undo [
+	"Forget the last answer: its value is evaluated again"
+
+	| state |
+	self canUndo ifFalse: [ PhLImageBisectionError signal: 'There is no answer to undo!' ].
+	state := history pop.
+	startIndex := state first.
+	endIndex := state second.
+	skippedIndexes := state third
 ]

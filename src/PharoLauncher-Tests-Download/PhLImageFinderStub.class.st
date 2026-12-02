@@ -613,3 +613,8 @@ PhLImageFinderStub >> pharoPRBuildArtifactsHtml [
 PhLImageFinderStub >> listingDownloads [
 	^ listingDownloads ifNil: [ 0 ]
 ]
+
+{ #category : 'finding/searching' }
+PhLImageFinderStub class >> findLatestPharoDevelopmentVersion [
+	^ '10'
+]

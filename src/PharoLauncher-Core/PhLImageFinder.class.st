@@ -19,6 +19,13 @@ Class {
 }
 
 { #category : 'finding/searching' }
+PhLImageFinder class >> availablePharoVersions [
+	"Answer the Pharo versions whose builds can be found, the latest first. Builds are published since Pharo 7"
+
+	^ (7 to: self findLatestPharoDevelopmentVersion asInteger) reversed collect: [ :each | each asString ]
+]
+
+{ #category : 'finding/searching' }
 PhLImageFinder class >> buildsForPharoVersion: pharoVersion [
 
 	^ (self pharoVersion: pharoVersion build: '1') buildNumbers

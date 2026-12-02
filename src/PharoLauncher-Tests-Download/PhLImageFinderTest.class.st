@@ -128,3 +128,9 @@ PhLImageFinderTest >> testShouldRaiseNotFoundWhenBuildDoesNotExist [
 		should: [ (PhLImageFinderStub pharoVersion: '10' build: nil) findUrlOfBuild: 13 ]
 		raise: NotFound
 ]
+
+{ #category : 'tests' }
+PhLImageFinderTest >> testAvailablePharoVersions [
+
+	self assert: PhLImageFinderStub availablePharoVersions asArray equals: #( '10' '9' '8' '7' )
+]

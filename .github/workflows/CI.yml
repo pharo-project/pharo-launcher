@@ -305,3 +305,4 @@ jobs:
           body: |
             Warning: Release artefacts below are not signed nor notarized and by consequence, are not recognized as safe by Operating Systems.
             You can still use them but the prefered way is to download signed and notarized installers from https://pharo.org/download
+            On macOS, remove the quarantine from the extracted application to be able to open it: `xattr -dr com.apple.quarantine PharoLauncher.app`

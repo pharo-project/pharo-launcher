@@ -31,19 +31,17 @@ You may encouter problems with Pharo Launcher settings parsing. If so, just dele
 Double-click on the dmg file and drop Pharo Launcher app in Applications folder. 
 ![dmg installation](images/install-dmg.png)
 
-Before being able to run Pharo Launcher, you may need to update temporarily your **security settings**: if you have Mac OS X 10.8 or higher then you might get the following message:
-![Warning OS X Gatekeeper](images/warning-osx-gatekeeper.png)
+The DMG files available from the [Pharo website](https://pharo.org/download) are the recommended way to install Pharo Launcher: they are signed and notarized. macOS only asks you to confirm the first time you open the application.
 
-This is due to the OS X Gatekeeper feature that is designed to discourage users from downloading apps from random locations and possibly installing something bad. Assuming you've downloaded Pharo Launcher from Pharo web site, then you have nothing to worry about, and you just need to bypass this warning:
+### Install from a GitHub release
+The zip files attached to the [GitHub releases](https://github.com/pharo-project/pharo-launcher/releases) are neither signed with a developer certificate nor notarized. macOS puts them in quarantine when you download them, and Gatekeeper refuses to open the application.
+If you trust the download, extract the archive and do one of the following:
 
-* Recommended - Right click (or command+click) the application icon and select "open"
-* Advanced - Enable all application downloads
-	* In OS X go to the Apple Menu -> System Preferences -> Security & Privacy -> General
-    * Unlock the padlock at the bottom of the window, which will require a computer admin password
-    * Where it says "Allow applications downloaded from:" select "Anywhere"
-    * OS X will give you a scary warning that is a bit exaggerated. If you're not comfortable with this, use the "right click" method mentioned above.
-
-In all cases OS X will still ask you if you want to open an "unsigned" application the first time it is opened, so new applications that are downloaded can't just start by themselves. Just click on "Open".
+* Remove the quarantine from a Terminal, in the folder where you extracted the archive:
+```bash
+xattr -dr com.apple.quarantine PharoLauncher.app
+```
+* Or try to open Pharo Launcher once, then go to *System Settings > Privacy & Security* and click on *Open Anyway*.
 
 ### Use Pharo Launcher from a Terminal
 Create an alias to use Pharo Launcher in a Terminal
@@ -56,8 +54,6 @@ If you want the alias to be permanent, you have to define it in your shell start
 ```bash
 pharo-launcher --help
 ```
-
-![Warning OS X App not downloaded from AppStore](images/warning-osx-not-appstore.png)
 
 **Warning**: There is a high probability that the very first run of Pharo Launcher does nothing. In this case, just run it a second time and Pharo Launcher will open.
 

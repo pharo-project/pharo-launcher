@@ -36,9 +36,12 @@ PhLBisectionPresenter >> defaultLayout [
 
 { #category : 'configuring' }
 PhLBisectionPresenter >> image: aPhLImage [
-	"The Pharo version of the image is proposed first"
+	"The Pharo version of the image is proposed first, if it is known"
 
-	self setup preferredVersion: (aPhLImage pharoVersion ifNotNil: [ :version | version asString allButLast "remove the minor version" ])
+	| version |
+	version := aPhLImage pharoVersion asString.
+	version ifEmpty: [ ^ self ].
+	self setup preferredVersion: version allButLast "remove the minor version"
 ]
 
 { #category : 'initialization' }

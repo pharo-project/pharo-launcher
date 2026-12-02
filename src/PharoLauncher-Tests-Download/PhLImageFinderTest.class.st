@@ -104,3 +104,27 @@ PhLImageFinderTest >> testDownloadErrorWhenListingCannotBeDownloaded [
 		should: [ PhLImageFinder new htmlListingFor: 'http://localhost:1/' ]
 		raise: PhLDownloadError
 ]
+
+{ #category : 'tests' }
+PhLImageFinderTest >> testListingIsDownloadedOnceForSeveralBuilds [
+
+	| finder |
+	finder := PhLImageFinderStub pharoVersion: '10' build: nil.
+
+	self assert: (finder buildNumbers includes: 14).
+	self
+		assert: (finder findUrlOfBuild: 14)
+		equals: 'https://files.pharo.org/image/100/Pharo10-SNAPSHOT.build.14.sha.18e80dd.arch.64bit.zip'.
+	self
+		assert: (finder findUrlOfBuild: 15)
+		equals: 'https://files.pharo.org/image/100/Pharo10-SNAPSHOT.build.15.sha.580e77e.arch.64bit.zip'.
+	self assert: finder listingDownloads equals: 1
+]
+
+{ #category : 'tests' }
+PhLImageFinderTest >> testShouldRaiseNotFoundWhenBuildDoesNotExist [
+
+	self
+		should: [ (PhLImageFinderStub pharoVersion: '10' build: nil) findUrlOfBuild: 13 ]
+		raise: NotFound
+]

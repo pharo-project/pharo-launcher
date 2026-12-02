@@ -10,7 +10,8 @@ Class {
 		'build',
 		'sha',
 		'pullRequest',
-		'inriaCIArtifactUrl'
+		'inriaCIArtifactUrl',
+		'imagesListing'
 	],
 	#category : 'PharoLauncher-Core-Download',
 	#package : 'PharoLauncher-Core',
@@ -80,10 +81,9 @@ PhLImageFinder >> buildNumber [
 { #category : 'finding/searching' }
 PhLImageFinder >> buildNumbers [
 
-	| matcher imagesListing builds |
-	imagesListing := self htmlListingFor: self imageHtmlListingUrl.
+	| matcher builds |
 	matcher := self imageMatcherWithImageRegex: 'build\.([0-9]+)\.sha\.'.
-	builds := imagesListing lines 
+	builds := self imagesListing lines 
 		select: [ :line | matcher matchesPrefix: line ]
 		thenCollect: [ :line | (matcher subexpression: 4) asInteger "build number"].
 	^ builds sorted
@@ -97,23 +97,41 @@ PhLImageFinder >> findTemplateUrlForRemoteArtifact [
 
 { #category : 'finding/searching' }
 PhLImageFinder >> findUrl [
-	| imagesListing templates matcher buildOrShaFilter imageListingUrl |
-	
-	imageListingUrl := self imageHtmlListingUrl.
-	imagesListing := self htmlListingFor: imageListingUrl.
-	buildOrShaFilter := self buildNumber 
-		ifNil: [ '.sha.' , self sha , '.' ]
-		ifNotNil: [ 'build.' , self buildNumber, '.sha.' ].
-	templates := imagesListing lines 
-		select: [ :line | 
-			(line includesSubstring: buildOrShaFilter) 
-				and: [ line includesSubstring: self class defaultArchitectureString ]].
-	buildOrShaFilter := self buildNumber 
-		ifNil: [ 'build\..+\.sha\.' , self sha , '\.' ]
-		ifNotNil: [ 'build\.' , self buildNumber, '\.sha\.' ].
-	matcher := self imageMatcherWithImageRegex: buildOrShaFilter.
-	templates detect: [ :template | matcher matchesPrefix: template ].
-	^ imageListingUrl , (matcher subexpression: 2)
+
+	^ self buildNumber
+		ifNil: [ self findUrlOfSha: self sha ]
+		ifNotNil: [ self findUrlOfBuild: self buildNumber ]
+]
+
+{ #category : 'private' }
+PhLImageFinder >> findUrlContaining: aString matching: imageRegex [
+
+	| matcher |
+	matcher := self imageMatcherWithImageRegex: imageRegex.
+	self imagesListing lines detect: [ :line |
+		(line includesSubstring: aString) and: [
+			(line includesSubstring: self class defaultArchitectureString) and: [
+				matcher matchesPrefix: line ] ] ].
+	^ self imageHtmlListingUrl , (matcher subexpression: 2)
+]
+
+{ #category : 'finding/searching' }
+PhLImageFinder >> findUrlOfBuild: aBuildNumber [
+	"The listing is downloaded once: I can be asked for several builds"
+
+	| number |
+	number := aBuildNumber asString.
+	^ self
+		  findUrlContaining: 'build.' , number , '.sha.'
+		  matching: 'build\.' , number , '\.sha\.'
+]
+
+{ #category : 'finding/searching' }
+PhLImageFinder >> findUrlOfSha: aString [
+
+	^ self
+		  findUrlContaining: '.sha.' , aString , '.'
+		  matching: 'build\..+\.sha\.' , aString , '\.'
 ]
 
 { #category : 'fetching' }
@@ -135,6 +153,12 @@ PhLImageFinder >> imageMatcherWithImageRegex: imageRegex [
 	
 	^ ('.*href="(Pharo-?[0-9]+[.0]*-(SNAPSHOT|alpha)\.', imageRegex , '[^"]*64bit\.zip)"') asRegex.
 
+]
+
+{ #category : 'accessing' }
+PhLImageFinder >> imagesListing [
+
+	^ imagesListing ifNil: [ imagesListing := self htmlListingFor: self imageHtmlListingUrl ]
 ]
 
 { #category : 'accessing' }

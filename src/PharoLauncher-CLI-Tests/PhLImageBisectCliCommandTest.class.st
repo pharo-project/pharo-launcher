@@ -45,6 +45,20 @@ PhLImageBisectCliCommandTest >> testCanAskfLastKnownCorrectImage [
 ]
 
 { #category : 'tests' }
+PhLImageBisectCliCommandTest >> testCanBisectWhenPharoVersionSpecified [
+	"Builds 12 and 14 follow each other in the Pharo 10 listing: there is no image to create and evaluate"
+
+	| command |
+	self context arguments: #( 'launcher' 'image' 'bisect' '--pharoVersion' '10' ).
+	command := self context command.
+	command imageFinderClass: PhLImageFinderStub.
+	self addInputAnswer: '14'. "first known faulty image"
+	self addInputAnswer: '12'. "last known correct image"
+
+	self assert: command basicExecute equals: 14
+]
+
+{ #category : 'tests' }
 PhLImageBisectCliCommandTest >> testCanSpecifyPharoVersion [
 	| command |
 	self context arguments: #( 'launcher' 'image' 'bisect' '--pharoVersion' '11').

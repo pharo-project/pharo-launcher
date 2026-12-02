@@ -7,7 +7,8 @@ Class {
 	#instVars : [
 		'workingDirectory',
 		'pharoVersion',
-		'builds'
+		'builds',
+		'imageFinderClass'
 	],
 	#category : 'PharoLauncher-CLI-Commands',
 	#package : 'PharoLauncher-CLI',
@@ -78,7 +79,7 @@ PhLImageBisectCliCommand >> basicExecute [
 
 	| bisection faultyBuild knownFaultybuild correctBuild |
 	self logInfoMessage: 'Collecting Pharo images build numbers ...'.
-	builds := PhLImageFinder buildsForPharoVersion: self pharoVersion.
+	builds := self imageFinderClass buildsForPharoVersion: self pharoVersion.
 	knownFaultybuild := self askForFirstKnownFaultyImage.
 	correctBuild := self askForLastKnownCorrectImage.
 	bisection := PhLImageBisection on: builds from: correctBuild to: knownFaultybuild.
@@ -121,6 +122,18 @@ PhLImageBisectCliCommand >> createImage: buildNumber [
 	command pharoLauncherModel imageRepository: (PhLDirectoryBasedImageRepository forDirectory: self workingDirectory).
 	command pharoLauncherModel consoleInputRequest: self pharoLauncherModel consoleInputRequest.
 	command execute
+]
+
+{ #category : 'accessing' }
+PhLImageBisectCliCommand >> imageFinderClass [
+
+	^ imageFinderClass ifNil: [ PhLImageFinder ]
+]
+
+{ #category : 'accessing' }
+PhLImageBisectCliCommand >> imageFinderClass: aClass [
+
+	imageFinderClass := aClass
 ]
 
 { #category : 'initialization' }

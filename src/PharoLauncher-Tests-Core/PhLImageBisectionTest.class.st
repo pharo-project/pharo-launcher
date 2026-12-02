@@ -62,3 +62,52 @@ PhLImageBisectionTest >> testGetStartIndexWhenStartAndEndHaveSameValue [
 	
 	self assert: bisect result equals: 8.
 ]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testCanGoStepByStep [
+
+	| bisection |
+	bisection := PhLImageBisection on: #( 1 3 4 7 10 11 12 15 17 20 ) from: 1 to: 20.
+
+	self deny: bisection isDone.
+	self assert: bisection current equals: 11.
+	bisection markBad.
+	self assert: bisection current equals: 7.
+	bisection markGood.
+	self assert: bisection current equals: 10.
+	bisection markBad.
+
+	self assert: bisection isDone.
+	self assert: bisection lastGood equals: 7.
+	self assert: bisection firstBad equals: 10
+]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testCurrentDoesNotChangeWhileNotMarked [
+
+	| bisection |
+	bisection := PhLImageBisection from: 1 to: 20.
+
+	self assert: bisection current equals: bisection current
+]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testIsDoneWhenStartAndEndFollowEachOther [
+
+	| bisection |
+	bisection := PhLImageBisection from: 8 to: 9.
+
+	self assert: bisection isDone.
+	self assert: bisection firstBad equals: 9
+]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testCannotGoOnWhenDone [
+
+	| bisection |
+	bisection := PhLImageBisection from: 8 to: 9.
+
+	self should: [ bisection current ] raise: PhLImageBisectionError.
+	self should: [ bisection markGood ] raise: PhLImageBisectionError.
+	self should: [ bisection markBad ] raise: PhLImageBisectionError
+]

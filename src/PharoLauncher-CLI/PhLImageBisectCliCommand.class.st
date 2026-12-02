@@ -84,6 +84,7 @@ PhLImageBisectCliCommand >> basicExecute [
 	knownFaultybuild := self askForFirstKnownFaultyImage.
 	correctBuild := self askForLastKnownCorrectImage.
 	self session from: correctBuild to: knownFaultybuild.
+	self logInfoMessage: ('Images will be created in {1}.' format: { self session imageRepository baseDirectory fullName }).
 	self session bisection evaluationBlock: [ :buildNumber | self createAndLaunchImageAndGetEvaluationFromUser: buildNumber ].
 	"remove the images of the session?"
 	faultyBuild := self session bisection result.

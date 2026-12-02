@@ -160,3 +160,19 @@ PhLImageBisectCliCommandTest >> testLastKnownCorrectImageTakesFirstBuildValueIfN
 	
 	self assert: answer equals: 3
 ]
+
+{ #category : 'tests' }
+PhLImageBisectCliCommandTest >> testPrintsTheFolderOfTheImages [
+
+	| command |
+	self context arguments: #( 'launcher' 'image' 'bisect' '--pharoVersion' '10' ).
+	command := self context command.
+	command imageFinderClass: PhLImageFinderStub.
+	command session imageRepository: self imageRepository.
+	self addInputAnswer: '14'.
+	self addInputAnswer: '12'.
+
+	command basicExecute.
+
+	self assert: (self outputString includesSubstring: self imageRepository baseDirectory fullName)
+]

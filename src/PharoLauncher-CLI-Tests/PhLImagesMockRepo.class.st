@@ -6,7 +6,8 @@ Class {
 	#superclass : 'Object',
 	#instVars : [
 		'extractedImageLaunchAction',
-		'images'
+		'images',
+		'baseDirectory'
 	],
 	#category : 'PharoLauncher-CLI-Tests-Mocks',
 	#package : 'PharoLauncher-CLI-Tests',
@@ -81,4 +82,10 @@ PhLImagesMockRepo >> imagesName [
 PhLImagesMockRepo >> initialize [
 	super initialize.
 	images := OrderedCollection new
+]
+
+{ #category : 'accessing' }
+PhLImagesMockRepo >> baseDirectory [
+
+	^ baseDirectory ifNil: [ baseDirectory := (FileSystem memory root / 'images') ensureCreateDirectory ]
 ]

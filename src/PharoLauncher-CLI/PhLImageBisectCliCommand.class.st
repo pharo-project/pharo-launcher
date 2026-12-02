@@ -39,7 +39,7 @@ PhLImageBisectCliCommand >> askEvaluationResultToUser: buildNumber [
 	^ (self cliInputRequest
 		question: ('Does Pharo image build #{1} have a correct behavior? [y|n]' format: { buildNumber asString });
 		useShortYesNoValidation;
-		answer) = 'y'
+		answer) asLowercase = 'y'
 ]
 
 { #category : 'command execution' }

@@ -214,3 +214,17 @@ PhLImageBisectCliCommandTest >> testDoesNotAskToDeleteImagesWhenThereIsNone [
 	self assert: self nbInputAnswerRead equals: 2.
 	self deny: self imageRepository baseDirectory exists
 ]
+
+{ #category : 'tests' }
+PhLImageBisectCliCommandTest >> testEvaluationAnswerIsNotCaseSensitive [
+
+	| command |
+	self context arguments: #( 'launcher' 'image' 'bisect' ).
+	command := self context command.
+	#( 'y' 'Y' 'n' 'N' ) do: [ :each | self addInputAnswer: each ].
+
+	self assert: (command askEvaluationResultToUser: 12).
+	self assert: (command askEvaluationResultToUser: 12).
+	self deny: (command askEvaluationResultToUser: 12).
+	self deny: (command askEvaluationResultToUser: 12)
+]

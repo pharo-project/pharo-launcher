@@ -34,6 +34,17 @@ processListCommand () {
     runLauncherScript process list
 }
 
+# The image is launched detached, from a login shell: its process may start after the launch command ends
+processListCommandWhenTestImageIsLaunched () {
+    local result=""
+    for _ in $(seq 1 20); do
+        result=$(processListCommand)
+        [[ "$result" == *"$TEST_IMAGE"* ]] && break
+        sleep 0.5
+    done
+    echo "$result"
+}
+
 killAllCommand () {
     runLauncherScript image kill --all
 }
@@ -63,7 +74,7 @@ testLauncherProcessListCommandWhenNoPharoImageRunningShouldReturnEmptyList(){
 
 testLauncherProcessListCommandWhenImageIsLaunchedShouldReturnOneImage(){
     launchTestImageCommand > /dev/null
-    result=$(processListCommand)
+    result=$(processListCommandWhenTestImageIsLaunched)
     kill $(pgrep -l -f $TEST_IMAGE.image |  cut -d ' ' -f1)> /dev/null
     assertContainsPrinted "$result" "$TEST_IMAGE"
 }
@@ -81,7 +92,7 @@ testLauncherProcessListCommandWhenImageIsLaunchedShouldReturnOneImage(){
 
  testLauncherKillCommandWithOneImageLaunchedShouldKillIt(){
  	launchTestImageCommand > /dev/null
- 	result=$(processListCommand)
+ 	result=$(processListCommandWhenTestImageIsLaunched)
  	assertContainsPrinted "$result" "$TEST_IMAGE"
  	killTestImageCommand
  	result=$(processListCommand)

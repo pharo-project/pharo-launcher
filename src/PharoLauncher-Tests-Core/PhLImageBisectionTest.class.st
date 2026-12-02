@@ -261,3 +261,29 @@ PhLImageBisectionTest >> testCannotUndoWhenNoAnswer [
 
 	self should: [ (PhLImageBisection from: 1 to: 20) undo ] raise: PhLImageBisectionError
 ]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testRemainingSteps [
+
+	self assert: (PhLImageBisection from: 1 to: 20) remainingSteps equals: 5.
+	self assert: (PhLImageBisection from: 1 to: 5) remainingSteps equals: 2.
+	self assert: (PhLImageBisection from: 1 to: 3) remainingSteps equals: 1.
+	self assert: (PhLImageBisection from: 1 to: 2) remainingSteps equals: 0
+]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testRemainingStepsIsTheMaximumNumberOfEvaluations [
+
+	2 to: 40 do: [ :end |
+		| evaluations |
+		evaluations := (2 to: end) collect: [ :firstBad |
+			| bisection count |
+			count := 0.
+			bisection := PhLImageBisection from: 1 to: end.
+			bisection evaluationBlock: [ :value |
+				count := count + 1.
+				value < firstBad ].
+			self assert: bisection result equals: firstBad.
+			count ].
+		self assert: (PhLImageBisection from: 1 to: end) remainingSteps equals: evaluations max ]
+]

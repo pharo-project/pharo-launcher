@@ -192,3 +192,11 @@ PhLImageBisection >> undo [
 	endIndex := state second.
 	skippedIndexes := state third
 ]
+
+{ #category : 'accessing' }
+PhLImageBisection >> remainingSteps [
+	"Answer the maximum number of values to evaluate before I am done, if none of them is skipped.
+	Each evaluation halves the untested values: it is the logarithm in base 2 of their number + 1, rounded up"
+
+	^ self untestedIndexes size highBit
+]

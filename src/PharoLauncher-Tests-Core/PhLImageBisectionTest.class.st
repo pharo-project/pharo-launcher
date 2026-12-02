@@ -111,3 +111,74 @@ PhLImageBisectionTest >> testCannotGoOnWhenDone [
 	self should: [ bisection markGood ] raise: PhLImageBisectionError.
 	self should: [ bisection markBad ] raise: PhLImageBisectionError
 ]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testSkipEvaluatesAnotherValue [
+
+	| bisection |
+	bisection := PhLImageBisection from: 1 to: 20.
+	self assert: bisection current equals: 11.
+
+	bisection skip.
+	self assert: bisection current equals: 10.
+	bisection skip.
+	self assert: bisection current equals: 12
+]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testSkippedValueIsNotEvaluatedLater [
+
+	| bisection evaluated |
+	bisection := PhLImageBisection from: 1 to: 20.
+	bisection skip. "11"
+	evaluated := OrderedCollection new.
+	bisection evaluationBlock: [ :value |
+		evaluated add: value.
+		value < 15 ].
+
+	self assert: bisection result equals: 15.
+	self deny: (evaluated includes: 11)
+]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testIsDoneWhenAllRemainingValuesAreSkipped [
+
+	| bisection |
+	bisection := PhLImageBisection from: 1 to: 4.
+	bisection skip; skip.
+
+	self assert: bisection isDone.
+	self should: [ bisection skip ] raise: PhLImageBisectionError
+]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testSuspectsIsFirstBadWhenNoValueSkipped [
+
+	| bisection |
+	bisection := PhLImageBisection from: 1 to: 20.
+	bisection evaluationBlock: [ :value | value < 8 ].
+	bisection result.
+
+	self assertCollection: bisection suspects hasSameElements: #( 8 )
+]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testSuspectsIncludeSkippedValues [
+
+	| bisection |
+	bisection := PhLImageBisection from: 1 to: 4.
+	self assertCollection: bisection suspects hasSameElements: #( 2 3 4 ).
+
+	bisection skip. "3"
+	self assert: bisection current equals: 2.
+	bisection markGood.
+
+	self assert: bisection isDone.
+	self assertCollection: bisection suspects hasSameElements: #( 3 4 )
+]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testSuspectsWhenStartAndEndHaveSameValue [
+
+	self assertCollection: (PhLImageBisection from: 8 to: 8) suspects hasSameElements: #( 8 )
+]

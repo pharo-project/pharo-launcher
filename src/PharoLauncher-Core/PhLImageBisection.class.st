@@ -6,7 +6,7 @@ I will do a dichotomic search of images, evaluating the condition block for each
 
 I can be used in two ways:
 - give me an evaluation block and ask my result,
-- or go step by step: evaluate my current value, tell me the answer with #markGood or #markBad, and go on until I am done.
+- or go step by step: evaluate my current value, tell me the answer with #markGood, #markBad or #skip (the value cannot be evaluated), and go on until I am done.
 "
 Class {
 	#name : 'PhLImageBisection',
@@ -15,7 +15,8 @@ Class {
 		'evaluationBlock',
 		'startIndex',
 		'endIndex',
-		'values'
+		'values',
+		'skippedIndexes'
 	],
 	#category : 'PharoLauncher-Core-Model',
 	#package : 'PharoLauncher-Core',
@@ -76,7 +77,8 @@ PhLImageBisection >> on: someValues from: startValue to: endValue [
 
 	values := someValues.
 	startIndex := values indexOf: startValue.
-	endIndex := values indexOf: endValue
+	endIndex := values indexOf: endValue.
+	skippedIndexes := Set new
 ]
 
 { #category : 'accessing' }
@@ -97,7 +99,8 @@ PhLImageBisection >> current [
 PhLImageBisection >> currentIndex [
 
 	self isDone ifTrue: [ PhLImageBisectionError signal: 'The bisection is done: there is no value left to evaluate!' ].
-	^ self middle
+	"The closest value to the middle that is not skipped"
+	^ self untestedIndexes detectMin: [ :index | (index - self middle) abs ]
 ]
 
 { #category : 'accessing' }
@@ -110,7 +113,7 @@ PhLImageBisection >> firstBad [
 { #category : 'testing' }
 PhLImageBisection >> isDone [
 
-	^ endIndex - startIndex <= 1
+	^ self untestedIndexes isEmpty
 ]
 
 { #category : 'accessing' }
@@ -132,4 +135,25 @@ PhLImageBisection >> markGood [
 	"The current value has a correct behavior"
 
 	startIndex := self currentIndex
+]
+
+{ #category : 'evaluating' }
+PhLImageBisection >> skip [
+	"The current value cannot be evaluated: evaluate another one"
+
+	skippedIndexes add: self currentIndex
+]
+
+{ #category : 'accessing' }
+PhLImageBisection >> suspects [
+	"Answer the values that may be the first faulty one.
+	Once I am done, there is only one suspect unless values just before it were skipped"
+
+	^ values copyFrom: (startIndex + 1 min: endIndex) to: endIndex
+]
+
+{ #category : 'private' }
+PhLImageBisection >> untestedIndexes [
+
+	^ (startIndex + 1 to: endIndex - 1) reject: [ :index | skippedIndexes includes: index ]
 ]

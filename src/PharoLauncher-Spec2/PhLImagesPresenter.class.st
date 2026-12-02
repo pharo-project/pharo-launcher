@@ -83,6 +83,9 @@ PhLImagesPresenter class >> buildToolbarGroupContext: aContext [
 			register: (PhLOpenNewImageWindowCommand forSpecContext: aContext);
 			register: (PhLImportImageCommand forSpecContext: aContext);
 			register: (PhLLaunchImageFromDiskCommand forSpecContext: aContext);
+			register: ((PhLFindFirstBadBuildCommand forSpecContext: aContext)
+				name: 'Bisect';
+				yourself);
 			register: (PhLRefreshImageRepositoryCommand forSpecContext: aContext);
 			yourself);
 		register: ((CmCommandGroup named: 'Image') asSpecGroup
@@ -97,9 +100,6 @@ PhLImagesPresenter class >> buildToolbarGroupContext: aContext [
 			register: (PhLDeleteImageCommand forSpecContext: aContext);
 			yourself);
 		register: ((CmCommandGroup named: 'Settings') asSpecGroup
-			register: ((PhLFindFirstBadBuildCommand forSpecContext: aContext)
-				name: 'Bisect';
-				yourself);
 			register: ((PhLOpenVmManagerCommand forSpecContext: aContext)
 				name: 'VMs';
 				yourself);

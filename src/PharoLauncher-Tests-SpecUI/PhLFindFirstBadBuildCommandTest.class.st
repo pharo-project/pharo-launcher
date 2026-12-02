@@ -55,7 +55,7 @@ PhLFindFirstBadBuildCommandTest >> testCommandIsInTheContextMenu [
 PhLFindFirstBadBuildCommandTest >> testCommandIsInTheToolbar [
 
 	| command |
-	command := imagesPresenter toolbarGroup allCommands detect: [ :each | each decoratedCommand isKindOf: PhLFindFirstBadBuildCommand ].
+	command := (imagesPresenter toolbarGroup / 'Create') allCommands detect: [ :each | each decoratedCommand isKindOf: PhLFindFirstBadBuildCommand ].
 
 	self assert: command name equals: 'Bisect'
 ]

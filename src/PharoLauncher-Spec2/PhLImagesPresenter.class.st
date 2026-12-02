@@ -58,6 +58,7 @@ PhLImagesPresenter class >> buildContextualMenuGroupContext: aContext [
 		register: (PhLCreateTemplateFromImageCommand new asSpecCommandWithImageRemoval
 			context: aContext;
 			yourself);
+		register: (PhLFindFirstBadBuildCommand forSpecContext: aContext);
 		register: ((CmCommandGroup named: 'DANGER ZONE') asSpecGroup
 			beDisplayedAsGroup;
 			register: (PhLRecreateImageCommand forSpecContext: aContext);

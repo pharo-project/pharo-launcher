@@ -12,6 +12,7 @@ nav:
     - launch-configurations.md 
     - templates.md
     - manage-vms.md     
+    - find-first-bad-build.md
     - settings.md
     - contribute.md
                          

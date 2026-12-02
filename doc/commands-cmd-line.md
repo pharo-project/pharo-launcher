@@ -118,6 +118,7 @@ Once ran, the command will ask you the first known faulty image, i.e. the first 
 Then it will perform a dichotomic search between these 2 versions and download images in a special folder (Temporary directory / 'pl-bisect-' + a unique identifier) and run them. You will be asked to answer if the problem
 is present or not in the image. The process will continue until the faulty image is found.
 The command prints the folder where the images are created and, at the end, proposes to delete these images.
+The same search is available in the user interface, see [Find the first bad build](../find-first-bad-build).
 
 ## Image copy
 Creates copy of given image with new name.

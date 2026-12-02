@@ -47,6 +47,7 @@ Below, you can edit the description of the image, choose its launch configuratio
 * **Copy launch command**: copy the command used by Pharo Launcher to launch the image with the selected launch configuration to the clipboard.
 * **Create Template**: create a template from the image. The template will become available in the **Templates** category.
 * **Create Template and delete image**: same as above, then delete the image.
+* **Find first bad build...**: find the first build of Pharo with a problem. More information in [Find the first bad build](../find-first-bad-build).
 * **Recreate**: delete the image and create it again from a fresh download of its template. The name of the image is kept.
 * **Delete**: delete the image.
 

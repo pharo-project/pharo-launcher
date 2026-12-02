@@ -165,3 +165,25 @@ PhLBisectionSession >> ensureVersionFileOf: anImage [
 			nextPutAll: imageFinder pharoVersion;
 			nextPutAll: '0' ]
 ]
+
+{ #category : 'accessing' }
+PhLBisectionSession >> changesUrl [
+	"Answer the URL of the Pharo changes between the last good build and the first bad build"
+
+	^ 'https://github.com/pharo-project/pharo/compare/{1}...{2}' format: {
+			  (self shaOfBuild: bisection lastGood).
+			  (self shaOfBuild: bisection firstBad) }
+]
+
+{ #category : 'accessing' }
+PhLBisectionSession >> pharoVersion [
+
+	^ imageFinder pharoVersion
+]
+
+{ #category : 'private' }
+PhLBisectionSession >> shaOfBuild: aBuildNumber [
+	"The file name looks like Pharo15.0-SNAPSHOT.build.192.sha.993d8c216c.arch.64bit.zip"
+
+	^ ((imageFinder findUrlOfBuild: aBuildNumber) findBetweenSubstrings: #( '.sha.' '.arch.' )) second
+]

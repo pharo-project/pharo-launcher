@@ -136,3 +136,11 @@ PhLBisectionSessionTest >> testPharoVersionOfImagesIsKnown [
 
 	self assert: session currentImage pharoVersion equals: '100'
 ]
+
+{ #category : 'tests' }
+PhLBisectionSessionTest >> testChangesUrl [
+
+	session from: 14 to: 15.
+
+	self assert: session changesUrl equals: 'https://github.com/pharo-project/pharo/compare/18e80dd...580e77e'
+]

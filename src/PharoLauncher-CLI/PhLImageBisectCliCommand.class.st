@@ -99,7 +99,7 @@ PhLImageBisectCliCommand >> builds [
 PhLImageBisectCliCommand >> computePharoVersion [
 
 	^ (self hasFlag: #pharoVersion)
-		  ifTrue: [ (self positional: #pharoVersion) asInteger ]
+		  ifTrue: [ self positional: #pharoVersion ]
 		  ifFalse: [ self pharoDevelopmentVersion allButLast "remove 0 of minor version" ]
 ]
 

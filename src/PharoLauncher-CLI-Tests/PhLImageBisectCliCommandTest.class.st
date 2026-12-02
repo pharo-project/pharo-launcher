@@ -50,7 +50,7 @@ PhLImageBisectCliCommandTest >> testCanSpecifyPharoVersion [
 	self context arguments: #( 'launcher' 'image' 'bisect' '--pharoVersion' '11').
 	command := context command.
 	
-	self assert: command pharoVersion equals: 11
+	self assert: command pharoVersion equals: '11'
 ]
 
 { #category : 'tests' }

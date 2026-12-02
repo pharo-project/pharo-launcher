@@ -97,30 +97,30 @@ Note: these instructions are almost the same as for a standard installation on G
 - Download the latest version of the Linux 64 version of Pharo Launcher to your home directory:    
 ```bash
 cd
-curl -o pharo-launcher.zip -L https://files.pharo.org/pharo-launcher/linux64
+curl -o pharo-launcher.tar.gz -L https://files.pharo.org/pharo-launcher/linux64
 ```
-- Unzip it (you may need to install the unzip tool with sudo apt install unzip):
+- Extract it:
 ```bash
-unzip pharo-launcher.zip
+tar xf pharo-launcher.tar.gz
 ```
-Normally this will create a ~/pharolauncher directory.
+Normally this will create a ~/pharo-launcher directory.
 
 - Run Pharo Launcher with the following command:
 ```bash
-pharolauncher/pharo-launcher &
+pharo-launcher/pharo-launcher-ui &
 ```
 
 ## Install on GNU/Linux
 - Download the latest version of the Linux 64 version of Pharo Launcher to your home directory:    
 ```bash
 cd
-curl -o pharo-launcher.zip -L https://files.pharo.org/pharo-launcher/linux64
+curl -o pharo-launcher.tar.gz -L https://files.pharo.org/pharo-launcher/linux64
 ```
-- Unzip the archive in a place where you have **write privileges** (you may need to install the unzip tool with sudo apt install unzip):
+- Extract the archive in a place where you have **write privileges**:
 ```bash
-unzip pharo-launcher.zip
+tar xf pharo-launcher.tar.gz
 ```
-Normally this will create a ~/pharolauncher directory.
+Normally this will create a ~/pharo-launcher directory.
 You can also do it through the UI
 
 ![Pharo Launcher archive extraction](images/pharo-launcher-unzip-linux.png)
@@ -133,7 +133,7 @@ If you want the alias to be permanent, you have to define it in your shell start
 
 - Run Pharo Launcher UI
 ```bash
-./pharolauncher/pharo-launcher-ui
+./pharo-launcher/pharo-launcher-ui
 ```
 ![Pharo Launcher launch](images/pharo-launcher-launch-linux.png)
 

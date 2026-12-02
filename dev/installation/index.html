@@ -136,20 +136,18 @@ You may encouter problems with Pharo Launcher settings parsing. If so, just dele
 <h2 id="install-on-mac-os-x">Install on Mac OS X</h2>
 <p>Double-click on the dmg file and drop Pharo Launcher app in Applications folder. 
 <img alt="dmg installation" src="../images/install-dmg.png" /></p>
-<p>Before being able to run Pharo Launcher, you may need to update temporarily your <strong>security settings</strong>: if you have Mac OS X 10.8 or higher then you might get the following message:
-<img alt="Warning OS X Gatekeeper" src="../images/warning-osx-gatekeeper.png" /></p>
-<p>This is due to the OS X Gatekeeper feature that is designed to discourage users from downloading apps from random locations and possibly installing something bad. Assuming you've downloaded Pharo Launcher from Pharo web site, then you have nothing to worry about, and you just need to bypass this warning:</p>
+<p>The DMG files available from the <a href="https://pharo.org/download">Pharo website</a> are the recommended way to install Pharo Launcher: they are signed and notarized. macOS only asks you to confirm the first time you open the application.</p>
+<h3 id="install-from-a-github-release">Install from a GitHub release</h3>
+<p>The zip files attached to the <a href="https://github.com/pharo-project/pharo-launcher/releases">GitHub releases</a> are neither signed with a developer certificate nor notarized. macOS puts them in quarantine when you download them, and Gatekeeper refuses to open the application.
+If you trust the download, extract the archive and do one of the following:</p>
 <ul>
-<li>Recommended - Right click (or command+click) the application icon and select "open"</li>
-<li>Advanced - Enable all application downloads<ul>
-<li>In OS X go to the Apple Menu -&gt; System Preferences -&gt; Security &amp; Privacy -&gt; General</li>
-<li>Unlock the padlock at the bottom of the window, which will require a computer admin password</li>
-<li>Where it says "Allow applications downloaded from:" select "Anywhere"</li>
-<li>OS X will give you a scary warning that is a bit exaggerated. If you're not comfortable with this, use the "right click" method mentioned above.</li>
+<li>Remove the quarantine from a Terminal, in the folder where you extracted the archive:</li>
 </ul>
-</li>
+<pre><code class="language-bash">xattr -dr com.apple.quarantine PharoLauncher.app
+</code></pre>
+<ul>
+<li>Or try to open Pharo Launcher once, then go to <em>System Settings &gt; Privacy &amp; Security</em> and click on <em>Open Anyway</em>.</li>
 </ul>
-<p>In all cases OS X will still ask you if you want to open an "unsigned" application the first time it is opened, so new applications that are downloaded can't just start by themselves. Just click on "Open".</p>
 <h3 id="use-pharo-launcher-from-a-terminal">Use Pharo Launcher from a Terminal</h3>
 <p>Create an alias to use Pharo Launcher in a Terminal</p>
 <pre><code class="language-bash">alias pharo-launcher='/Applications/PharoLauncher.app/Contents/Resources/pharo-launcher'
@@ -160,7 +158,6 @@ You may encouter problems with Pharo Launcher settings parsing. If so, just dele
 </ul>
 <pre><code class="language-bash">pharo-launcher --help
 </code></pre>
-<p><img alt="Warning OS X App not downloaded from AppStore" src="../images/warning-osx-not-appstore.png" /></p>
 <p><strong>Warning</strong>: There is a high probability that the very first run of Pharo Launcher does nothing. In this case, just run it a second time and Pharo Launcher will open.</p>
 <h2 id="install-on-windows">Install on Windows</h2>
 <p>Run the installer and follow instructions. Be sure to install Pharo Launcher in a place where you have <strong>write privileges</strong>.</p>
@@ -196,32 +193,32 @@ could not find display driver vm-display-X11; either:
 <p>Note: these instructions are almost the same as for a standard installation on GNU/Linux
 - Download the latest version of the Linux 64 version of Pharo Launcher to your home directory:    </p>
 <pre><code class="language-bash">cd
-curl -o pharo-launcher.zip -L https://files.pharo.org/pharo-launcher/linux64
+curl -o pharo-launcher.tar.gz -L https://files.pharo.org/pharo-launcher/linux64
 </code></pre>
 <ul>
-<li>Unzip it (you may need to install the unzip tool with sudo apt install unzip):</li>
+<li>Extract it:</li>
 </ul>
-<pre><code class="language-bash">unzip pharo-launcher.zip
+<pre><code class="language-bash">tar xf pharo-launcher.tar.gz
 </code></pre>
-<p>Normally this will create a ~/pharolauncher directory.</p>
+<p>Normally this will create a ~/pharo-launcher directory.</p>
 <ul>
 <li>Run Pharo Launcher with the following command:</li>
 </ul>
-<pre><code class="language-bash">pharolauncher/pharo-launcher &amp;
+<pre><code class="language-bash">pharo-launcher/pharo-launcher-ui &amp;
 </code></pre>
 <h2 id="install-on-gnulinux">Install on GNU/Linux</h2>
 <ul>
 <li>Download the latest version of the Linux 64 version of Pharo Launcher to your home directory:    </li>
 </ul>
 <pre><code class="language-bash">cd
-curl -o pharo-launcher.zip -L https://files.pharo.org/pharo-launcher/linux64
+curl -o pharo-launcher.tar.gz -L https://files.pharo.org/pharo-launcher/linux64
 </code></pre>
 <ul>
-<li>Unzip the archive in a place where you have <strong>write privileges</strong> (you may need to install the unzip tool with sudo apt install unzip):</li>
+<li>Extract the archive in a place where you have <strong>write privileges</strong>:</li>
 </ul>
-<pre><code class="language-bash">unzip pharo-launcher.zip
+<pre><code class="language-bash">tar xf pharo-launcher.tar.gz
 </code></pre>
-<p>Normally this will create a ~/pharolauncher directory.
+<p>Normally this will create a ~/pharo-launcher directory.
 You can also do it through the UI</p>
 <p><img alt="Pharo Launcher archive extraction" src="../images/pharo-launcher-unzip-linux.png" /></p>
 <ul>
@@ -233,7 +230,7 @@ You can also do it through the UI</p>
 <ul>
 <li>Run Pharo Launcher UI</li>
 </ul>
-<pre><code class="language-bash">./pharolauncher/pharo-launcher-ui
+<pre><code class="language-bash">./pharo-launcher/pharo-launcher-ui
 </code></pre>
 <p><img alt="Pharo Launcher launch" src="../images/pharo-launcher-launch-linux.png" /></p>
 <ul>

@@ -23,7 +23,18 @@ In the past, I had several folders with images everywhere on my HD. Sometimes wi
 Now, my HD is now much cleaner - all images are in a central place and I need only one icon/starter on the desktop to open. PharoLauncher is also a convenient tool to download specific image update versions if you want to reproduce or fix Pharo bugs. I also associated one of the unused laptop keys with PharoLauncher - so the world of Smalltalk is just one click away...
 
 ## How to install?
-See http://pharo.org/download for detailed download and installation instructions.
+Download Pharo Launcher for your system from https://pharo.org/download, then:
+- **macOS**: open the DMG and drop Pharo Launcher into *Applications*.
+- **Windows**: run the installer and choose a folder where you have write privileges.
+- **GNU/Linux**: extract the archive in a folder where you have write privileges and run `pharo-launcher-ui`.
+
+The macOS installers are signed and notarized. The zip files of the GitHub releases are not: macOS puts them in quarantine and refuses to open the application.
+If you trust the download, remove the quarantine from the extracted application:
+```bash
+xattr -dr com.apple.quarantine PharoLauncher.app
+```
+
+See the [installation documentation](https://pharo-project.github.io/pharo-launcher/latest/installation/) for detailed instructions.
 
 ## How to use it?
 Just launch the Pharo launcher app.

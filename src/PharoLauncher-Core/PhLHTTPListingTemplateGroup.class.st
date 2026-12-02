@@ -24,6 +24,18 @@ PhLHTTPListingTemplateGroup class >> defaultFilterPattern [
 ]
 
 { #category : 'instance creation' }
+PhLHTTPListingTemplateGroup class >> fromSource: aTemplateSource [
+
+	^ self
+		  name: aTemplateSource name
+		  url: aTemplateSource url asZnUrl
+		  filterPattern: (aTemplateSource filterPattern ifNil: [ self defaultFilterPattern ])
+		  templateNameFormat: aTemplateSource templateNameFormat
+		  username: aTemplateSource username
+		  password: aTemplateSource password
+]
+
+{ #category : 'instance creation' }
 PhLHTTPListingTemplateGroup class >> name: aString url: anUrl [
 	^ self new
 		setName: aString url: anUrl;
@@ -66,6 +78,12 @@ PhLHTTPListingTemplateGroup class >> name: aString url: anUrl username: anotherS
 PhLHTTPListingTemplateGroup class >> regexCache [
 	"Cache the regex per version so that we don't recompute it all the time"
 	^ RegexCache ifNil: [ RegexCache := Dictionary new ]
+]
+
+{ #category : 'accessing' }
+PhLHTTPListingTemplateGroup class >> sourceType [
+
+	^ #HttpListing
 ]
 
 { #category : 'accessing' }

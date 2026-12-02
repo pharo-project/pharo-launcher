@@ -27,20 +27,15 @@ Class {
 { #category : 'instance creation - cache' }
 PhLTemplateSource class >> cacheGroup [
 	^ self new 	
-		type: self cacheType;
+		type: PhLDownloadedTemplateGroup sourceType;
 		name: 'Templates';
 		yourself
-]
-
-{ #category : 'types' }
-PhLTemplateSource class >> cacheType [
-	^ #Cache
 ]
 
 { #category : 'instance creation - url deprecated' }
 PhLTemplateSource class >> deprecatedDistributionsGroup [
 	^ self new 	
-		type: self urlGroupType;
+		type: PhLFixedURLsTemplateGroup sourceType;
 		name: 'Deprecated distributions';
 		templates: { self pharo40 .
 				self pharo30 .
@@ -50,15 +45,10 @@ PhLTemplateSource class >> deprecatedDistributionsGroup [
 		yourself
 ]
 
-{ #category : 'types' }
-PhLTemplateSource class >> httpListingType [
-	^ #HttpListing
-]
-
 { #category : 'instance creation - jenkins' }
 PhLTemplateSource class >> inriaMoose [
 	^ self new 	
-		type: self jenkinsServerType;
+		type: PhLJenkins2Server sourceType;
 		name: 'Moose Jenkins';
 		url: 'https://ci.inria.fr/moose';
 		yourself
@@ -67,7 +57,7 @@ PhLTemplateSource class >> inriaMoose [
 { #category : 'instance creation - jenkins' }
 PhLTemplateSource class >> inriaPharoContribution [
 	^ self new 	
-		type: self jenkinsServerType;
+		type: PhLJenkins2Server sourceType;
 		name: 'Pharo Contribution Jenkins';
 		url: 'https://ci.inria.fr/pharo-contribution';
 		yourself
@@ -76,21 +66,16 @@ PhLTemplateSource class >> inriaPharoContribution [
 { #category : 'instance creation - jenkins' }
 PhLTemplateSource class >> inriaRmod [
 	^ self new 	
-		type: self jenkinsServerType;
+		type: PhLJenkins2Server sourceType;
 		name: 'RMoD Jenkins';
 		url: 'https://ci.inria.fr/rmod';
 		yourself
 ]
 
-{ #category : 'types' }
-PhLTemplateSource class >> jenkinsServerType [
-	^ #JenkinsServer
-]
-
 { #category : 'instance creation - url mooc' }
 PhLTemplateSource class >> moocGroup [
 	^ self new 	
-		type: self urlGroupType;
+		type: PhLFixedURLsTemplateGroup sourceType;
 		name: 'Pharo Mooc';
 		templates: { self pharoMooc };
 		yourself
@@ -135,7 +120,7 @@ PhLTemplateSource class >> moose61 [
 { #category : 'instance creation - url official' }
 PhLTemplateSource class >> officialDistributionsGroup [
 	^ self new 	
-		type: self urlGroupType;
+		type: PhLFixedURLsTemplateGroup sourceType;
 		name: 'Official distributions';
 		templates: { self pharo70x32 .
 				self pharo70x64 .
@@ -187,7 +172,7 @@ PhLTemplateSource class >> pharo50 [
 { #category : 'instance creation - http listing' }
 PhLTemplateSource class >> pharo60 [
 	^ self new 	
-		type: self httpListingType;
+		type: PhLHTTPListingTemplateGroup sourceType;
 		name: 'Pharo 6.0 (stable)'; 
 		url: 'http://files.pharo.org/image/60/';
 		yourself
@@ -214,7 +199,7 @@ PhLTemplateSource class >> pharo60x64 [
 { #category : 'instance creation - http listing' }
 PhLTemplateSource class >> pharo70 [
 	^ self new 	
-		type: self httpListingType;
+		type: PhLHTTPListingTemplateGroup sourceType;
 		name: 'Pharo 7.0 (development version)'; 
 		url: 'http://files.pharo.org/image/70/';
 		filterPattern: 'href="(Pharo-?7.0.0-(alpha|rc\d+).build.[^"]*.zip)"';
@@ -249,11 +234,6 @@ PhLTemplateSource class >> pharoMooc [
 ]
 
 { #category : 'types' }
-PhLTemplateSource class >> urlGroupType [
-	^ #URLGroup
-]
-
-{ #category : 'types' }
 PhLTemplateSource class >> urlType [
 	^ #URL
 ]
@@ -272,23 +252,10 @@ PhLTemplateSource >> = anObject [
 
 { #category : 'converting' }
 PhLTemplateSource >> asBasicTemplateGroup [
-	type == self class httpListingType
-		ifTrue: [ | pattern |
-					pattern := filterPattern ifNil: [ PhLHTTPListingTemplateGroup defaultFilterPattern ].
-					^ PhLHTTPListingTemplateGroup
-						name: name
-						url: url asZnUrl
-						filterPattern: pattern templateNameFormat: templateNameFormat username: username password: password].
-	type == self class jenkinsServerType 
-		ifTrue: [ ^ PhLJenkins2Server name: name url: url asZnUrl username: username password: password ].
-	type == self class urlGroupType
-		ifTrue: [ ^ PhLFixedURLsTemplateGroup new 
-						setName: name Templates: OrderedCollection new;
-						yourself ].
-	type == self class cacheType 
-		ifTrue: [ ^ PhLDownloadedTemplateGroup named: name ].
-		
-	self error: 'Group type not supported!'
+
+	^ self groupClass
+		  ifNil: [ self error: 'Group type not supported!' ]
+		  ifNotNil: [ :class | class fromSource: self ]
 ]
 
 { #category : 'converting' }
@@ -329,6 +296,25 @@ PhLTemplateSource >> filterPattern [
 { #category : 'accessing' }
 PhLTemplateSource >> filterPattern: aString [ 
 	filterPattern := aString
+]
+
+{ #category : 'private' }
+PhLTemplateSource >> groupClass [
+
+	^ PhLAbstractTemplateGroup forSourceType: type
+]
+
+{ #category : 'testing' }
+PhLTemplateSource >> isSupportedGroup [
+	"Sources files are shared by all versions of Pharo Launcher: they may have types I do not know"
+
+	^ self groupClass isNotNil
+]
+
+{ #category : 'testing' }
+PhLTemplateSource >> isSupportedTemplate [
+
+	^ type == self class urlType
 ]
 
 { #category : 'accessing' }

@@ -16,6 +16,31 @@ Class {
 	#tag : 'Model'
 }
 
+{ #category : 'querying' }
+PhLAbstractTemplateGroup class >> forSourceType: aSymbol [
+	"Answer the class of the groups built from the template sources of the given type, nil if there is none"
+
+	aSymbol ifNil: [ ^ nil ].
+	^ self allSubclasses
+		  detect: [ :each | each sourceType == aSymbol ]
+		  ifNone: [ nil ]
+]
+
+{ #category : 'instance creation' }
+PhLAbstractTemplateGroup class >> fromSource: aTemplateSource [
+	"Only for the classes with a source type"
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+PhLAbstractTemplateGroup class >> sourceType [
+	"The type of the template sources I am built from, nil if I am not built from a template source.
+	It is written in the sources files, so it must not change, even if the class is renamed."
+
+	^ nil
+]
+
 { #category : 'accessing' }
 PhLAbstractTemplateGroup >> children [
 

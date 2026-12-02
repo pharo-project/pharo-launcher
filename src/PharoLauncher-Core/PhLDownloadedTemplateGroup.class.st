@@ -26,10 +26,22 @@ PhLDownloadedTemplateGroup class >> default [
 ]
 
 { #category : 'instance creation' }
+PhLDownloadedTemplateGroup class >> fromSource: aTemplateSource [
+
+	^ self named: aTemplateSource name
+]
+
+{ #category : 'instance creation' }
 PhLDownloadedTemplateGroup class >> named: aName [
 	^ Default := self new 	
 		setName: aName;
 		yourself
+]
+
+{ #category : 'accessing' }
+PhLDownloadedTemplateGroup class >> sourceType [
+
+	^ #Cache
 ]
 
 { #category : 'accessing' }

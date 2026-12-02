@@ -146,6 +146,11 @@ PhLTemplateSources >> initializeWith: aSourcesFile [
 	file := aSourcesFile.
 ]
 
+{ #category : 'iterating' }
+PhLTemplateSources >> select: aBlock [
+	^ self sources select: aBlock
+]
+
 { #category : 'accessing' }
 PhLTemplateSources >> sources [
 

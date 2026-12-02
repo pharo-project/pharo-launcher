@@ -34,12 +34,14 @@ PhLTemplateGroupsBuilder class >> buildFrom: aPhLTemplateSourcesList [
 
 { #category : 'building' }
 PhLTemplateGroupsBuilder >> build [
-	^ groups := sources
-		collect: [ :source | 
-			source asTemplateGroup 
-				in: [ :group |
-					source templatesDo: [ :templateSource | group addTemplate: templateSource asTemplate ] ];
-			yourself ]
+	"Types added by newer versions of Pharo Launcher are ignored"
+
+	^ groups := (sources select: [ :source | source isSupportedGroup ]) collect: [ :source |
+		            | group |
+		            group := source asTemplateGroup.
+		            source templatesDo: [ :templateSource |
+			            templateSource isSupportedTemplate ifTrue: [ group addTemplate: templateSource asTemplate ] ].
+		            group ]
 ]
 
 { #category : 'initialization' }

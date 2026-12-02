@@ -13,6 +13,20 @@ Class {
 	#tag : 'Model'
 }
 
+{ #category : 'instance creation' }
+PhLFixedURLsTemplateGroup class >> fromSource: aTemplateSource [
+
+	^ self new
+		  setName: aTemplateSource name Templates: OrderedCollection new;
+		  yourself
+]
+
+{ #category : 'accessing' }
+PhLFixedURLsTemplateGroup class >> sourceType [
+
+	^ #URLGroup
+]
+
 { #category : 'adding' }
 PhLFixedURLsTemplateGroup >> addTemplate: aTemplate [
 	templates add: aTemplate

@@ -16,7 +16,7 @@ Class {
 PhLUserTemplateSources class >> example [ 
 	^ self withTemplateList:  
 		{ PhLTemplateSource new 	
-			type: PhLTemplateSource httpListingType;
+			type: PhLHTTPListingTemplateGroup sourceType;
 			name: 'User-defined http listing'; 
 			url: 'http://myserver.org/myimages/';
 			yourself }

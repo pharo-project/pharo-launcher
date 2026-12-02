@@ -14,6 +14,16 @@ Class {
 	#tag : 'Model'
 }
 
+{ #category : 'instance creation' }
+PhLJenkins2Server class >> fromSource: aTemplateSource [
+
+	^ self
+		  name: aTemplateSource name
+		  url: aTemplateSource url asZnUrl
+		  username: aTemplateSource username
+		  password: aTemplateSource password
+]
+
 { #category : 'protected' }
 PhLJenkins2Server class >> jsonFields [
 	"Because the server is the root of the jenkins model"
@@ -41,6 +51,12 @@ PhLJenkins2Server class >> name: aString url: anUrl username: anotherString pass
 		  username: anotherString;
 		  password: yetAnotherString;
 		  yourself
+]
+
+{ #category : 'accessing' }
+PhLJenkins2Server class >> sourceType [
+
+	^ #JenkinsServer
 ]
 
 { #category : 'accessing' }

@@ -117,6 +117,7 @@ This command is useful to find in which Pharo image a problem started to appear.
 Once ran, the command will ask you the first known faulty image, i.e. the first image you know that the problem is present, and then the last known correct image, i.e. the image you know the problem is absent.
 Then it will perform a dichotomic search between these 2 versions and download images in a special folder (Temporary directory / 'pl-bisect-' + a unique identifier) and run them. You will be asked to answer if the problem
 is present or not in the image. The process will continue until the faulty image is found.
+The command prints the folder where the images are created and, at the end, proposes to delete these images.
 
 ## Image copy
 Creates copy of given image with new name.

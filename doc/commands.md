@@ -3,16 +3,16 @@
 # Toolbar
 The toolbar of the main window has two groups of buttons.
 
-On the left, commands to add images:
+On the left, commands to add images, search a bad Pharo build and refresh the list:
 
 * **New**: create a new Pharo image from a template. More information in [Create images](../create-images).
 * **Import**: import an image from the file system. A pop-up will ask you if you want to import the whole image parent folder or just the image file and associated files (changes, sources, etc.).
 * **From disk**: launch an image from anywhere on the file system.
+* **Bisect**: find the first build of Pharo with a problem. More information in [Find the first bad build](../find-first-bad-build).
 * **Refresh**: refresh the list of images by scanning again the image repository.
 
 On the right, global commands:
 
-* **Bisect**: find the first build of Pharo with a problem. More information in [Find the first bad build](../find-first-bad-build).
 * **VMs**: open a window to list and manage the Pharo Virtual Machines that can be used by Pharo Launcher. More information in the [Manage vms section](../manage-vms).
 * **Settings**: open the Pharo Launcher Settings window. More information on the various settings in the [Settings section](../settings).
 * **About**: open a dialog with information about the current Pharo Launcher version. When a newer version of Pharo Launcher is published, a red badge is shown on this button, and the dialog has a link to download it (see the setting *Check for Pharo Launcher update?*).

@@ -125,3 +125,13 @@ PhLGeneralSettingsPresenterTest >> testCanSetWarnOnImageArchitectureMismatch [
 	presenter warnOnArchMismatch: true.
 	self assert: PhLLaunchImageCommand warnOnArchMismatch
 ]
+
+{ #category : 'tests' }
+PhLGeneralSettingsPresenterTest >> testCanSetShowPullRequests [
+
+	presenter showPullRequestsSwitch: false.
+	self deny: PhLPullRequestTemplateGroup shouldShow.
+
+	presenter showPullRequestsSwitch: true.
+	self assert: PhLPullRequestTemplateGroup shouldShow
+]

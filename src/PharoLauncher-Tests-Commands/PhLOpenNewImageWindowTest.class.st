@@ -56,3 +56,29 @@ PhLOpenNewImageWindowTest >> testTemplatesPresenterOpenWhenClickingOnNewImage [
 		assert: presenter className
 		equals: #PhLTemplatesPresenter.
 ]
+
+{ #category : 'tests' }
+PhLOpenNewImageWindowTest >> testPullRequestsAreProposed [
+
+	| shouldShow |
+	shouldShow := PhLPullRequestTemplateGroup shouldShow.
+	PhLPullRequestTemplateGroup shouldShow: true.
+	[ presenter := (PhLOpenNewImageWindowCommand new
+		               context: imagesPresenter;
+		               execute) presenter ] ensure: [ PhLPullRequestTemplateGroup shouldShow: shouldShow ].
+
+	self assert: (presenter templateRepository roots anySatisfy: [ :each | each name = PhLPullRequestTemplateGroup new name ])
+]
+
+{ #category : 'tests' }
+PhLOpenNewImageWindowTest >> testPullRequestsAreNotProposedWhenDisabled [
+
+	| shouldShow |
+	shouldShow := PhLPullRequestTemplateGroup shouldShow.
+	PhLPullRequestTemplateGroup shouldShow: false.
+	[ presenter := (PhLOpenNewImageWindowCommand new
+		               context: imagesPresenter;
+		               execute) presenter ] ensure: [ PhLPullRequestTemplateGroup shouldShow: shouldShow ].
+
+	self deny: (presenter templateRepository roots anySatisfy: [ :each | each name = PhLPullRequestTemplateGroup new name ])
+]

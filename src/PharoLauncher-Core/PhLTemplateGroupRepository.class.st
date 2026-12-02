@@ -18,6 +18,16 @@ PhLTemplateGroupRepository class >> default [
 ]
 
 { #category : 'instance creation' }
+PhLTemplateGroupRepository class >> defaultWithPullRequests [
+	"The category is not in the sources file: the file is shared with older versions, that do not know it"
+
+	| repository |
+	repository := self default.
+	PhLPullRequestTemplateGroup shouldShow ifTrue: [ repository addGroup: PhLPullRequestTemplateGroup new ].
+	^ repository
+]
+
+{ #category : 'instance creation' }
 PhLTemplateGroupRepository class >> newFromFile: aTemplateSourcesFileReference [
 	| sources |
 	sources := PhLTemplateSources withFile: aTemplateSourcesFileReference.

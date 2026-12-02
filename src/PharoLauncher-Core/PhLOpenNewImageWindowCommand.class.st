@@ -22,7 +22,7 @@ PhLOpenNewImageWindowCommand >> execute [
 
 	^ ((self context 
 			instantiate: PhLTemplatesPresenter
-			on: PhLTemplateGroupRepository default)
+			on: PhLTemplateGroupRepository defaultWithPullRequests)
 		asModalWindow)
 			owner: self context window;
 			withoutButtons;

@@ -14,6 +14,7 @@ Class {
 		'checkForLauncherUpdateSwitch',
 		'checkForTemplateSourcesUpdateSwitch',
 		'checkForVmUpdateSwitch',
+		'showPullRequestsSwitch',
 		'hardResetPersistentStateButton',
 		'templateSourcesUrlInput',
 		'sourcesFileLocationInput',
@@ -116,6 +117,7 @@ PhLGeneralSettingsPresenter >> initializePresenters [
 	checkForLauncherUpdateSwitch := self newSwitchFor: #shouldCheckLauncherUpdate.
 	checkForTemplateSourcesUpdateSwitch := self newSwitchFor: #shouldCheckTemplateSourcesUpdate.
 	checkForVmUpdateSwitch := self newSwitchFor: #shouldCheckVmUpdate.
+	showPullRequestsSwitch := self newSwitchFor: #shouldShowPullRequests.
 
 	templateSourcesUrlInput := self newTextInputFor: #sourcesUrl.
 	sourcesFileLocationInput := (self newTextInputFor: #launcherCoreDirString)
@@ -260,6 +262,10 @@ PhLGeneralSettingsPresenter >> newSourcesSection [
 				add: 'Check for virtual machines update?';
 				add: checkForVmUpdateSwitch expand: false;
 				yourself) expand: false;
+			add: (SpBoxLayout newLeftToRight
+				add: 'Show Pharo pull requests?';
+				add: showPullRequestsSwitch expand: false;
+				yourself) expand: false;
 			add: (SpBoxLayout newLeftToRight 
 				add: 'Templates cleared at startup';
 				add: clearTemplatesSwitch expand: false;
@@ -291,4 +297,10 @@ PhLGeneralSettingsPresenter >> vmsLocation: aValue [
 PhLGeneralSettingsPresenter >> warnOnArchMismatch: aBoolean [
 
 	warnOnImageArchMisMatchSwitch state: aBoolean
+]
+
+{ #category : 'accessing' }
+PhLGeneralSettingsPresenter >> showPullRequestsSwitch: aBoolean [
+
+	showPullRequestsSwitch state: aBoolean
 ]

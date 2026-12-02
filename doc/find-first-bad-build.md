@@ -1,7 +1,7 @@
 # Find the first bad build
 A problem appears in recent Pharo images, but not in older ones? Pharo Launcher helps you to find the first build of Pharo with the problem. It launches images between a build known to be good and a build known to be bad, and you tell whether the problem is there. Each answer removes half of the remaining builds: a problem introduced among 68 builds is found by evaluating at most 7 of them.
 
-Right-click the list of images and choose **Find first bad build...** to open the window. You can go on using Pharo Launcher while it is open.
+Click on the **Bisect** button of the main toolbar, or right-click the list of images and choose **Find first bad build...**, to open the window. You can go on using Pharo Launcher while it is open.
 
 ## Choose the builds
 ![Choose the Pharo version and the builds](images/bisection-setup.png)

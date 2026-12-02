@@ -128,3 +128,11 @@ PhLBisectionSessionTest >> testCannotStartFromUnknownBuild [
 	self should: [ session from: 12 to: 100000 ] raise: PhLImageBisectionError.
 	self assert: session bisection isNil
 ]
+
+{ #category : 'tests' }
+PhLBisectionSessionTest >> testPharoVersionOfImagesIsKnown [
+
+	session from: 12 to: 15.
+
+	self assert: session currentImage pharoVersion equals: '100'
+]

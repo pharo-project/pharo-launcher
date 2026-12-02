@@ -75,6 +75,7 @@ PhLBisectionSession >> createImageOfBuild: aBuildNumber [
 	url := (imageFinder findUrlOfBuild: aBuildNumber) asZnUrl.
 	template := PhLRemoteTemplate name: (url lastPathSegment copyUpToLast: $.) url: url.
 	image := imageRepository extractTemplate: template to: (self imageNameOfBuild: aBuildNumber).
+	self ensureVersionFileOf: image.
 	initializationScript ifNotNil: [ image initializationScript: initializationScript ].
 	^ image
 ]
@@ -152,4 +153,15 @@ PhLBisectionSession >> initializationScript: aFileReference [
 PhLBisectionSession >> launchCurrentImage [
 
 	^ self currentImage launch
+]
+
+{ #category : 'private' }
+PhLBisectionSession >> ensureVersionFileOf: anImage [
+	"The Pharo version is known: no need to run the image with a compatible VM to determine it"
+
+	anImage versionFile exists ifTrue: [ ^ self ].
+	anImage versionFile writeStreamDo: [ :stream |
+		stream
+			nextPutAll: imageFinder pharoVersion;
+			nextPutAll: '0' ]
 ]

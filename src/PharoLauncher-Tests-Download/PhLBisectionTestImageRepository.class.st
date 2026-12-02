@@ -20,7 +20,9 @@ PhLBisectionTestImageRepository >> extractTemplate: aTemplate to: anImageName [
 		shouldFail := false.
 		PhLDownloadError signalUrl: aTemplate url ].
 	extractedTemplates add: aTemplate.
-	^ PhLImage location: (self createImageNamed: anImageName)
+	^ PhLImage location: ((self createImageNamed: anImageName)
+		   in: [ :file | (file parent / PhLImage versionFileName) ensureDelete. "templates do not provide it"
+			   file ])
 ]
 
 { #category : 'accessing' }

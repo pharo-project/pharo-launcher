@@ -215,6 +215,11 @@ PhLImageMock >> shouldRunInitializationScript: aTrue [
 	^ self 
 ]
 
+{ #category : 'accessing' }
+PhLImageMock >> versionFile [
+	^ FileSystem memory root / PhLImage versionFileName
+]
+
 { #category : 'mocking' }
 PhLImageMock >> vmManager [
 	^self 

@@ -5,10 +5,10 @@ Class {
 	#name : 'PhLImageBisectCliCommand',
 	#superclass : 'PhLImageCliCommand',
 	#instVars : [
-		'workingDirectory',
 		'pharoVersion',
 		'builds',
-		'imageFinderClass'
+		'imageFinderClass',
+		'session'
 	],
 	#category : 'PharoLauncher-CLI-Commands',
 	#package : 'PharoLauncher-CLI',
@@ -77,23 +77,24 @@ PhLImageBisectCliCommand >> askForLastKnownCorrectImage [
 { #category : 'command execution' }
 PhLImageBisectCliCommand >> basicExecute [
 
-	| bisection faultyBuild knownFaultybuild correctBuild |
+	| faultyBuild knownFaultybuild correctBuild |
+	self checkForUpdates.
 	self logInfoMessage: 'Collecting Pharo images build numbers ...'.
-	builds := self imageFinderClass buildsForPharoVersion: self pharoVersion.
+	self builds.
 	knownFaultybuild := self askForFirstKnownFaultyImage.
 	correctBuild := self askForLastKnownCorrectImage.
-	bisection := PhLImageBisection on: builds from: correctBuild to: knownFaultybuild.
-	bisection evaluationBlock: [ :buildNumber | self createAndLaunchImageAndGetEvaluationFromUser: buildNumber ].
-	"remove working directory?"
-	faultyBuild := bisection result.
+	self session from: correctBuild to: knownFaultybuild.
+	self session bisection evaluationBlock: [ :buildNumber | self createAndLaunchImageAndGetEvaluationFromUser: buildNumber ].
+	"remove the images of the session?"
+	faultyBuild := self session bisection result.
 	self logInfoMessage: ('Found faulty image! Image build #{1} is the culprit!' format: { faultyBuild }).
 	^ faultyBuild
 ]
 
 { #category : 'accessing' }
 PhLImageBisectCliCommand >> builds [
-	
-	^ builds
+
+	^ builds ifNil: [ builds := self session builds ]
 ]
 
 { #category : 'accessing' }
@@ -107,21 +108,19 @@ PhLImageBisectCliCommand >> computePharoVersion [
 { #category : 'command execution' }
 PhLImageBisectCliCommand >> createAndLaunchImageAndGetEvaluationFromUser: buildNumber [
 
-	self createImage: buildNumber.
+	self launchImage: (self createImage: buildNumber).
 	^ self askEvaluationResultToUser: buildNumber
 ]
 
 { #category : 'command execution' }
 PhLImageBisectCliCommand >> createImage: buildNumber [
 
-	| createImagecontext command |
-	createImagecontext := ClapContext specification: PhLCliCommand launcherCommand.
-	createImagecontext setStdio: self context stdio.
-	command := (createImagecontext arguments:
-		            { 'launcher'. 'image'. 'create'. 'fromBuild'. buildNumber asString . '--pharoVersion'. self pharoVersion }) command.
-	command pharoLauncherModel imageRepository: (PhLDirectoryBasedImageRepository forDirectory: self workingDirectory).
-	command pharoLauncherModel consoleInputRequest: self pharoLauncherModel consoleInputRequest.
-	command execute
+	| image |
+	self logInfoMessage: ('Creating the image of Pharo {1} build #{2}.' format: { self pharoVersion. buildNumber }).
+	self logInfoMessage: 'Please wait a moment.'.
+	image := self session imageOfBuild: buildNumber.
+	self logInfoMessage: 'Done!'.
+	^ image
 ]
 
 { #category : 'accessing' }
@@ -136,13 +135,6 @@ PhLImageBisectCliCommand >> imageFinderClass: aClass [
 	imageFinderClass := aClass
 ]
 
-{ #category : 'initialization' }
-PhLImageBisectCliCommand >> initialize [ 
-	
-	super initialize.
-	workingDirectory := self workingDirectory
-]
-
 { #category : 'accessing' }
 PhLImageBisectCliCommand >> inputBuildNumberValidationMessage [
 
@@ -150,6 +142,15 @@ PhLImageBisectCliCommand >> inputBuildNumberValidationMessage [
 		  format: {
 				  self builds first.
 				  self builds last }
+]
+
+{ #category : 'command execution' }
+PhLImageBisectCliCommand >> launchImage: anImage [
+
+	| config |
+	config := anImage defaultLaunchConfiguration copy.
+	config workingDirectory: FileSystem workingDirectory.
+	self launchImage: anImage configuration: config detached: false
 ]
 
 { #category : 'accessing' }
@@ -168,10 +169,10 @@ PhLImageBisectCliCommand >> pharoVersion [
 	^ pharoVersion ifNil: [ pharoVersion := self computePharoVersion ]
 ]
 
-{ #category : 'configuring' }
-PhLImageBisectCliCommand >> workingDirectory [
-	
-	| timestamp |
-	timestamp := DateAndTime now printString copyUpTo: $+.
-	^ (FileLocator temp / ('pl-bisect-' , timestamp)) asFileReference   
+{ #category : 'accessing' }
+PhLImageBisectCliCommand >> session [
+
+	^ session ifNil: [
+		  session := PhLBisectionSession imageFinder:
+			             (self imageFinderClass pharoVersion: self pharoVersion build: nil) ]
 ]

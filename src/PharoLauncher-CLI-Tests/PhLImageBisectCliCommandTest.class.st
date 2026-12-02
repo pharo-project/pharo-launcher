@@ -59,6 +59,27 @@ PhLImageBisectCliCommandTest >> testCanBisectWhenPharoVersionSpecified [
 ]
 
 { #category : 'tests' }
+PhLImageBisectCliCommandTest >> testCreatesAndLaunchesTheImagesToEvaluate [
+
+	| command images |
+	self context arguments: #( 'launcher' 'image' 'bisect' '--pharoVersion' '10' ).
+	command := self context command.
+	command imageFinderClass: PhLImageFinderStub.
+	command session imageRepository: self imageRepository.
+	self addInputAnswer: '16'. "first known faulty image"
+	self addInputAnswer: '12'. "last known correct image"
+	self addInputAnswer: 'n'. "build 15 does not have a correct behavior"
+	self addInputAnswer: 'y'. "build 14 has a correct behavior"
+
+	self assert: command basicExecute equals: 15.
+
+	images := self imageRepository images.
+	self assertCollection: (images collect: #name) hasSameElements: #( 'pharo10-build-15' 'pharo10-build-14' ).
+	self assert: (images allSatisfy: #isLaunched).
+	self assert: self nbInputAnswerRead equals: 4
+]
+
+{ #category : 'tests' }
 PhLImageBisectCliCommandTest >> testCanSpecifyPharoVersion [
 	| command |
 	self context arguments: #( 'launcher' 'image' 'bisect' '--pharoVersion' '11').

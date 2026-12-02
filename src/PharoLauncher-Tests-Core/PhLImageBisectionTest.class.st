@@ -287,3 +287,17 @@ PhLImageBisectionTest >> testRemainingStepsIsTheMaximumNumberOfEvaluations [
 			count ].
 		self assert: (PhLImageBisection from: 1 to: end) remainingSteps equals: evaluations max ]
 ]
+
+{ #category : 'tests' }
+PhLImageBisectionTest >> testAnswers [
+
+	| bisection |
+	bisection := PhLImageBisection from: 1 to: 20.
+	self assertEmpty: bisection answers.
+
+	bisection markBad; markGood; skip.
+	self assert: bisection answers asArray equals: { (11 -> #bad). (6 -> #good). (9 -> #skipped) }.
+
+	bisection undo.
+	self assert: bisection answers asArray equals: { (11 -> #bad). (6 -> #good) }
+]

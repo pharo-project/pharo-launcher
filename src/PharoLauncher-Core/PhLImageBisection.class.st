@@ -17,7 +17,8 @@ Class {
 		'endIndex',
 		'values',
 		'skippedIndexes',
-		'history'
+		'history',
+		'answers'
 	],
 	#category : 'PharoLauncher-Core-Model',
 	#package : 'PharoLauncher-Core',
@@ -80,7 +81,8 @@ PhLImageBisection >> on: someValues from: startValue to: endValue [
 	startIndex := values indexOf: startValue.
 	endIndex := values indexOf: endValue.
 	skippedIndexes := Set new.
-	history := Stack new
+	history := Stack new.
+	answers := OrderedCollection new
 ]
 
 { #category : 'accessing' }
@@ -132,6 +134,7 @@ PhLImageBisection >> markBad [
 	| index |
 	index := self currentIndex.
 	self saveState.
+	answers add: (values at: index) -> #bad.
 	endIndex := index
 ]
 
@@ -142,6 +145,7 @@ PhLImageBisection >> markGood [
 	| index |
 	index := self currentIndex.
 	self saveState.
+	answers add: (values at: index) -> #good.
 	startIndex := index
 ]
 
@@ -152,6 +156,7 @@ PhLImageBisection >> skip [
 	| index |
 	index := self currentIndex.
 	self saveState.
+	answers add: (values at: index) -> #skipped.
 	skippedIndexes add: index
 ]
 
@@ -188,6 +193,7 @@ PhLImageBisection >> undo [
 	| state |
 	self canUndo ifFalse: [ PhLImageBisectionError signal: 'There is no answer to undo!' ].
 	state := history pop.
+	answers removeLast.
 	startIndex := state first.
 	endIndex := state second.
 	skippedIndexes := state third
@@ -199,4 +205,11 @@ PhLImageBisection >> remainingSteps [
 	Each evaluation halves the untested values: it is the logarithm in base 2 of their number + 1, rounded up"
 
 	^ self untestedIndexes size highBit
+]
+
+{ #category : 'accessing' }
+PhLImageBisection >> answers [
+	"Answer the evaluated values in order, with #good, #bad or #skipped"
+
+	^ answers copy
 ]

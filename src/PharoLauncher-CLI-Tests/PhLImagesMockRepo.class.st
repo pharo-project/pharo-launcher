@@ -89,3 +89,9 @@ PhLImagesMockRepo >> baseDirectory [
 
 	^ baseDirectory ifNil: [ baseDirectory := (FileSystem memory root / 'images') ensureCreateDirectory ]
 ]
+
+{ #category : 'accessing' }
+PhLImagesMockRepo >> deleteImages: someImages [
+
+	someImages do: [ :image | self deleteImage: image ]
+]

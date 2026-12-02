@@ -70,13 +70,14 @@ PhLImageBisectCliCommandTest >> testCreatesAndLaunchesTheImagesToEvaluate [
 	self addInputAnswer: '12'. "last known correct image"
 	self addInputAnswer: 'n'. "build 15 does not have a correct behavior"
 	self addInputAnswer: 'y'. "build 14 has a correct behavior"
+	self addInputAnswer: 'n'. "keep the images"
 
 	self assert: command basicExecute equals: 15.
 
 	images := self imageRepository images.
 	self assertCollection: (images collect: #name) hasSameElements: #( 'pharo10-build-15' 'pharo10-build-14' ).
 	self assert: (images allSatisfy: #isLaunched).
-	self assert: self nbInputAnswerRead equals: 4
+	self assert: self nbInputAnswerRead equals: 5
 ]
 
 { #category : 'tests' }
@@ -175,4 +176,41 @@ PhLImageBisectCliCommandTest >> testPrintsTheFolderOfTheImages [
 	command basicExecute.
 
 	self assert: (self outputString includesSubstring: self imageRepository baseDirectory fullName)
+]
+
+{ #category : 'tests' }
+PhLImageBisectCliCommandTest >> testDeletesTheImagesWhenTheUserAgrees [
+
+	| command |
+	self context arguments: #( 'launcher' 'image' 'bisect' '--pharoVersion' '10' ).
+	command := self context command.
+	command imageFinderClass: PhLImageFinderStub.
+	command session imageRepository: self imageRepository.
+	self addImageNamed: 'imageOfTheUser'.
+	self addInputAnswer: '16'.
+	self addInputAnswer: '12'.
+	self addInputAnswer: 'n'.
+	self addInputAnswer: 'y'.
+	self addInputAnswer: 'Y'. "delete the images"
+
+	self assert: command basicExecute equals: 15.
+
+	self assert: self imageRepository imagesName equals: #( 'imageOfTheUser' ) asSet
+]
+
+{ #category : 'tests' }
+PhLImageBisectCliCommandTest >> testDoesNotAskToDeleteImagesWhenThereIsNone [
+
+	| command |
+	self context arguments: #( 'launcher' 'image' 'bisect' '--pharoVersion' '10' ).
+	command := self context command.
+	command imageFinderClass: PhLImageFinderStub.
+	command session imageRepository: self imageRepository.
+	self addInputAnswer: '14'.
+	self addInputAnswer: '12'.
+
+	command basicExecute.
+
+	self assert: self nbInputAnswerRead equals: 2.
+	self deny: self imageRepository baseDirectory exists
 ]

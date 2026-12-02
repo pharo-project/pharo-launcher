@@ -86,9 +86,9 @@ PhLImageBisectCliCommand >> basicExecute [
 	self session from: correctBuild to: knownFaultybuild.
 	self logInfoMessage: ('Images will be created in {1}.' format: { self session imageRepository baseDirectory fullName }).
 	self session bisection evaluationBlock: [ :buildNumber | self createAndLaunchImageAndGetEvaluationFromUser: buildNumber ].
-	"remove the images of the session?"
 	faultyBuild := self session bisection result.
 	self logInfoMessage: ('Found faulty image! Image build #{1} is the culprit!' format: { faultyBuild }).
+	self cleanUpSession.
 	^ faultyBuild
 ]
 
@@ -96,6 +96,14 @@ PhLImageBisectCliCommand >> basicExecute [
 PhLImageBisectCliCommand >> builds [
 
 	^ builds ifNil: [ builds := self session builds ]
+]
+
+{ #category : 'command execution' }
+PhLImageBisectCliCommand >> cleanUpSession [
+	"The (empty) folder of the images is removed without asking if there was no image to evaluate"
+
+	(self session images isEmpty or: [ self shouldDeleteImages ])
+		ifTrue: [ self session cleanUp ]
 ]
 
 { #category : 'accessing' }
@@ -176,4 +184,13 @@ PhLImageBisectCliCommand >> session [
 	^ session ifNil: [
 		  session := PhLBisectionSession imageFinder:
 			             (self imageFinderClass pharoVersion: self pharoVersion build: nil) ]
+]
+
+{ #category : 'command execution' }
+PhLImageBisectCliCommand >> shouldDeleteImages [
+
+	^ (self cliInputRequest
+		   question: ('Delete the {1} images created to find it? [y|n]' format: { self session images size });
+		   useShortYesNoValidation;
+		   answer) asLowercase = 'y'
 ]

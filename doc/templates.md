@@ -17,6 +17,7 @@ For example, the Pharo 8 official template is composed of:
 * Pharo xx (stable): all versions of the current stable Pharo version
 * Pharo xx (development version): all versions of the current development Pharo version
 * Pharo IoT (PharoThings) and Pharo Remote Development (TelePharo): images published by these projects.
+* Pharo pull requests: images built by the Pharo CI for the open pull requests of Pharo, the most recent first. The description of the created image has the link to the pull request. *[failed build]* means that no build succeeded: the last one may have no image. *[not the last build]* means that the last build failed: the image is the one of the last successful build. Warning: these images run code that may not have been reviewed yet. You can hide this category with the setting *Show Pharo pull requests?*.
 * Templates: This category contains templates that are available locally (i.e. without network connection). By default, it only contains the current Pharo stable image that is shipped with Pharo Launcher. Once you start downloading some templates, they are cached in this category for further reuse. When you create an image from a remote template again, Pharo Launcher asks the server whether the template changed (without downloading it): the cached archive is reused if it did not change, and downloaded again otherwise. Warning: creating an image from this category directly always uses the cached version, even if the template was updated on the server since.
 
 There are different kind of categories:

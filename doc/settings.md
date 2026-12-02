@@ -11,6 +11,7 @@ The settings window has three tabs: **General**, **Appearance** and **Network**.
 * Check for Pharo Launcher update? Check regularly (each day) if a newer version of Pharo Launcher is published (needs internet access). When one is, a red badge is shown on the About button, and the About dialog has a link to download it. A development version of Pharo Launcher is never checked.
 * Check for template sources update? Check regularly (each day) if Pharo Launcher Template official sources has an update available (needs internet access). When one is, Pharo Launcher asks you whether to update the list of templates.
 * Check for virtual machines update? Check regularly (each day) if an update is available for the installed virtual machines (needs internet access). When disabled, the server is not asked, and the status of virtual machines is the one of the last check.
+* Show Pharo pull requests? Propose the images built by the Pharo CI for the open pull requests of Pharo, when creating an image (see [Template categories](../templates#template-categories)). These images run code that may not have been reviewed yet.
 * Templates cleared at startup: When enabled, Launcher startup clears the Templates List. When disabled, Launcher startup retains the Templates List from last run.
 * **Force template sources update** button: download the official list of templates now, without waiting for the daily check.
 

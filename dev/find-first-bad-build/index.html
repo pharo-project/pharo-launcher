@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://pharo-project.github.io/pharo-launcher/latest/find-first-bad-build/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Find the first bad build - Pharo Launcher documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/extra.css" rel="stylesheet" />
+        <link href="../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Find the first bad build";
+        var mkdocs_page_input_path = "find-first-bad-build.md";
+        var mkdocs_page_url = "/pharo-launcher/latest/find-first-bad-build/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Pharo Launcher documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../create-images/">Create images</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../commands/">Commands (UI)</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../commands-cmd-line/">Commands (cmd line)</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../launch-configurations/">Launch configurations</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../templates/">Templates</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../manage-vms/">Manage vms</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Find the first bad build</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#choose-the-builds">Choose the builds</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#evaluate-the-builds">Evaluate the builds</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#get-the-result">Get the result</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../settings/">Settings</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../contribute/">Contribute</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Pharo Launcher documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Find the first bad build</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/pharo-project/pharo-launcher/edit/dev/doc/find-first-bad-build.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="find-the-first-bad-build">Find the first bad build</h1>
+<p>A problem appears in recent Pharo images, but not in older ones? Pharo Launcher helps you to find the first build of Pharo with the problem. It launches images between a build known to be good and a build known to be bad, and you tell whether the problem is there. Each answer removes half of the remaining builds: a problem introduced among 68 builds is found by evaluating at most 7 of them.</p>
+<p>Click on the <strong>Bisect</strong> button of the main toolbar, or right-click the list of images and choose <strong>Find first bad build...</strong>, to open the window. You can go on using Pharo Launcher while it is open.</p>
+<h2 id="choose-the-builds">Choose the builds</h2>
+<p><img alt="Choose the Pharo version and the builds" src="../images/bisection-setup.png" /></p>
+<ul>
+<li><strong>Pharo version</strong>: the version of Pharo to search. The version of the selected image is proposed, otherwise the latest one. Builds are available since Pharo 7.</li>
+<li><strong>Last good build</strong>: the latest build that you know does not have the problem.</li>
+<li><strong>First bad build</strong>: the earliest build that you know has the problem.</li>
+<li><strong>Initialization script</strong>: a script run the first time each image is launched, for example to load your project (see <a href="../create-images#image-initialization-script">Image initialization script</a>).</li>
+</ul>
+<p>The first and the last builds of the version are proposed. Check that the first one is really good and the last one really bad, otherwise the result is meaningless.</p>
+<p>Click on <strong>Start</strong> to download and launch the first build to evaluate. Builds and images are downloaded, so you need internet access.</p>
+<h2 id="evaluate-the-builds">Evaluate the builds</h2>
+<p><img alt="Evaluate a build" src="../images/bisection-evaluation.png" /></p>
+<p>Look for the problem in the image, then answer. The next build is launched at once.</p>
+<ul>
+<li><strong>Good</strong>: the problem is not in this build.</li>
+<li><strong>Bad</strong>: the problem is in this build.</li>
+<li><strong>Skip</strong>: you cannot tell, for example because the image does not start. Another build is evaluated instead.</li>
+<li><strong>Launch again</strong>: launch the image of the current build again.</li>
+<li><strong>Undo</strong>: forget the last answer. The image is not launched again.</li>
+<li><strong>Change builds</strong>: choose another version or other builds. Images already created are used again.</li>
+</ul>
+<h2 id="get-the-result">Get the result</h2>
+<p><img alt="The first bad build" src="../images/bisection-result.png" /></p>
+<p>The window shows the first bad build, and a link to the changes made in Pharo since the last good build. If builds were skipped just before the first bad one, the window shows all the builds where the problem may have appeared.</p>
+<p>Images are created in a temporary folder and are not shown in the list of images. When you close the window, Pharo Launcher proposes to delete them. Quit these images first.</p>
+<p>You can also do this search from a terminal with the <a href="../commands-cmd-line#image-bisect">image bisect</a> command.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../manage-vms/" class="btn btn-neutral float-left" title="Manage vms"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../settings/" class="btn btn-neutral float-right" title="Settings">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/pharo-project/pharo-launcher/" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../manage-vms/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../settings/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+      <script src="../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -76,6 +76,10 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../find-first-bad-build/">Find the first bad build</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="../settings/">Settings</a>
                 </li>
               </ul>
@@ -110,11 +114,12 @@
                 <p><img alt="Screenshot of Pharo Launcher toolbar" src="../images/taskbar.png" /></p>
 <h1 id="toolbar">Toolbar</h1>
 <p>The toolbar of the main window has two groups of buttons.</p>
-<p>On the left, commands to add images:</p>
+<p>On the left, commands to add images, search a bad Pharo build and refresh the list:</p>
 <ul>
 <li><strong>New</strong>: create a new Pharo image from a template. More information in <a href="../create-images">Create images</a>.</li>
 <li><strong>Import</strong>: import an image from the file system. A pop-up will ask you if you want to import the whole image parent folder or just the image file and associated files (changes, sources, etc.).</li>
 <li><strong>From disk</strong>: launch an image from anywhere on the file system.</li>
+<li><strong>Bisect</strong>: find the first build of Pharo with a problem. More information in <a href="../find-first-bad-build">Find the first bad build</a>.</li>
 <li><strong>Refresh</strong>: refresh the list of images by scanning again the image repository.</li>
 </ul>
 <p>On the right, global commands:</p>
@@ -150,6 +155,7 @@ The color of the last modification helps to find recent images: teal for less th
 <li><strong>Copy launch command</strong>: copy the command used by Pharo Launcher to launch the image with the selected launch configuration to the clipboard.</li>
 <li><strong>Create Template</strong>: create a template from the image. The template will become available in the <strong>Templates</strong> category.</li>
 <li><strong>Create Template and delete image</strong>: same as above, then delete the image.</li>
+<li><strong>Find first bad build...</strong>: find the first build of Pharo with a problem. More information in <a href="../find-first-bad-build">Find the first bad build</a>.</li>
 <li><strong>Recreate</strong>: delete the image and create it again from a fresh download of its template. The name of the image is kept.</li>
 <li><strong>Delete</strong>: delete the image.</li>
 </ul>

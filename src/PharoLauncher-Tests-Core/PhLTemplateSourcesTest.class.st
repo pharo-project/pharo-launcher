@@ -90,6 +90,21 @@ PhLTemplateSourcesTest >> testCanForceTemplateSourcesUpdateWhenSourcesAlreadySet
 ]
 
 { #category : 'tests' }
+PhLTemplateSourcesTest >> testCanGenerateExampleOfUserSources [
+
+	PhLTemplateSources useLauncherCoreDir: FileSystem memory root during: [
+		| sources |
+		PhLUserTemplateSources generateExampleFile.
+
+		sources := PhLUserTemplateSources fromFile sources.
+		self assert: sources asArray equals: PhLUserTemplateSources exampleSources.
+		self assert: (sources allSatisfy: [ :each | each isSupportedGroup ]).
+		self
+			assert: (PhLTemplateGroupsBuilder buildFrom: PhLUserTemplateSources fromFile) size
+			equals: sources size ]
+]
+
+{ #category : 'tests' }
 PhLTemplateSourcesTest >> testCheckForUpdatesDoesNotShowTheDownloadOfSources [
 	"The check runs in the background: the user did not ask for this download"
 
@@ -234,6 +249,17 @@ PhLTemplateSourcesTest >> testFetchFailureWhenSourcesFileAbsentSignalsDownloadEr
 		should: [ (PhLPharoTemplateSources withFile: sourcesFile) ensureSourcesFile ]
 		raise: PhLDownloadError.
 	self deny: sourcesFile exists
+]
+
+{ #category : 'tests' }
+PhLTemplateSourcesTest >> testGenerateExampleDoesNotOverwriteUserSources [
+
+	PhLTemplateSources useLauncherCoreDir: FileSystem memory root during: [
+		PhLUserTemplateSources sourcesFile writeStreamDo: [ :stream | stream nextPutAll: '[]' ].
+
+		self should: [ PhLUserTemplateSources generateExampleFile ] raise: Error.
+
+		self assert: PhLUserTemplateSources sourcesFile contents equals: '[]' ]
 ]
 
 { #category : 'tests' }
@@ -422,7 +448,7 @@ PhLTemplateSourcesTest >> testUserTemplatesAreListedAfterPharoTemplates [
 	
 	self 
 		assert: sources size
-		equals: pharoSources sources size + 1.
+		equals: pharoSources sources size + userSources sources size.
 	self 
 		assert: sources last
 		equals: userSources sources last

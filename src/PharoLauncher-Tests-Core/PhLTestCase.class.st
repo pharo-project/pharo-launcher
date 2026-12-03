@@ -35,6 +35,14 @@ PhLTestCase class >> isolateFromUserDataDuring: aBlock [
 		  temporaryStore ensureDeleteAll ]
 ]
 
+{ #category : 'helpers' }
+PhLTestCase >> installRunningVmFor: aPhLImage [
+	"Copy the VM running the tests to the VM store, as the VM to use to launch the given image: no download needed"
+
+	LibC runCommand: 'cp -R ' , Smalltalk vmDirectory asFileReference fullName surroundedBySingleQuotes
+		, ' ' , (self vmStoreRoot / aPhLImage vmManager vmId) fullName surroundedBySingleQuotes
+]
+
 { #category : 'running' }
 PhLTestCase >> runCase [
 	"The user data is isolated before the set up"

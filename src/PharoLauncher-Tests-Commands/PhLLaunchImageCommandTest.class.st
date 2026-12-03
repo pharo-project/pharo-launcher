@@ -115,6 +115,7 @@ PhLLaunchImageCommandTest >> testCanLaunchImage [
 	self timeLimit: 30 seconds.
 	
 	self useNewStableImageAndSetItAsSelectedImageInImagesPresenter.
+	self installRunningVmFor: image.
 	image launchConfigurations:
 		{ image defaultLaunchConfiguration asLaunchConfiguration
 			vmArguments: #('--headless');  "be able to run test without X session"

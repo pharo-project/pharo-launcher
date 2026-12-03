@@ -37,6 +37,7 @@ PhLLaunchImageFromDiskCommandTest >> testCanLaunchImageFromDisk [
 	command := PhLLaunchImageFromDiskCommand new.
 	command context: presenter.
 	image := PhLPharoStableImageResource current newImage.
+	self installRunningVmFor: image.
 	presenter requestAnswer: image file.
 	presenter open.
 	image addLaunchConfiguration: 

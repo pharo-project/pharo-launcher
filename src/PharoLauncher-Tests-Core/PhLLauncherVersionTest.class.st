@@ -3,7 +3,7 @@ I specify how versions of Pharo Launcher are compared.
 "
 Class {
 	#name : 'PhLLauncherVersionTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#category : 'PharoLauncher-Tests-Core',
 	#package : 'PharoLauncher-Tests-Core'
 }

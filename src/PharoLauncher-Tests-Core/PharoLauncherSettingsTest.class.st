@@ -1,6 +1,6 @@
 Class {
 	#name : 'PharoLauncherSettingsTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'settings',
 		'settingsBackup'

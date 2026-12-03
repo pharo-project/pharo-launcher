@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLDeleteVmCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter'
 	],

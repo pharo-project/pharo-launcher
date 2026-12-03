@@ -50,16 +50,16 @@ BaselineOfPharoLauncher >> baseline: spec [
 			package: 'PharoLauncher-Tests-Core' with: [
 				spec requires: #('PharoLauncher-Core' ) ];
 			package: 'PharoLauncher-Tests-Commands' with: [
-				spec requires: #('PharoLauncher-Spec2' ). ];
+				spec requires: #('PharoLauncher-Spec2' 'PharoLauncher-Tests-Core' ). ];
 			package: 'PharoLauncher-Tests-SpecUI' with: [
-				spec requires: #('PharoLauncher-Core' 'PharoLauncher-Spec2'). ];
+				spec requires: #('PharoLauncher-Core' 'PharoLauncher-Spec2' 'PharoLauncher-Tests-Core'). ];
 			package: 'PharoLauncher-Tests-Download' with: [
 				spec requires: #('PharoLauncher-Tests-Core' 'PharoLauncher-Tests-Commands' ). ];
 			package: 'PharoLauncher-Tests-Functional' with: [
 				spec requires: #('PharoLauncher-Core' 'PharoLauncher-Tests-Download'). ];
 			package: 'PharoLauncher-CLI';
 			package: 'PharoLauncher-CLI-Tests' with: [ 
-				spec requires: #('PharoLauncher-CLI') ].
+				spec requires: #('PharoLauncher-CLI' 'PharoLauncher-Tests-Core') ].
 		spec 
 			group: 'Default' with: #(
 				'PharoLauncher-Tests-Core' 

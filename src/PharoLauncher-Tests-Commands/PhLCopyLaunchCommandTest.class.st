@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLCopyLaunchCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter'
 	],

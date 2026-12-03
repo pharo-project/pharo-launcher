@@ -3,7 +3,7 @@ I specify the icons with a red badge telling a number, like the notifications of
 "
 Class {
 	#name : 'PhLBadgedIconTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'icon'
 	],

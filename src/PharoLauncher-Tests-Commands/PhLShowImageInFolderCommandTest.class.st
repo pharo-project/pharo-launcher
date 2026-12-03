@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLShowImageInFolderCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter'
 	],

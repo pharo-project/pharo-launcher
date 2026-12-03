@@ -1,6 +1,6 @@
 Class {
 	#name : 'PharoLauncherCLIConfigurationTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'root',
 		'errorStream',

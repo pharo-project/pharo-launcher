@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLCreateTemplateFromImageCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter'
 	],

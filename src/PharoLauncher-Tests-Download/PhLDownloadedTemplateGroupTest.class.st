@@ -4,7 +4,7 @@ The server is replaced by PhLDownloadManagerMock.
 "
 Class {
 	#name : 'PhLDownloadedTemplateGroupTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'group',
 		'template'

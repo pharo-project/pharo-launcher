@@ -4,7 +4,7 @@ The server is replaced by PhLDownloadManagerMock.
 "
 Class {
 	#name : 'PhLLauncherUpdateCheckerTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'checker',
 		'shouldRun',

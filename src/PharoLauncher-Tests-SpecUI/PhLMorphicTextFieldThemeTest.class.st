@@ -3,7 +3,7 @@ I check the patch of RubAbstractTextArea (see PhLPatchRubricTextAreaThemeChanged
 "
 Class {
 	#name : 'PhLMorphicTextFieldThemeTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#category : 'PharoLauncher-Tests-SpecUI',
 	#package : 'PharoLauncher-Tests-SpecUI'
 }

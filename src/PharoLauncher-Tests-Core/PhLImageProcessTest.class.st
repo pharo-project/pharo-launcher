@@ -3,7 +3,7 @@ A PhLImageProcessTest is a test class for testing the behavior of PhLImageProces
 "
 Class {
 	#name : 'PhLImageProcessTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#category : 'PharoLauncher-Tests-Core',
 	#package : 'PharoLauncher-Tests-Core'
 }

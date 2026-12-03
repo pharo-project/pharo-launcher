@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLStringTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#category : 'PharoLauncher-Tests-Core',
 	#package : 'PharoLauncher-Tests-Core'
 }

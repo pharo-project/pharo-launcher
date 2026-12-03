@@ -5,7 +5,7 @@ The server is replaced by PhLDownloadManagerMock. The VM store is a real tempora
 "
 Class {
 	#name : 'PhLVirtualMachineStoreTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#traits : 'TPhLVirtualMachineTestUtil',
 	#classTraits : 'TPhLVirtualMachineTestUtil classTrait',
 	#instVars : [
@@ -19,17 +19,6 @@ Class {
 PhLVirtualMachineStoreTest class >> isAbstract [
 
 	^ self = PhLVirtualMachineStoreTest
-]
-
-{ #category : 'running' }
-PhLVirtualMachineStoreTest >> runCase [
-	"The VM store is in place before the set up to never touch the VM store of the user"
-
-	| temporaryStore |
-	temporaryStore := (FileLocator temp / ('pharo-launcher-tests-' , UUID new asString)) ensureCreateDirectory.
-	vmStore := temporaryStore.
-	[ PhLVirtualMachineManager useVmStore: temporaryStore during: [ super runCase ] ]
-		ensure: [ temporaryStore ensureDeleteAll ]
 ]
 
 { #category : 'helpers' }
@@ -50,6 +39,7 @@ PhLVirtualMachineStoreTest >> serverPublishesArchiveOf: aVm lastModified: aDateA
 PhLVirtualMachineStoreTest >> setUp [
 
 	super setUp.
+	vmStore := PhLVirtualMachineManager vmStore.
 	PhLDownloadManagerMock install
 ]
 
@@ -58,10 +48,4 @@ PhLVirtualMachineStoreTest >> tearDown [
 
 	PhLDownloadManagerMock remove.
 	super tearDown
-]
-
-{ #category : 'accessing' }
-PhLVirtualMachineStoreTest >> vmStoreRoot [
-
-	^ vmStore
 ]

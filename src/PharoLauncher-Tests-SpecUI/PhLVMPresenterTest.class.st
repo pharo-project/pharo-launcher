@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLVMPresenterTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter'
 	],

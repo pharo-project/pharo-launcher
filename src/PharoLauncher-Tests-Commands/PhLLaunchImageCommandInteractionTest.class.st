@@ -3,7 +3,7 @@ I test the interactions with the user when launching an image: launch errors and
 "
 Class {
 	#name : 'PhLLaunchImageCommandInteractionTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter',
 		'warnOnArchMismatch',

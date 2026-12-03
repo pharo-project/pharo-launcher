@@ -1,16 +1,14 @@
 "
-I'm a test resource that mutualize download of image and VMs and provide temporary folders to host them as well as a workspace.
+I'm a test resource that mutualize download of images and provide temporary folders to host them as well as a workspace.
 
 self reset.
 
-self current downloadCompatibleVm64Bit; downloadPharo90Image
+self current downloadPharo90Image
 "
 Class {
 	#name : 'PhLVirtualMachineManagerTestResource',
 	#superclass : 'TestResource',
 	#instVars : [
-		'vmStoreBackup',
-		'tempVmStoreFolder',
 		'tempFolder',
 		'imagesFolder',
 		'workspace'
@@ -18,12 +16,6 @@ Class {
 	#category : 'PharoLauncher-Tests-Functional',
 	#package : 'PharoLauncher-Tests-Functional'
 }
-
-{ #category : 'configuring' }
-PhLVirtualMachineManagerTestResource >> backupCurrentVmStore [
-
-	vmStoreBackup := PhLVirtualMachineManager vmStore
-]
 
 { #category : 'running' }
 PhLVirtualMachineManagerTestResource >> cleanWorkspace [
@@ -83,12 +75,6 @@ PhLVirtualMachineManagerTestResource >> pharo90imageFolder [
 	^ imagesFolder / '90'
 ]
 
-{ #category : 'configuring' }
-PhLVirtualMachineManagerTestResource >> restoreVmStore [
-
-	PhLVirtualMachineManager vmStore: vmStoreBackup
-]
-
 { #category : 'running' }
 PhLVirtualMachineManagerTestResource >> setUp [
 
@@ -96,30 +82,14 @@ PhLVirtualMachineManagerTestResource >> setUp [
 	tempFolder := (FileLocator temp / self class name , UUID new asString)
 		              ensureCreateDirectory.
 	imagesFolder := (tempFolder / 'images') ensureCreateDirectory.
-	workspace := (tempFolder / 'workspace') ensureCreateDirectory.
-	self setUpTemporaryVmStore.
-	self useTemporaryVmStore
-]
-
-{ #category : 'initialization' }
-PhLVirtualMachineManagerTestResource >> setUpTemporaryVmStore [
-
-	self backupCurrentVmStore.
-	tempVmStoreFolder := (tempFolder / 'vmStore') ensureCreateDirectory.
+	workspace := (tempFolder / 'workspace') ensureCreateDirectory
 ]
 
 { #category : 'running' }
 PhLVirtualMachineManagerTestResource >> tearDown [
 
 	tempFolder ensureDeleteAll.
-	self restoreVmStore.
 	super tearDown
-]
-
-{ #category : 'configuring' }
-PhLVirtualMachineManagerTestResource >> useTemporaryVmStore [
-
-	PhLVirtualMachineManager vmStore: tempVmStoreFolder
 ]
 
 { #category : 'running' }

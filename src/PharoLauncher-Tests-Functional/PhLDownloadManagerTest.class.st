@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLDownloadManagerTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'downloadManager'
 	],

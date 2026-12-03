@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLVirtualMachineManagerTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#traits : 'TPhLVirtualMachineTestUtil',
 	#classTraits : 'TPhLVirtualMachineTestUtil classTrait',
 	#instVars : [

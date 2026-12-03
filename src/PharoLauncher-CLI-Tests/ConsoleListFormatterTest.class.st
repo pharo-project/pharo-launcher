@@ -3,7 +3,7 @@ A ConsoleListFormatterTest is a test class for testing the behavior of ConsoleLi
 "
 Class {
 	#name : 'ConsoleListFormatterTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'formatter',
 		'command'

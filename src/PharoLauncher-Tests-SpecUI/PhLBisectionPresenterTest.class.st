@@ -3,7 +3,7 @@ I test the bisection window.
 "
 Class {
 	#name : 'PhLBisectionPresenterTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter'
 	],

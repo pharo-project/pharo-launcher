@@ -6,7 +6,7 @@ The VM store is a real temporary folder to be able to run the executable of virt
 "
 Class {
 	#name : 'PhLVMPresenterUpdateTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'vmStore',
 		'presenter',

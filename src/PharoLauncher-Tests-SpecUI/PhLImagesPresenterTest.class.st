@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLImagesPresenterTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#traits : 'TPhLVirtualMachineTestUtil',
 	#classTraits : 'TPhLVirtualMachineTestUtil classTrait',
 	#instVars : [

@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLLaunchedImagesWatcherTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#category : 'PharoLauncher-Tests-Functional',
 	#package : 'PharoLauncher-Tests-Functional'
 }

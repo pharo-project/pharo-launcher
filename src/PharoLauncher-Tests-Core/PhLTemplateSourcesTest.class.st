@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLTemplateSourcesTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'sourcesFile',
 		'defaultPharoLauncherApp',

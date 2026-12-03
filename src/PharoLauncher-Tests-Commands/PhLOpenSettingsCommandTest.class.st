@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLOpenSettingsCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'settingsFile',
 		'settings',

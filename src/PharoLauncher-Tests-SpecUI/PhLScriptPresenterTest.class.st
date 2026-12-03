@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLScriptPresenterTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter',
 		'application',

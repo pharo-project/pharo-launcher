@@ -5,7 +5,7 @@ The server is replaced by PhLDownloadManagerMock: it publishes an archive newer 
 "
 Class {
 	#name : 'PhLUpdateVmCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter',
 		'command'

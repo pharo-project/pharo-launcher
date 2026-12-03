@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLImageBisectionTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#category : 'PharoLauncher-Tests-Core',
 	#package : 'PharoLauncher-Tests-Core'
 }

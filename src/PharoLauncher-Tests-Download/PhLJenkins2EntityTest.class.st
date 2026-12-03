@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLJenkins2EntityTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#category : 'PharoLauncher-Tests-Download',
 	#package : 'PharoLauncher-Tests-Download'
 }

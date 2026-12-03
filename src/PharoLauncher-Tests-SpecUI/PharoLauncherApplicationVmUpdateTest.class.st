@@ -4,7 +4,7 @@ Updating from the VM manager is specified by `PhLUpdateVmCommandTest`.
 "
 Class {
 	#name : 'PharoLauncherApplicationVmUpdateTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'imagesPresenter',
 		'vm'

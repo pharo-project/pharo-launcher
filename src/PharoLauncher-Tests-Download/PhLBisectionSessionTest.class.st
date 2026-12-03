@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLBisectionSessionTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'session',
 		'finder',

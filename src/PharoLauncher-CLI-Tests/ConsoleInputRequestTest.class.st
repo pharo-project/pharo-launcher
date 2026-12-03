@@ -1,6 +1,6 @@
 Class {
 	#name : 'ConsoleInputRequestTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'consoleInputRequest',
 		'outputStream'

@@ -3,7 +3,7 @@ I test the lifecycle of PharoLauncherApplication, especially its subscriptions t
 "
 Class {
 	#name : 'PharoLauncherApplicationTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'application',
 		'progressRunner'

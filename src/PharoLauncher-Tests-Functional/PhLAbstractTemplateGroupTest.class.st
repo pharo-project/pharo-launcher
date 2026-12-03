@@ -24,6 +24,13 @@ PhLAbstractTemplateGroupTest >> newGroup [
 ]
 
 { #category : 'running' }
+PhLAbstractTemplateGroupTest >> runCase [
+	"I already inherit from ClassTestCase, see PhLTestCase"
+
+	^ PhLTestCase isolateFromUserDataDuring: [ super runCase ]
+]
+
+{ #category : 'running' }
 PhLAbstractTemplateGroupTest >> setUp [
 	super setUp.
 	PhLDownloadManagerMock install

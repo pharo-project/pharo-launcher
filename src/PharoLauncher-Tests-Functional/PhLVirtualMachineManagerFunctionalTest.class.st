@@ -4,10 +4,6 @@ A PhLVirtualMachineManagerTest is a test class for testing the behavior of PhLVi
 Class {
 	#name : 'PhLVirtualMachineManagerFunctionalTest',
 	#superclass : 'PhLVirtualMachineManagerTest',
-	#instVars : [
-		'vmStoreBackup',
-		'tempVmStoreFolder'
-	],
 	#category : 'PharoLauncher-Tests-Functional',
 	#package : 'PharoLauncher-Tests-Functional'
 }

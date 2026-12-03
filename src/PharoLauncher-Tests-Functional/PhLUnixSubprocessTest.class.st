@@ -3,7 +3,7 @@ This class contains tests to ensure we can expected behaviour from the library u
 "
 Class {
 	#name : 'PhLUnixSubprocessTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#category : 'PharoLauncher-Tests-Functional',
 	#package : 'PharoLauncher-Tests-Functional'
 }

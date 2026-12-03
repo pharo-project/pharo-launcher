@@ -3,7 +3,7 @@ I check the patch of SpMorphicBackend>>#executeOpenFileDialog: (see PhLPatchNewT
 "
 Class {
 	#name : 'PhLMorphicOpenFileDialogTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'backend'
 	],

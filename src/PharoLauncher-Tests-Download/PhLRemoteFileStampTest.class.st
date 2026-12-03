@@ -3,7 +3,7 @@ I specify how stamps of files published on a server tell that a file did not cha
 "
 Class {
 	#name : 'PhLRemoteFileStampTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#category : 'PharoLauncher-Tests-Download',
 	#package : 'PharoLauncher-Tests-Download'
 }

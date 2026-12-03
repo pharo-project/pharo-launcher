@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLCliCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'context',
 		'launcherModel'

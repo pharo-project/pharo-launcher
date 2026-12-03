@@ -1,11 +1,9 @@
 Class {
 	#name : 'PhLLaunchImageTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'launchInALoginShellBackup',
 		'imageDir',
-		'vmStoreBackup',
-		'tempVmStoreFolder',
 		'resultDir',
 		'process'
 	],
@@ -86,18 +84,13 @@ PhLLaunchImageTest >> setUp [
 	imageDir := FileLocator temp / 'Yann-Gaël Bérès' , uuid.
 	self deny: imageDir exists.
 	imageDir ensureCreateDirectory.
-	vmStoreBackup := PhLVirtualMachineManager vmStore.
-	tempVmStoreFolder := FileLocator temp / self class name , uuid.
-	PhLVirtualMachineManager vmStore: tempVmStoreFolder.
-	self copyCurrentVmTo: tempVmStoreFolder
+	self copyCurrentVmTo: self vmStoreRoot
 ]
 
 { #category : 'running' }
 PhLLaunchImageTest >> tearDown [ 
 	PhLLaunchConfiguration launchInALoginShell: launchInALoginShellBackup.
-	PhLVirtualMachineManager vmStore: vmStoreBackup.
 	process ifNotNil: [ process isRunning ifTrue: [ process terminate ] ].
-	tempVmStoreFolder ensureDeleteAll.
 	"To avoid random bugs with DirectoryIsNotEmpty error on CI"
 	OSPlatform current isWindows
 		ifTrue: [ imageDir ensureDeleteAll ]

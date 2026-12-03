@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLAboutCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter',
 		'application'

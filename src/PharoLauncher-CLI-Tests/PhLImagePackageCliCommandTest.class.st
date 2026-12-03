@@ -2,7 +2,6 @@ Class {
 	#name : 'PhLImagePackageCliCommandTest',
 	#superclass : 'PhLImageCliCommandTest',
 	#instVars : [
-		'vmStoreBackup',
 		'vmName'
 	],
 	#category : 'PharoLauncher-CLI-Tests-Commands',
@@ -17,19 +16,12 @@ PhLImagePackageCliCommandTest >> setUp [
 	self launcherModel templateRepository: PhLTemplateTestRepository new.
 	self launcherModel imageRepository: PhLTestImageRepository new.
 
-	vmStoreBackup := PhLVirtualMachineManager vmStore.
 	tempVmStoreFolder := self imageRepository baseDirectory fileSystem root / 'vms'.
 	PhLVirtualMachineManager vmStore: tempVmStoreFolder.
 	vmName := '70-x64'.
 	(PhLVirtualMachineManager vmStore / vmName) ensureCreateDirectory.
 	(PhLVirtualMachineManager vmStore / vmName / 'pharo') ensureCreateFile.
 
-]
-
-{ #category : 'running' }
-PhLImagePackageCliCommandTest >> tearDown [
-	PhLVirtualMachineManager vmStore: vmStoreBackup.
-	super tearDown
 ]
 
 { #category : 'tests' }

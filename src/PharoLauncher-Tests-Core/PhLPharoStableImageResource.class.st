@@ -93,8 +93,9 @@ PhLPharoStableImageResource >> setUp [
 
 	workingDir := FileLocator temp / (self className , '-' , UUID new asString).
 	workingDir ensureCreateDirectory.
-	self downloadPharoStableImage.
-	self extractPharoImage
+	PhLTestCase isolateFromUserDataDuring: [
+		self downloadPharoStableImage.
+		self extractPharoImage ]
 ]
 
 { #category : 'running' }

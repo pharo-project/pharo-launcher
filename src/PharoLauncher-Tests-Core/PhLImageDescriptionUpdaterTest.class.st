@@ -3,7 +3,7 @@ A PhLImageDescriptionUpdaterTest is a test class for testing the behavior of PhL
 "
 Class {
 	#name : 'PhLImageDescriptionUpdaterTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'updater',
 		'image',

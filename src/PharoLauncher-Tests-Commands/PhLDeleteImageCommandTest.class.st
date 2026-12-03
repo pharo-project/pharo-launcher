@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLDeleteImageCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter'
 	],

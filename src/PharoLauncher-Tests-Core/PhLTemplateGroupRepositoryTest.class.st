@@ -3,7 +3,7 @@ A PhLTemplateGroupRepositoryTest is a test class for testing the behavior of PhL
 "
 Class {
 	#name : 'PhLTemplateGroupRepositoryTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#category : 'PharoLauncher-Tests-Core',
 	#package : 'PharoLauncher-Tests-Core'
 }

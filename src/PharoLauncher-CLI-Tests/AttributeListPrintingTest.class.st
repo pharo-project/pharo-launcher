@@ -1,6 +1,6 @@
 Class {
 	#name : 'AttributeListPrintingTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#category : 'PharoLauncher-CLI-Tests-Others',
 	#package : 'PharoLauncher-CLI-Tests',
 	#tag : 'Others'

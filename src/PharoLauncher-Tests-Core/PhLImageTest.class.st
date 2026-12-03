@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLImageTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'fs',
 		'image',

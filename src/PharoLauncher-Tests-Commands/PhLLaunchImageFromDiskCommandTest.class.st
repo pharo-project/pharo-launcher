@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLLaunchImageFromDiskCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter',
 		'imageDir',

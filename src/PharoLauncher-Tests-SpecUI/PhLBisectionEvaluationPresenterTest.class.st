@@ -3,7 +3,7 @@ I test the evaluation of the builds of a bisection, with the builds known by `Ph
 "
 Class {
 	#name : 'PhLBisectionEvaluationPresenterTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter',
 		'session'

@@ -3,7 +3,7 @@ I test the setup of a bisection, with the builds known by `PhLImageFinderStub`.
 "
 Class {
 	#name : 'PhLBisectionSetupPresenterTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter'
 	],

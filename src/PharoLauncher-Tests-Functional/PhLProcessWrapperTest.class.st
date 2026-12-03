@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLProcessWrapperTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'process'
 	],

@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLOpenNewImageWindowTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter',
 		'imagesPresenter',

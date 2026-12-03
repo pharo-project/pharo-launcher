@@ -3,7 +3,7 @@ I specify how the application warns the user that a newer Pharo Launcher is publ
 "
 Class {
 	#name : 'PharoLauncherApplicationLauncherUpdateTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'imagesPresenter'
 	],

@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLVmProviderUntilPharo80Test',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'vmProvider'
 	],

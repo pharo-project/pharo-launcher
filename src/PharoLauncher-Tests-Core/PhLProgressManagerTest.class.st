@@ -3,7 +3,7 @@ I test that long running operations run without any UI showing their progress.
 "
 Class {
 	#name : 'PhLProgressManagerTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#category : 'PharoLauncher-Tests-Core',
 	#package : 'PharoLauncher-Tests-Core'
 }

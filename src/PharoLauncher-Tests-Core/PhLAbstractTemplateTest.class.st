@@ -22,6 +22,13 @@ PhLAbstractTemplateTest >> newTemplate [
 ]
 
 { #category : 'running' }
+PhLAbstractTemplateTest >> runCase [
+	"I already inherit from ClassTestCase, see PhLTestCase"
+
+	^ PhLTestCase isolateFromUserDataDuring: [ super runCase ]
+]
+
+{ #category : 'running' }
 PhLAbstractTemplateTest >> setUp [
 	super setUp.
 	root := FileSystem memory workingDirectory

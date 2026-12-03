@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLLaunchImageCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter',
 		'process',

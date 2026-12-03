@@ -3,7 +3,7 @@ I test the command that opens the bisection window.
 "
 Class {
 	#name : 'PhLFindFirstBadBuildCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'imagesPresenter',
 		'repository',

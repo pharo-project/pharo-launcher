@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLRemoveTemplateCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter'
 	],

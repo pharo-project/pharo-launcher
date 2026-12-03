@@ -3,7 +3,7 @@ I check the patch of SpMorphicLinkAdapter (see PhLPatchSpecPR1977).
 "
 Class {
 	#name : 'PhLMorphicLinkHelpTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#category : 'PharoLauncher-Tests-SpecUI',
 	#package : 'PharoLauncher-Tests-SpecUI'
 }

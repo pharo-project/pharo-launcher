@@ -29,6 +29,13 @@ PhLDirectoryBasedImageRepositoryTest >> newGroupWithAnImage [
 	^ group
 ]
 
+{ #category : 'running' }
+PhLDirectoryBasedImageRepositoryTest >> runCase [
+	"I already inherit from ClassTestCase, see PhLTestCase"
+
+	^ PhLTestCase isolateFromUserDataDuring: [ super runCase ]
+]
+
 { #category : 'tests-action' }
 PhLDirectoryBasedImageRepositoryTest >> testCopyImageNamedTo [
 	| group |

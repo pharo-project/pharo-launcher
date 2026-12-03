@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLImportImageCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter',
 		'fs'

@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLRenameTemplateCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter'
 	],

@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLCopyPathnameCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#instVars : [
 		'presenter'
 	],

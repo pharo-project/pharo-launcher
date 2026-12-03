@@ -1,6 +1,6 @@
 Class {
 	#name : 'PhLVirtualMachineTest',
-	#superclass : 'TestCase',
+	#superclass : 'PhLTestCase',
 	#traits : 'TPhLVirtualMachineTestUtil',
 	#classTraits : 'TPhLVirtualMachineTestUtil classTrait',
 	#category : 'PharoLauncher-Tests-Functional',

@@ -1,6 +1,6 @@
 Extension { #name : 'PharoLauncherSettings' }
 
-{ #category : '*PharoLauncher-Tests-Commands' }
+{ #category : '*PharoLauncher-Tests-Core' }
 PharoLauncherSettings class >> default: anObject during: aBlock [
 
 	| oldDefault |

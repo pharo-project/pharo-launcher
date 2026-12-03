@@ -41,20 +41,9 @@ PhLTemplateSources class >> flush: aListOfPhLTemplateSource in: aFileReference [
 	^ aFileReference 
 ]
 
-{ #category : 'serializing' }
-PhLTemplateSources class >> flushIn: aFileReference [
-	self flush: self defaultSources in: aFileReference
-	
-]
-
 { #category : 'instance creation' }
 PhLTemplateSources class >> fromFile [
 	self subclassResponsibility
-]
-
-{ #category : 'serializing' }
-PhLTemplateSources class >> generateSourcesFile [
-	self flushIn: self sourcesFile
 ]
 
 { #category : 'accessing' }

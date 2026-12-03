@@ -3,9 +3,6 @@ I represent the official template sources used by Pharo Launcher.
 
 Preview :
 	PhLTemplateGroupsBuilder buildFrom: PhLPharoTemplateSources fromFile.
-	
-Serialization:
-	self generateSourcesFile
 "
 Class {
 	#name : 'PhLPharoTemplateSources',
@@ -39,20 +36,6 @@ PhLPharoTemplateSources class >> checkForUpdates [
 PhLPharoTemplateSources class >> checkForUpdates: anObserver [
 
 	self fromFile checkForUpdates: anObserver
-]
-
-{ #category : 'accessing' }
-PhLPharoTemplateSources class >> defaultSources [
-	^ OrderedCollection new 
-		add: PhLTemplateSource cacheGroup;
-		add: PhLTemplateSource moocGroup;
-		add: PhLTemplateSource officialDistributionsGroup;
-		add: PhLTemplateSource deprecatedDistributionsGroup;
-		add: PhLTemplateSource inriaPharoContribution;
-		add: PhLTemplateSource inriaMoose;
-		add: PhLTemplateSource pharo60;
-		add: PhLTemplateSource pharo70;
-		yourself
 ]
 
 { #category : 'accessing' }

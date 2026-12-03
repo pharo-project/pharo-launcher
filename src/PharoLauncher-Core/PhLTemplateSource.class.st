@@ -32,28 +32,6 @@ PhLTemplateSource class >> cacheGroup [
 		yourself
 ]
 
-{ #category : 'instance creation - url deprecated' }
-PhLTemplateSource class >> deprecatedDistributionsGroup [
-	^ self new 	
-		type: PhLFixedURLsTemplateGroup sourceType;
-		name: 'Deprecated distributions';
-		templates: { self pharo40 .
-				self pharo30 .
-				self pharo20 .
-				self moose51 .
-				self moose50 };
-		yourself
-]
-
-{ #category : 'instance creation - jenkins' }
-PhLTemplateSource class >> inriaMoose [
-	^ self new 	
-		type: PhLJenkins2Server sourceType;
-		name: 'Moose Jenkins';
-		url: 'https://ci.inria.fr/moose';
-		yourself
-]
-
 { #category : 'instance creation - jenkins' }
 PhLTemplateSource class >> inriaPharoContribution [
 	^ self new 	
@@ -63,39 +41,12 @@ PhLTemplateSource class >> inriaPharoContribution [
 		yourself
 ]
 
-{ #category : 'instance creation - jenkins' }
-PhLTemplateSource class >> inriaRmod [
-	^ self new 	
-		type: PhLJenkins2Server sourceType;
-		name: 'RMoD Jenkins';
-		url: 'https://ci.inria.fr/rmod';
-		yourself
-]
-
 { #category : 'instance creation - url mooc' }
 PhLTemplateSource class >> moocGroup [
 	^ self new 	
 		type: PhLFixedURLsTemplateGroup sourceType;
 		name: 'Pharo Mooc';
 		templates: { self pharoMooc };
-		yourself
-]
-
-{ #category : 'instance creation - url deprecated' }
-PhLTemplateSource class >> moose50 [
-	^ self new 	
-		type: self urlType;
-		name: 'Moose Suite 5.0';
-		url: 'http://moosetechnology.org/res/download/moose_image_5_0.zip';
-		yourself
-]
-
-{ #category : 'instance creation - url deprecated' }
-PhLTemplateSource class >> moose51 [
-	^ self new 	
-		type: self urlType;
-		name: 'Moose Suite 5.1 (old stable)';
-		url: 'https://ci.inria.fr/moose/job/moose-5.1/lastSuccessfulBuild/artifact/moose-5.1.zip';
 		yourself
 ]
 
@@ -130,33 +81,6 @@ PhLTemplateSource class >> officialDistributionsGroup [
 				self moose61 .
 				self moose60 };
 		expanded: true;
-		yourself
-]
-
-{ #category : 'instance creation - url deprecated' }
-PhLTemplateSource class >> pharo20 [
-	^ self new 	
-		type: self urlType;
-		name: 'Pharo 2.0';
-		url: 'http://files.pharo.org/image/20/latest.zip';
-		yourself
-]
-
-{ #category : 'instance creation - url deprecated' }
-PhLTemplateSource class >> pharo30 [
-	^ self new 	
-		type: self urlType;
-		name: 'Pharo 3.0';
-		url: 'http://files.pharo.org/image/30/latest.zip';
-		yourself
-]
-
-{ #category : 'instance creation - url deprecated' }
-PhLTemplateSource class >> pharo40 [
-	^ self new 	
-		type: self urlType;
-		name: 'Pharo 4.0';
-		url: 'http://files.pharo.org/image/40/latest.zip';
 		yourself
 ]
 

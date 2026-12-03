@@ -37,20 +37,16 @@ xattr -dr com.apple.quarantine PharoLauncher.app
 See the [installation documentation](https://pharo-project.github.io/pharo-launcher/latest/installation/) for detailed instructions.
 
 ## How to use it?
-Just launch the Pharo launcher app.
-Usually for "end user experience" the launcher opens in full world mode - so you do not see Pharo background/world menu - only the launcher.
+Open Pharo Launcher: its main window lists your images. The list is empty on a new computer.
 
-Initially, on a new computer, the right side with local images is empty. On the left side are the template images that are available on the web. Note that there are refresh buttons at the top of the list.
+1. Click on **New** in the toolbar to create an image.
+2. Select a template category, then a template. By default, choose the current stable Pharo image in *Official distributions*. Other categories have images of Moose, of Pharo courses, of the development version of Pharo, etc.
+3. Give a name to your image and click on **Create image**. The template is downloaded, and the image gets its own folder (see [Where are my images?](#where-are-my-images)).
+4. Select your image in the list and click on **Launch**. Pharo Launcher downloads the appropriate virtual machine if needed.
 
-Click "Refresh" on the left list to fetch all available template lists from the web.
+Right-click an image to get all its commands, e.g. **Show in folder** to open its folder. Use the **Settings** button to change the location of your images, or whether Pharo Launcher quits when an image is launched.
 
-Select the template image you like and download it. For instance, you can download "Pharo6.0" -> "60528" which is the latest image as of today. Note that also the images from contribution CI are available.
-So you can easily download "Artefact", "Moose", ... images if you like.
-
-The launcher will download the image into a specific directory somewhere in your users home directory (you can configure whereby clicking the Settings button at the bottom of the window).
-Each image gets its own folder. Use the "Show in folder" menu item if you want to open this location.
-
-After download, you can "Launch" the image from the context menu in the right list. This will open the new image and close the launcher image. So you are ready to start working.
+See the [documentation](https://pharo-project.github.io/pharo-launcher/latest/) for more information.
 
 ### Warning: Antinvirus can prevent Pharo Launcher to behave correctly
 It has been reported on Windows that the Antivirus prevents Pharo Launcher to download the VMs needed to run images. A workaround is to whitelist PharoLauncher or to temporary disable the antivirus when you need to download new VMs.

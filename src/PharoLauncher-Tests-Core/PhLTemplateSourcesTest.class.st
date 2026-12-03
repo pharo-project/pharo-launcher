@@ -53,7 +53,7 @@ PhLTemplateSourcesTest >> testAlmostIdenticalTemplateSourcesAreDifferent [
 PhLTemplateSourcesTest >> testCanCreateInstanceFromAListOfTemplateSource [
 	| tplSources sources |
 	
-	tplSources := PhLTemplateSources withTemplateList: { PhLTemplateSource officialDistributionsGroup }.
+	tplSources := PhLTemplateSources withTemplateList: { PhLTemplateSourceFactory urlGroup }.
 	sources := tplSources sources.
 	
 	self 
@@ -78,7 +78,7 @@ PhLTemplateSourcesTest >> testCanForceTemplateSourcesUpdateWhenSourcesAlreadySet
 	templateSources := PhLPharoTemplateSources withFile: sourcesFile. 
 	downloadedSourcesFile := sourcesFile copyWithPath: templateSources downloadedSourcesFile path.
 	downloadedSourcesFile  writeStreamDo: [ :stream | stream nextPutAll: '''downloaded sources''' ].
-	expectedSources := OrderedCollection with: PhLTemplateSource pharo60.
+	expectedSources := OrderedCollection with: PhLTemplateSourceFactory httpListingGroup.
 	
 	self assert: templateSources sources equals: #().
 

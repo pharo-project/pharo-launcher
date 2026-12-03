@@ -23,17 +23,17 @@ PhLTemplateGroupsBuilderTest >> testCanBuildListWithCacheGroup [
 	default := PhLDownloadedTemplateGroup default.
 	[
 	groups := PhLTemplateGroupsBuilder buildFrom:
-		          (PhLTemplateSources withTemplateList: { PhLTemplateSource cacheGroup }).
+		          (PhLTemplateSources withTemplateList: { PhLTemplateSourceFactory cacheGroup }).
 
 	self assert: groups first class equals: PhLDownloadedTemplateGroup.
-	self assert: groups first name equals: PhLTemplateSource cacheGroup name ] ensure: [
+	self assert: groups first name equals: PhLTemplateSourceFactory cacheGroup name ] ensure: [
 		PhLDownloadedTemplateGroup classVarNamed: #Default put: default ]
 ]
 
 { #category : 'tests' }
 PhLTemplateGroupsBuilderTest >> testCanBuildListWithFixedUrlGroup [
 	| groups group sources |
-	sources := PhLTemplateSources withTemplateList: { PhLTemplateSource officialDistributionsGroup }.
+	sources := PhLTemplateSources withTemplateList: { PhLTemplateSourceFactory urlGroup }.
 	
 	groups := PhLTemplateGroupsBuilder buildFrom: sources.
 	
@@ -52,8 +52,8 @@ PhLTemplateGroupsBuilderTest >> testCanBuildListWithFixedUrlGroup [
 PhLTemplateGroupsBuilderTest >> testCanBuildListWithFixedUrlTemplate [
 	| groups group sources |
 	
-	group := PhLTemplateSource officialDistributionsGroup.
-	group templates: { PhLTemplateSource pharo70x64 }.
+	group := PhLTemplateSourceFactory urlGroup.
+	group templates: { PhLTemplateSourceFactory urlTemplate }.
 	sources := PhLTemplateSources withTemplateList: { group }.
 
 	groups := PhLTemplateGroupsBuilder buildFrom: sources.
@@ -72,7 +72,7 @@ PhLTemplateGroupsBuilderTest >> testCanBuildListWithFixedUrlTemplate [
 { #category : 'tests' }
 PhLTemplateGroupsBuilderTest >> testCanBuildListWithHttpListingGroup [
 	| groups group sources |
-	sources := PhLTemplateSources withTemplateList: { PhLTemplateSource pharo70 }.
+	sources := PhLTemplateSources withTemplateList: { PhLTemplateSourceFactory httpListingGroup }.
 	
 	groups := PhLTemplateGroupsBuilder buildFrom: sources.
 	
@@ -90,7 +90,7 @@ PhLTemplateGroupsBuilderTest >> testCanBuildListWithHttpListingGroup [
 { #category : 'tests' }
 PhLTemplateGroupsBuilderTest >> testCanBuildListWithJenkinsGroup [
 	| groups group sources |
-	sources := PhLTemplateSources withTemplateList: { PhLTemplateSource inriaPharoContribution }.
+	sources := PhLTemplateSources withTemplateList: { PhLTemplateSourceFactory jenkinsGroup }.
 		
 	groups := PhLTemplateGroupsBuilder buildFrom: sources.
 	
@@ -127,29 +127,29 @@ PhLTemplateGroupsBuilderTest >> testSourceTypesDoNotChange [
 PhLTemplateGroupsBuilderTest >> testUnknownGroupTypesAreIgnored [
 	| groups sources |
 	sources := PhLTemplateSources withTemplateList: {
-			           PhLTemplateSource officialDistributionsGroup.
+			           PhLTemplateSourceFactory urlGroup.
 			           (PhLTemplateSource new type: #FutureType; name: 'Future group'; yourself).
 			           PhLTemplateSource new.
-			           PhLTemplateSource moocGroup }.
+			           PhLTemplateSourceFactory httpListingGroup }.
 
 	groups := PhLTemplateGroupsBuilder buildFrom: sources.
 
 	self
 		assert: (groups collect: [ :each | each name ]) asArray
-		equals: { PhLTemplateSource officialDistributionsGroup name. PhLTemplateSource moocGroup name }
+		equals: { PhLTemplateSourceFactory urlGroup name. PhLTemplateSourceFactory httpListingGroup name }
 ]
 
 { #category : 'tests' }
 PhLTemplateGroupsBuilderTest >> testUnknownTemplateTypesAreIgnored [
 	| group groups |
-	group := PhLTemplateSource officialDistributionsGroup.
+	group := PhLTemplateSourceFactory urlGroup.
 	group templates: {
 			(PhLTemplateSource new type: #FutureType; name: 'Future template'; yourself).
-			PhLTemplateSource pharo70x64 }.
+			PhLTemplateSourceFactory urlTemplate }.
 
 	groups := PhLTemplateGroupsBuilder buildFrom: (PhLTemplateSources withTemplateList: { group }).
 
 	self
 		assert: (groups first templatesAndGroups collect: [ :each | each name ]) asArray
-		equals: { PhLTemplateSource pharo70x64 name }
+		equals: { PhLTemplateSourceFactory urlTemplate name }
 ]

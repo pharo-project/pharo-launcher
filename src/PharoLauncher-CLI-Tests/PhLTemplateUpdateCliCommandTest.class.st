@@ -27,9 +27,7 @@ PhLTemplateUpdateCliCommandTest >> testTemplateUpdateShouldSucceed [
 
 	workingDir := FileSystem memory root.
 	self launcherModel templateRepository: (PhLTemplateGroupRepository newFromGroups: #()).
-	publishedSources := OrderedCollection
-		with: PhLTemplateSource moocGroup
-		with: PhLTemplateSource pharo60.
+	publishedSources := PhLUserTemplateSources exampleSources.
 	
 	PhLDownloadManagerMock during: [ :mock |
 		mock defaultResponse: (STON toStringPretty: publishedSources).

@@ -73,7 +73,7 @@ PhLTemplateTestRepository >> localTemplatesGroupName [
 { #category : 'accessing' }
 PhLTemplateTestRepository >> newDefaultTemplatesGroup [
 	^ PhLFixedURLsTemplateGroup new 
-			setName: self defaultTemplatesGroup Templates: OrderedCollection new;
+			setName: self defaultTemplatesGroup templates: OrderedCollection new;
 			yourself
 ]
 
@@ -88,14 +88,14 @@ PhLTemplateTestRepository >> newLocalTemplatesGroup [
 { #category : 'accessing' }
 PhLTemplateTestRepository >> newRemoteTemplatesGroup [
 	^ PhLFixedURLsTemplateGroup new 
-			setName: 'Remote test templates' Templates: OrderedCollection new;
+			setName: 'Remote test templates' templates: OrderedCollection new;
 			yourself
 ]
 
 { #category : 'accessing' }
 PhLTemplateTestRepository >> newRemoteTemplatesGroupNamed: aGroupName [
 	^ PhLFixedURLsTemplateGroup new 
-			setName: aGroupName Templates: OrderedCollection new;
+			setName: aGroupName templates: OrderedCollection new;
 			yourself
 ]
 

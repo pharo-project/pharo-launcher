@@ -17,7 +17,7 @@ Class {
 PhLFixedURLsTemplateGroup class >> fromSource: aTemplateSource [
 
 	^ self new
-		  setName: aTemplateSource name Templates: OrderedCollection new;
+		  setName: aTemplateSource name templates: OrderedCollection new;
 		  yourself
 ]
 
@@ -43,7 +43,7 @@ PhLFixedURLsTemplateGroup >> name [
 ]
 
 { #category : 'initialization' }
-PhLFixedURLsTemplateGroup >> setName: aString Templates: aCollection [
+PhLFixedURLsTemplateGroup >> setName: aString templates: aCollection [
 	name := aString.
 	templates := aCollection
 ]

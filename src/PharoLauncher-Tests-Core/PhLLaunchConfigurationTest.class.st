@@ -5,21 +5,28 @@ Class {
 	#package : 'PharoLauncher-Tests-Core'
 }
 
-{ #category : 'as yet unclassified' }
-PhLLaunchConfigurationTest class >> defaultTimeLimit [
-	"These launchProcess tests may download a VM when the one used by the
-	image under test is not installed (isValidAfterUpdate -> updateFromUrl).
-	We raise the default per-test timeout (10 seconds) to leave room for that
-	pending VM download, matching the timeLimit used by the command tests."
+{ #category : 'helper' }
+PhLLaunchConfigurationTest >> installVmOf: aLaunchConfiguration [
 
-	^ 30 seconds
+	self installVmOf: aLaunchConfiguration exeHeader: self vmMac64bitHeader
+]
+
+{ #category : 'helper' }
+PhLLaunchConfigurationTest >> installVmOf: aLaunchConfiguration exeHeader: bytes [
+	"The VM has an executable, so that it is not downloaded, but this executable cannot be run"
+
+	| vmFile |
+	vmFile := self newVMWith: bytes.
+	aLaunchConfiguration vm
+		executable: vmFile;
+		vmBinary: vmFile
 ]
 
 { #category : 'helper' }
 PhLLaunchConfigurationTest >> newVMWith: bytes [
 
 	| file |
-	file := FileReference newTempFilePrefix: self class name, '.' suffix: '-vm.bin'.
+	file := self vmStoreRoot / (UUID new asString , '-vm.bin').
 	file binaryWriteStreamDo: [ :stream | stream nextPutAll: bytes ].
 	^ file
 ]
@@ -42,7 +49,6 @@ PhLLaunchConfigurationTest >> pharo80HeadlessVm [
 			beHeadless;
 			beLatest;
 			be64bits;
-			isValidAfterUpdate;
 			yourself
 ]
 
@@ -190,6 +196,7 @@ PhLLaunchConfigurationTest >> testCannotLaunchWhenVmNotValidForArchitecture [
 	self writeIntoVersionFile: '11'.
 	image pharoVersion: nil.
 	launchConfig := PhLDefaultLaunchConfiguration withImage: image.
+	self installVmOf: launchConfig exeHeader: self vmMac32bitHeader. "no 64-bit VM for Pharo 1.1"
 	
 	self deny: launchConfig vm isValidForArchitecture.
 	self deny: launchConfig canBeLaunched
@@ -210,11 +217,9 @@ PhLLaunchConfigurationTest >> testImageLaunchProcessDoesNotHaveInitializationScr
 	| command launchConfig arguments |
 	image versionFile writeStreamDo: [ :stream | stream nextPutAll: '80' ].
 	launchConfig := image defaultLaunchConfiguration.
-	launchConfig vm executable: 'pharo'.
+	self installVmOf: launchConfig.
 	
-	[ command := launchConfig launchProcess ]
-	on: PhLMissingVirtualMachineError 
-	do: [ :error | error resume. "ignore. We are just testing command arguments" ].
+	command := launchConfig launchProcess.
 	arguments := self stripExportFrom: command arguments.
 	
 	self 
@@ -231,11 +236,9 @@ PhLLaunchConfigurationTest >> testImageLaunchProcessDoesNotHaveInitializationScr
 		initializationScript: (FileSystem memory root / 'foo.st') asFileReference;
 		doNotRunInitializationScript.
 	launchConfig := image defaultLaunchConfiguration.
-	launchConfig vm executable: 'pharo'.
+	self installVmOf: launchConfig.
 	
-	[ command := launchConfig launchProcess ]
-	on: PhLMissingVirtualMachineError 
-	do: [ :error | error resume. "ignore. We are just testing command arguments" ].
+	command := launchConfig launchProcess.
 	arguments := self stripExportFrom: command arguments.
 	
 	self 
@@ -250,11 +253,9 @@ PhLLaunchConfigurationTest >> testImageLaunchProcessHasImageArguments [
 	image versionFile writeStreamDo: [ :stream | stream nextPutAll: '80' ].
 	launchConfig := image defaultLaunchConfiguration asLaunchConfiguration.
 	launchConfig imageArguments: #( 1 2 3 ).
-	launchConfig vm executable: 'pharo'.
+	self installVmOf: launchConfig.
 	
-	[ command := launchConfig launchProcess ]
-	on: PhLMissingVirtualMachineError 
-	do: [ :error | error resume. "ignore. We are just testing command arguments" ].
+	command := launchConfig launchProcess.
 	
 	self assert: (command arguments includesAll: #( 1 2 3 )).
 ]
@@ -265,11 +266,9 @@ PhLLaunchConfigurationTest >> testImageLaunchProcessHasInitializationScriptArgum
 	image versionFile writeStreamDo: [ :stream | stream nextPutAll: '80' ].
 	image initializationScript: (FileSystem memory root / 'foo.st') asFileReference.
 	launchConfig := image defaultLaunchConfiguration.
-	launchConfig vm executable: 'pharo'.
+	self installVmOf: launchConfig.
 	
-	[ command := launchConfig launchProcess ]
-	on: PhLMissingVirtualMachineError 
-	do: [ :error | error resume. "ignore. We are just testing command arguments" ].
+	command := launchConfig launchProcess.
 	
 	self 
 		assertCollection: (command arguments last: 2) "remove vm and image argument (and possible exports)"
@@ -284,11 +283,9 @@ PhLLaunchConfigurationTest >> testImageLaunchProcessHasVmArguments [
 	launchConfig 
 		doNotUseSettings;
 		vm: self pharo80HeadlessVm.
-	launchConfig vm executable: 'pharo'.
+	self installVmOf: launchConfig.
 	
-	[ command := launchConfig launchProcess ]
-	on: PhLMissingVirtualMachineError 
-	do: [ :error | error resume. "ignore. We are just testing command arguments" ].
+	command := launchConfig launchProcess.
 	
 	self assert: (command arguments includes: PhLVirtualMachine headlessOptionString)
 ]
@@ -299,11 +296,9 @@ PhLLaunchConfigurationTest >> testImageLaunchWitSettingsDoesNotHaveNoPreferences
 	image := PhLImage example.
 	image versionFile writeStreamDo: [ :stream | stream nextPutAll: '70' ].
 	launchConfig := image defaultLaunchConfiguration.
-	launchConfig vm executable: 'pharo'.
+	self installVmOf: launchConfig.
 	
-	[ command := launchConfig launchProcess ]
-	on: PhLMissingVirtualMachineError 
-	do: [ :error | error resume. "ignore. We are just testing command arguments" ].
+	command := launchConfig launchProcess.
 	
 	self deny: (command arguments includes: '--no-default-preferences')
 ]
@@ -315,13 +310,11 @@ PhLLaunchConfigurationTest >> testImageLaunchWithoutSettingsDoesNotHavePreferenc
 	image versionFile writeStreamDo: [ :stream | stream nextPutAll: '20' ].
 	launchConfig := image defaultLaunchConfiguration.
 	launchConfig doNotUseSettings.
-	[ launchConfig vm executable: 'pharo' ]
+	[ self installVmOf: launchConfig ]
 		on: PhLArchitectureMismatchWarning 
 		do: [ :error | error resume. "ignore" ].
 	
-	[ command := launchConfig launchProcess ]
-	on: PhLMissingVirtualMachineError 
-	do: [ :error | error resume. "ignore. We are just testing command arguments" ].
+	command := launchConfig launchProcess.
 	
 	self deny: (command arguments includes: '--no-default-preferences')
 ]
@@ -333,11 +326,9 @@ PhLLaunchConfigurationTest >> testImageLaunchWithoutSettingsHasNoPreferencesFlag
 	image versionFile writeStreamDo: [ :stream | stream nextPutAll: '70' ].
 	launchConfig := image defaultLaunchConfiguration.
 	launchConfig doNotUseSettings.
-	launchConfig vm executable: 'pharo'.
+	self installVmOf: launchConfig.
 	
-	[ command := launchConfig launchProcess ]
-	on: PhLMissingVirtualMachineError 
-	do: [ :error | error resume. "ignore. We are just testing command arguments" ].
+	command := launchConfig launchProcess.
 	
 	self assert: (command arguments includes: '--no-default-preferences')
 ]

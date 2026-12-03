@@ -85,12 +85,6 @@
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">Contribute</a>
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#prepare-an-environment">Prepare an environment</a>
-        <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#prepare-an-image-from-scratch">Prepare an image from scratch</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#use-the-pharo-launcher-app">Use the Pharo Launcher app</a>
-    </li>
-        </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#what-does-the-pharo-launcher-to-launch-an-image">What does the Pharo launcher to launch an image?</a>
     </li>
@@ -125,7 +119,6 @@
               
                 <h2 id="contribute-to-pharo-launcher">Contribute to Pharo Launcher</h2>
 <h3 id="prepare-an-environment">Prepare an environment</h3>
-<h4 id="prepare-an-image-from-scratch">Prepare an image from scratch</h4>
 <p>Download the latest stable Pharo image and use Iceberg (Pharo git client) to clone this repository.
 Once done, you can load the project through Metacello integration (uses BaselineOfPharoLauncher).</p>
 <pre><code class="language-Smalltalk">Metacello new
@@ -134,9 +127,6 @@ Once done, you can load the project through Metacello integration (uses Baseline
     load
 </code></pre>
 <p>Then evaluate  "PharoLauncher open". You can also launch it from the World menu.</p>
-<h4 id="use-the-pharo-launcher-app">Use the Pharo Launcher app</h4>
-<p>Open Pharo Launcher and click on the settings button in the toolbar.
-There is an option that enables the IDE again - so you can inspect the code or fix a bug.</p>
 <h3 id="what-does-the-pharo-launcher-to-launch-an-image">What does the Pharo launcher to launch an image?</h3>
 <p>To run an image, Pharo launcher needs to determine the appropriate virtual machine to run it and fetch it from the web if it is not available.
 The process is as following:</p>

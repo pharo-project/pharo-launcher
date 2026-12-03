@@ -1,6 +1,8 @@
 Class {
 	#name : 'PhLCopyLaunchCommandTest',
 	#superclass : 'PhLTestCase',
+	#traits : 'TPhLVirtualMachineTestUtil',
+	#classTraits : 'TPhLVirtualMachineTestUtil classTrait',
 	#instVars : [
 		'presenter'
 	],
@@ -11,6 +13,7 @@ Class {
 { #category : 'running' }
 PhLCopyLaunchCommandTest >> setUp [
 	super setUp.
+	self createVmNamed: '70-x64'. "the VM of the image is not downloaded"
 	presenter := PhLTestImagesPresenter new
 ]
 

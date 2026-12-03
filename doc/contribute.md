@@ -1,7 +1,6 @@
 ## Contribute to Pharo Launcher
 
 ### Prepare an environment
-#### Prepare an image from scratch
 Download the latest stable Pharo image and use Iceberg (Pharo git client) to clone this repository.
 Once done, you can load the project through Metacello integration (uses BaselineOfPharoLauncher).
 
@@ -13,9 +12,6 @@ Metacello new
 ```
 
 Then evaluate  "PharoLauncher open". You can also launch it from the World menu.
-#### Use the Pharo Launcher app
-Open Pharo Launcher and click on the settings button in the toolbar.
-There is an option that enables the IDE again - so you can inspect the code or fix a bug.
 
 ### What does the Pharo launcher to launch an image? 
 To run an image, Pharo launcher needs to determine the appropriate virtual machine to run it and fetch it from the web if it is not available.

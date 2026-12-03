@@ -74,8 +74,6 @@ The process is as following:
 See the [templates documentation](https://pharo-project.github.io/pharo-launcher/latest/templates/#make-my-own-templates-available).
 
 ## Things to know:
-At the bottom, there is a button to open a settings browser with specific settings for PharoLauncher. There is an option that enables the IDE again - so you can inspect the code or fix a bug.
-
 If it does not launch on your box then set a breakpoint in PhLImage>>launch to debug.
 
 **Important note**: the launcher currently does not fit with the "Save as" image style - since each launcher image

@@ -253,7 +253,7 @@ PhLImagesPresenter >> defaultLayout [
 		add: toolbar expand: false;
 		add: imageFilter expand: false;
 		add: (SpPanedLayout newTopToBottom
-			positionOfSlider: self initialExtent y * (35 percent);
+			positionOfSlider: 60 percent;
 			add: imageTable;
 			add: descriptionPanel;
 			yourself);

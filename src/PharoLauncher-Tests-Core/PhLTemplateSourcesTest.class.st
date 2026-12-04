@@ -241,6 +241,19 @@ PhLTemplateSourcesTest >> testEntriesThatCannotBeReadAreIgnored [
 ]
 
 { #category : 'tests' }
+PhLTemplateSourcesTest >> testFailingForcedUpdateKeepsSourcesFile [
+	"Without network, the sources already there must not be lost"
+
+	sourcesFile writeStreamDo: [ :stream | stream nextPutAll: 'current sources' ].
+	PhLPharoTemplateSources basicSourcesUrl: 'http://localhost:1/sources.list'.
+
+	self
+		should: [ (PhLPharoTemplateSources withFile: sourcesFile) forceTemplateSourcesUpdate ]
+		raise: PhLDownloadError.
+	self assert: sourcesFile contents equals: 'current sources'
+]
+
+{ #category : 'tests' }
 PhLTemplateSourcesTest >> testFetchFailureWhenSourcesFileAbsentSignalsDownloadError [
 
 	PhLPharoTemplateSources basicSourcesUrl: 'http://localhost:1/sources.list'.

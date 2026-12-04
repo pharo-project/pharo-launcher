@@ -156,10 +156,11 @@ PhLPharoTemplateSources >> file [
 
 { #category : 'actions' }
 PhLPharoTemplateSources >> forceTemplateSourcesUpdate [
+	"The sources file is replaced only once the new one is downloaded: it is kept if the download fails"
 
 	self removeDownloadedSources.
-	file ensureDelete.
-	self ensureSourcesFile.
+	self fetchSourcesFile.
+	self replaceSourcesFileWithDownloaded.
 	PhLTemplateSourcesAnnouncer default announce: PhLTemplateSourcesUpdated new
 ]
 

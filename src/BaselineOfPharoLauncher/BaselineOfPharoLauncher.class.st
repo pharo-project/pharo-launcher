@@ -98,7 +98,7 @@ BaselineOfPharoLauncher >> interactions: spec [
 
 	spec 
 		baseline: #Interactions
-		with: [ spec repository: 'github://demarey/interactions:request-and-choice-dialogs' ]
+		with: [ spec repository: 'github://pharo-contributions/Interactions:v0.1' ]
 ]
 
 { #category : 'external projects' }

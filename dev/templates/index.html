@@ -128,7 +128,6 @@
 <li>Deprecated distributions: old Pharo and Moose images version (since Pharo 2.0)</li>
 <li>Pharo xx (stable): all versions of the current stable Pharo version</li>
 <li>Pharo xx (development version): all versions of the current development Pharo version</li>
-<li>Pharo IoT (PharoThings) and Pharo Remote Development (TelePharo): images published by these projects.</li>
 <li>Pharo pull requests: images built by the Pharo CI for the open pull requests of Pharo, the most recent first. The description of the created image has the link to the pull request. <em>[failed build]</em> means that no build succeeded: the last one may have no image. <em>[not the last build]</em> means that the last build failed: the image is the one of the last successful build. Warning: these images run code that may not have been reviewed yet. You can hide this category with the setting <em>Show Pharo pull requests?</em>.</li>
 <li>Templates: This category contains templates that are available locally (i.e. without network connection). By default, it only contains the current Pharo stable image that is shipped with Pharo Launcher. Once you start downloading some templates, they are cached in this category for further reuse. When you create an image from a remote template again, Pharo Launcher asks the server whether the template changed (without downloading it): the cached archive is reused if it did not change, and downloaded again otherwise. Warning: creating an image from this category directly always uses the cached version, even if the template was updated on the server since.</li>
 </ul>
@@ -233,13 +232,13 @@ There is also an option to specify the format of the template name that will be 
 Here is an example:</p>
 <pre><code class="language-json">    PhLTemplateSource {
         #type : #HttpListing,
-        #name : 'Pharo Remote Development (TelePharo)',
-        #url : 'https://github.com/pharo-ide/TelePharo/releases',
-        #filterPattern : 'href=&quot;([^&quot;]*/Pharo[0-9][^&quot;]*.zip)&quot;',
+        #name : 'Moose 13',
+        #url : 'https://github.com/moosetechnology/Moose/releases/expanded_assets/v13.x.x',
+        #filterPattern : 'href=&quot;([^&quot;]*/Moose[0-9][^&quot;]*.zip)&quot;',
         #templateNameFormat: '{6} ({5})'
     }
 </code></pre>
-<p>Numbers {X} between brackets will be replaced with the value of the segment at position X in the URL path segments (ex: '{6} ({5})' with the url segments '/pharo-ide/TelePharo/releases/download/v0.4.2/Pharo7.0-32bit-TelePharo.zip' will give 'Pharo7.0-32bit-TelePharo (v0.4.2)'). Note that the extension of the last segment is automatically dropped.</p>
+<p>Numbers {X} between brackets will be replaced with the value of the segment at position X in the URL path segments (ex: '{6} ({5})' with the url segments '/moosetechnology/Moose/releases/download/v13.x.x/Moose13-stable-Pharo64-14.zip' will give 'Moose13-stable-Pharo64-14 (v13.x.x)'). Note that the extension of the last segment is automatically dropped.</p>
 <p>You can also specify a server protected by a login / password as following:</p>
 <pre><code class="language-json">    PhLTemplateSource {
         #type : #HttpListing,

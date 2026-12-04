@@ -139,13 +139,9 @@ PhLAbstractSetting >> iconName: aString [
 	self flag: 'ToDo'
 ]
 
-{ #category : 'old setting builder compatibility' }
+{ #category : 'stored settings compatibility' }
 PhLAbstractSetting >> item [
 
-	self 
-		deprecated: 'Use self instead. #Pharo14'
-		transformWith: '`@receiver item' -> '`@receiver'.
-		
 	^ self
 ]
 
@@ -241,13 +237,9 @@ PhLAbstractSetting >> settingIdentifierOn: aWriteStream [
 	aWriteStream print: self name
 ]
 
-{ #category : 'old setting builder compatibility' }
+{ #category : 'stored settings compatibility' }
 PhLAbstractSetting >> settingNodeIdentifier [
-	
-	self 
-		deprecated: 'Use #defaultValue: instead. #Pharo14'
-		transformWith: '`@receiver settingNodeIdentifier' -> '`@receiver settingIdentifier'.
-		
+
 	^ self settingIdentifier
 ]
 

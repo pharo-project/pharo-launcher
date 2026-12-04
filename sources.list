@@ -225,19 +225,5 @@ OrderedCollection [
 		#name : 'Pharo 14.0 (stable)',
 		#url : 'https://files.pharo.org/image/140/',
                 #filterPattern : 'href="(Pharo-?14(.[0-9]+)?-SNAPSHOT.build.[^"]*.zip)"'
-	},
-	PhLTemplateSource {
-		#type : #HttpListing,
-		#name : 'Pharo IoT (PharoThings)',
-		#url : 'https://github.com/pharo-iot/PharoThings/releases',
-		#filterPattern : 'href="([^"]*/Pharo[0-9][^"]*.zip)"',
-  		#templateNameFormat: '{6} ({5})'
-	},
-	PhLTemplateSource {
-		#type : #HttpListing,
-		#name : 'Pharo Remote Development (TelePharo)',
-		#url : 'https://github.com/pharo-ide/TelePharo/releases',
-		#filterPattern : 'href="([^"]*/Pharo[0-9][^"]*.zip)"',
-  		#templateNameFormat: '{6} ({5})'
-  	}
+	}
 ]

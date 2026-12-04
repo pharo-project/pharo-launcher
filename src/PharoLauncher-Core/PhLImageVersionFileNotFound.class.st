@@ -1,7 +1,5 @@
 "
-Error thrown when Pharo Launcher did not succeed to determine the Pharo version of the image to launch.
-Probably, the run command failed.
-I hold the command run to determoine the version so that it can be reused for debugging purposes.
+Error thrown when Pharo Launcher cannot determine the Pharo version of an image: the image has no version file.
 "
 Class {
 	#name : 'PhLImageVersionFileNotFound',
@@ -13,9 +11,8 @@ Class {
 
 { #category : 'accessing' }
 PhLImageVersionFileNotFound >> longDescription [
-	^ PhLImage versionFileName , 
-	' file was not found for your image, and probably your VMs are not up to date.
-Please, contact us at http://pharo.org/community'
+	^ (messageText ifNil: [ 'Cannot determine image version: image version file ' , PhLImage versionFileName , ' not found!' ]) , '
+Create this file next to the image, with the Pharo version of the image in it (e.g. 140 for Pharo 14), then try again.'
 ]
 
 { #category : 'accessing' }

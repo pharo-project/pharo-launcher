@@ -90,6 +90,19 @@ PharoLauncherCLIConfigurationTest >> testGetConfigurationWhenConfigurationFileAb
 ]
 
 { #category : 'tests' }
+PharoLauncherCLIConfigurationTest >> testGetConfigurationWhenConfigurationFolderAbsentShouldCreateIt [
+	"On a first run, the folder of Pharo Launcher files does not exist yet"
+
+	| configurationFile config |
+	configurationFile := root / 'Pharo' / 'launcherSettings.ston'.
+
+	config := PharoLauncherCLIConfiguration configurationFromFile: configurationFile.
+
+	self assert: (config isKindOf: PharoLauncherCLIConfiguration).
+	self assert: configurationFile exists
+]
+
+{ #category : 'tests' }
 PharoLauncherCLIConfigurationTest >> testGetConfigurationWhenConfigurationFileExistsShouldSucceed [
 	| config preferencesFile |
 	preferencesFile := self createPreferencesFileWith: PharoLauncherCLIConfiguration new.

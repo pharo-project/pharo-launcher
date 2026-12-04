@@ -39,6 +39,8 @@ PharoLauncherCLIConfiguration class >> configurationFromFile: aFile [
 PharoLauncherCLIConfiguration class >> createConfigurationFile: aFileReference [ 
 	| config |
 	config := self new.
+	"On a first run, the folder of Pharo Launcher files does not exist yet"
+	aFileReference parent ensureCreateDirectory.
 	aFileReference writeStreamDo: [ :stream |
 		STON put: config onStreamPretty: stream ].
 	^ config

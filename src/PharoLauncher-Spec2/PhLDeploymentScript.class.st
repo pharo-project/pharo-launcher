@@ -80,7 +80,9 @@ PhLDeploymentScript class >> closeWindowsAndOpenLauncher [
 
 { #category : 'actions' }
 PhLDeploymentScript class >> deactivateDeprecationWarnings [
-	Deprecation raiseWarning: false
+
+	Deprecation raiseWarning: false.
+	Deprecation showWarning: false 
 ]
 
 { #category : 'actions' }

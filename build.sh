@@ -208,12 +208,12 @@ function fetch_current_mac_vm_to() {
 }
 
 # The release of demarey/SubProcess whose C library goes with the Smalltalk code the baseline loads:
-# its tag, or the nightly prerelease while the baseline follows main
+# its tag, or the latest-dev prerelease while the baseline follows main
 function subprocess_release() {
 	local ref
 	ref=$(sed -n "s|.*github://demarey/SubProcess:\([^/']*\)/src.*|\1|p" src/BaselineOfPharoLauncher/BaselineOfPharoLauncher.class.st)
 	if [ "$ref" = "main" ]; then
-		echo "nightly"
+		echo "latest-dev"
 	else
 		echo "$ref"
 	fi
@@ -239,9 +239,9 @@ function fetch_subprocess_library_to() {
 	curl --fail --silent --show-error --location --output "$DEST_PATH/$LIBRARY" "$URL"
 }
 
-# A release ships the C library of a Subprocess release, never the nightly one of a branch that keeps moving
+# A release ships the C library of a Subprocess release, never the latest-dev one of a branch that keeps moving
 function check_release_dependencies() {
-	if [ "$(subprocess_release)" = "nightly" ]; then
+	if [ "$(subprocess_release)" = "latest-dev" ]; then
 		echo "Error! A release cannot load Subprocess from its main branch: pin a release tag in BaselineOfPharoLauncher>>#subprocess:"
 		exit 1
 	fi

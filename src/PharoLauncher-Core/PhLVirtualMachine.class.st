@@ -201,11 +201,17 @@ PhLVirtualMachine >> ensureExecutionRights [
 
 	OSPlatform current isWindows ifTrue: [ ^ self ].
 
-	PhLProcessWrapper new
-		shellCommand;
-		addArguments: 'chmod u+x';
-		in: [ :command | self executablesToEnsure do: [ :file | command addArgument: file fullName surroundedByDoubleQuotes ] ];
-		runAndWaitTimeOut: 5 seconds
+	self executablesToEnsure do: [ :file | self ensureOwnerCanExecute: file ]
+]
+
+{ #category : 'updating' }
+PhLVirtualMachine >> ensureOwnerCanExecute: aFile [
+	"What chmod u+x does"
+
+	| ownerExecuteBit |
+	aFile permissions ownerExecute ifTrue: [ ^ self ].
+	ownerExecuteBit := 8r100. "the x of the owner in rwxr-xr-x"
+	aFile permissions: (FileSystemPermission posixPermissions: (aFile permissions posixPermission bitOr: ownerExecuteBit))
 ]
 
 { #category : 'setting' }

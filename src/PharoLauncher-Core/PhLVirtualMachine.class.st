@@ -623,10 +623,15 @@ PhLVirtualMachine >> versionFromExecutable [
 { #category : 'private' }
 PhLVirtualMachine >> versionOutput [
 	"The version is the second word printed by the executable:
-	'Pharo v10.3.12 built on ...', 'Pharo 9.0.22 built on ...' or '5.0 5.0.202002121007 Mac OS X built on ...'"
+	'Pharo v10.3.12 built on ...', 'Pharo 9.0.22 built on ...' or '5.0 5.0.202002121007 Mac OS X built on ...'
+	Empty when the executable cannot be run or does not end in time."
 
-	^ PhLProcessWrapper outputOfShellCommand:
-		  ('"{1}" --version 2> /dev/null' format: { self executablePath })
+	^ [
+	  ((SPXCommand program: self executablePath arguments: #( '--version' ))
+		   stderr: SPXStreamWiring null;
+		   runWithTimeout: 5 seconds in: PhLSpawner current) stdoutString ]
+		  on: SPXSpawnFailed , SPXTimeout
+		  do: [ '' ]
 ]
 
 { #category : 'setting' }

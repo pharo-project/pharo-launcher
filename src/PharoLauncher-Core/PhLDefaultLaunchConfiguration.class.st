@@ -45,6 +45,8 @@ PhLDefaultLaunchConfiguration class >> settingsOn: aBuilder [
 
 	<systemsettings>
 	<pharoLauncherSettings>
+	"Images are launched from a login shell on Linux and macOS only"
+	OSPlatform current isWindows ifTrue: [ ^ self ].
 	(aBuilder setting: #launchInALoginShell)
 		label: 'Launch image from a login shell' translated;
 		groupName: #pharoLauncher;

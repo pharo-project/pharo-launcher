@@ -173,10 +173,12 @@ PhLGeneralSettingsPresenter >> newGeneralSection [
 				add: 'Quit On Launch';
 				add: quitOnLaunchSwitch expand: false;
 				yourself) expand: false;
-			add: (SpBoxLayout newLeftToRight 
-				add: 'Launch image from a login shell';
-				add: launchFromALoginShellSwitch expand: false;
-				yourself) expand: false;
+			in: [ :layout | "Images are launched from a login shell on Linux and macOS only"
+				OSPlatform current isWindows ifFalse: [
+					layout add: (SpBoxLayout newLeftToRight 
+						add: 'Launch image from a login shell';
+						add: launchFromALoginShellSwitch expand: false;
+						yourself) expand: false ] ];
 			add: (SpBoxLayout newLeftToRight 
 				add: 'Warn on image architecture mismatch?';
 				add: warnOnImageArchMisMatchSwitch expand: false;

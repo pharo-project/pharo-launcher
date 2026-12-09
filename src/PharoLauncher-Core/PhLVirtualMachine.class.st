@@ -201,7 +201,9 @@ PhLVirtualMachine >> ensureExecutionRights [
 
 	OSPlatform current isWindows ifTrue: [ ^ self ].
 
-	self executablesToEnsure do: [ :file | self ensureOwnerCanExecute: file ]
+	"Only files on disk have permissions, not those of a memory file system"
+	self executablesToEnsure do: [ :file |
+		file fileSystem isDiskFileSystem ifTrue: [ self ensureOwnerCanExecute: file ] ]
 ]
 
 { #category : 'updating' }

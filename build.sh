@@ -15,6 +15,8 @@ set -ex
 
 function prepare_image() {
 	echo "$PHARO_VERSION" > 'pharo.version'
+	# Loading the launcher downloads nothing when the library is already next to the image
+	fetch_subprocess_library_to . "$(host_subprocess_system)" "$(host_subprocess_processor)"
 	$PHARO --headless PharoLauncher.image --version > version.txt
 	$PHARO --headless PharoLauncher.image eval --save load-pl.st
 }
@@ -62,6 +64,7 @@ function package_linux_version() {
 	cp PharoLauncher.image $RESOURCES_PATH
     cp PharoLauncher.changes $RESOURCES_PATH
     cp Pharo*.sources $RESOURCES_PATH
+	fetch_subprocess_library_to $RESOURCES_PATH unix "$ARCH_SUFFIX"
 	fetch_current_vm_to $OUTPUT_PATH
 	# ensure the linux scripts are executable
 	chmod +x "$OUTPUT_PATH/pharo-launcher" "$OUTPUT_PATH/pharo-launcher-ui" || true
@@ -91,6 +94,8 @@ function package_mac_version() {
 	copy_current_stable_image_to $RESOURCES_PATH
 	copy_mac_icon_files_to $RESOURCES_PATH/
 	fetch_current_mac_vm_to $(pwd)/$OUTPUT_PATH
+	# With the libraries of the VM, to be signed with them
+	fetch_subprocess_library_to $BIN_PATH/Plugins macosx "$ARCH_SUFFIX"
 	cp scripts/pharo-launcher.sh $RESOURCES_PATH/pharo-launcher && chmod +x $RESOURCES_PATH/pharo-launcher
 	mv $BIN_PATH/pharo.signatures $RESOURCES_PATH/ || true
 	# Replacing the VM Info.plist and resources breaks the VM ad-hoc signature,
@@ -196,6 +201,53 @@ function fetch_current_mac_vm_to() {
 	else
 	    echo "Warning: Cannot find Mac OS VM!"
 	fi
+}
+
+# The release of demarey/SubProcess whose C library goes with the Smalltalk code the baseline loads:
+# its tag, or the nightly prerelease while the baseline follows main
+function subprocess_release() {
+	local ref
+	ref=$(sed -n "s|.*github://demarey/SubProcess:\([^/']*\)/src.*|\1|p" src/BaselineOfPharoLauncher/BaselineOfPharoLauncher.class.st)
+	if [ "$ref" = "main" ]; then
+		echo "nightly"
+	else
+		echo "$ref"
+	fi
+}
+
+# Put the C library of Subprocess for a platform in a directory.
+# $1: the directory, $2: the system (macosx, unix or windows), $3: the processor (x64 or arm64)
+function fetch_subprocess_library_to() {
+	local DEST_PATH=$1
+	local SYSTEM=$2
+	local PROCESSOR=$3
+	local LIBRARY
+	case "$SYSTEM" in
+		macosx) LIBRARY="libspx_subprocess.dylib" ;;
+		unix) LIBRARY="libspx_subprocess.so" ;;
+		windows) LIBRARY="spx_subprocess.dll" ;;
+		*)	echo "Error! System $SYSTEM is not supported by Subprocess!"
+			exit 1
+			;;
+	esac
+	local URL="https://github.com/demarey/SubProcess/releases/download/$(subprocess_release)/spx_subprocess-$SYSTEM-$PROCESSOR.${LIBRARY##*.}"
+	mkdir -p "$DEST_PATH"
+	curl --fail --silent --show-error --location --output "$DEST_PATH/$LIBRARY" "$URL"
+}
+
+function host_subprocess_system() {
+	case "$(uname -s)" in
+		Darwin) echo "macosx" ;;
+		Linux) echo "unix" ;;
+		*) echo "windows" ;;
+	esac
+}
+
+function host_subprocess_processor() {
+	case "$(uname -m)" in
+		arm64|aarch64) echo "arm64" ;;
+		*) echo "x64" ;;
+	esac
 }
 
 function set_arch_path() {

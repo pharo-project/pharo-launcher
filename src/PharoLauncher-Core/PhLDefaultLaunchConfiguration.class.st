@@ -93,7 +93,9 @@ PhLDefaultLaunchConfiguration >> canBeLaunched [
 
 { #category : 'querying' }
 PhLDefaultLaunchConfiguration >> commandString [
-	^ self launchProcess commandLineString
+	"The launch command, to paste in a terminal"
+
+	^ (PhLCommandLinePrinter forPlatform: OSPlatform current) print: self launchCommand
 ]
 
 { #category : 'querying' }
@@ -149,7 +151,7 @@ PhLDefaultLaunchConfiguration >> isUsingPharoSettings [
 ]
 
 { #category : 'querying' }
-PhLDefaultLaunchConfiguration >> launchProcess [
+PhLDefaultLaunchConfiguration >> launchCommand [
 	self vm isValidAfterUpdate
 		ifFalse: [ PhLMissingVirtualMachineError signalVm: self vm ].
 	^ PhLLaunchImageProcessConfigurator new 

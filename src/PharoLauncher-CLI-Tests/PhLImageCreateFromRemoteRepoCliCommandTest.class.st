@@ -55,7 +55,7 @@ PhLImageCreateFromRemoteRepoCliCommandTest >> testMcLoadProjectFromRepo [
 	createCommand := (PhLImageCreateFromRemoteRepoCliCommand asCliCommand activationWith: #('fromRepo' 'pharo-project/pharo-launcher:development' '--group' 'tests')) command.
 	
 	"Baseline name is implicit - determined from repo name: pharo-launcher"
-	self assert: createCommand mcLoadProjectFromRepo 	equals: 'Iceberg remoteTypeSelector: #httpsUrl. Metacello new baseline: ''PharoLauncher''; repository: ''github://pharo-project/pharo-launcher:development/src''; onConflictUseIncoming; load: ''tests''' surroundedByDoubleQuotes.
+	self assert: createCommand mcLoadProjectFromRepo 	equals: 'Iceberg remoteTypeSelector: #httpsUrl. Metacello new baseline: ''PharoLauncher''; repository: ''github://pharo-project/pharo-launcher:development/src''; onConflictUseIncoming; load: ''tests'''.
 ]
 
 { #category : 'tests' }

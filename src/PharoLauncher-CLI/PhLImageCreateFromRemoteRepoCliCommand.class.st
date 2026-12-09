@@ -167,8 +167,7 @@ PhLImageCreateFromRemoteRepoCliCommand >> loadPullRequestCodeToImage: anImage [
 	imageConfig := self getPullRequestLoadConfigFor: anImage.
 	self logLoadingPullRequestUsing: self mcLoadProjectFromRepo.
 	
-	"use handled execution and wait for result"
-	imageConfig launchProcess runAndWaitWithStdOutput.
+	self run: imageConfig launchCommand.
 	self logLoadingFinished: anImage.
 	
 ]
@@ -190,7 +189,7 @@ PhLImageCreateFromRemoteRepoCliCommand >> logLoadingPullRequestUsing: cmdString 
 
 { #category : 'private' }
 PhLImageCreateFromRemoteRepoCliCommand >> mcLoadProjectFromRepo [
-	^ '"Iceberg remoteTypeSelector: #httpsUrl. Metacello new baseline: ''{1}''; repository: ''{2}/{3}''; onConflictUseIncoming; load: ''{4}''"' 
+	^ 'Iceberg remoteTypeSelector: #httpsUrl. Metacello new baseline: ''{1}''; repository: ''{2}/{3}''; onConflictUseIncoming; load: ''{4}''' 
 	format: { 
 		self baselineName. 
 		('github://', self repoFullName). 

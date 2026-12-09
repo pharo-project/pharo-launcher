@@ -442,6 +442,23 @@ PhLCliCommand >> notifyTemplateSourcesUpdateAvailable [
 	self logInfoMessage: message
 ]
 
+{ #category : 'command execution' }
+PhLCliCommand >> run: aCommand [
+	"Answer what aCommand prints on its standard output. Signal PhLProcessCommandError when it cannot be run or fails."
+
+	| result |
+	result := [ aCommand runIn: PhLSpawner current ]
+		          on: SPXSpawnFailed
+		          do: [ :error | PhLProcessCommandError signal: error messageText ].
+	result isSuccess ifFalse: [
+		PhLProcessCommandError signal: ('OS process command: ''{1}'' exited with: {2}.{3}Stderr contents: "{4}".' format: {
+					 aCommand printString.
+					 result exitStatus printString.
+					 OSPlatform current lineEnding.
+					 result stderrString trimBoth }) ].
+	^ result stdoutString
+]
+
 { #category : 'private' }
 PhLCliCommand >> outStream [
 	"using VTermOutputDriver will help us to use colors and other formatting"

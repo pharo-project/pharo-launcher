@@ -1,9 +1,27 @@
 Class {
 	#name : 'PhLLaunchConfigurationTest',
 	#superclass : 'PhLImageTest',
+	#instVars : [
+		'launchInALoginShellBackup'
+	],
 	#category : 'PharoLauncher-Tests-Core',
 	#package : 'PharoLauncher-Tests-Core'
 }
+
+{ #category : 'running' }
+PhLLaunchConfigurationTest >> setUp [
+
+	super setUp.
+	launchInALoginShellBackup := PhLDefaultLaunchConfiguration launchInALoginShell.
+	PhLDefaultLaunchConfiguration launchInALoginShell: false
+]
+
+{ #category : 'running' }
+PhLLaunchConfigurationTest >> tearDown [
+
+	PhLDefaultLaunchConfiguration launchInALoginShell: launchInALoginShellBackup.
+	super tearDown
+]
 
 { #category : 'helper' }
 PhLLaunchConfigurationTest >> installVmOf: aLaunchConfiguration [
@@ -65,13 +83,6 @@ PhLLaunchConfigurationTest >> runningVm [
 		executable: vmBinary;
 		vmBinary: vmBinary;
 		yourself
-]
-
-{ #category : 'helper' }
-PhLLaunchConfigurationTest >> stripExportFrom: arguments [ 
-	^ arguments first = 'export'
-		ifTrue: [ self stripExportFrom: (arguments allButFirst: 3) "export foo=bar &&" ]
-		ifFalse: [ arguments ]
 ]
 
 { #category : 'tests - canBeLaunched' }
@@ -212,6 +223,94 @@ PhLLaunchConfigurationTest >> testDefaultConfigurationWorkingDirectory [
 	self assert: config workingDirectory equals: dir
 ]
 
+{ #category : 'helper' }
+PhLLaunchConfigurationTest >> launchCommandOn: anOSPlatform loginShell: aBoolean [
+
+	| launchConfig command |
+	image versionFile writeStreamDo: [ :stream | stream nextPutAll: '80' ].
+	launchConfig := image defaultLaunchConfiguration.
+	self installVmOf: launchConfig.
+	OSPlatform usePlatform: anOSPlatform during: [
+		command := PhLLaunchImageProcessConfigurator new
+			           launchConfiguration: launchConfig;
+			           launchInALoginShell: aBoolean;
+			           visit ].
+	^ command
+]
+
+{ #category : 'tests' }
+PhLLaunchConfigurationTest >> testImageLaunchCommandOnLinuxSetsTheEnvironmentOfTheVm [
+
+	| command variables |
+	command := self launchCommandOn: UnixPlatform new loginShell: false.
+
+	variables := command environmentFrom: Dictionary new.
+	self assert: (variables includes: 'SQUEAK_PLUGINS=').
+	self assert: (variables includes: 'PHARO_WINDOW_DRIVER=OSSDL2Driver').
+	self assert: (variables anySatisfy: [ :each |
+			 each beginsWith: 'LD_LIBRARY_PATH=' , command program asFileReference parent fullName ])
+]
+
+{ #category : 'tests' }
+PhLLaunchConfigurationTest >> testImageLaunchCommandOnMacUsesTheSDL2WindowDriver [
+
+	| command |
+	command := self launchCommandOn: MacOSXPlatform new loginShell: false.
+
+	self
+		assert: (command environmentFrom: Dictionary new) asArray
+		equals: #( 'PHARO_WINDOW_DRIVER=OSSDL2Driver' )
+]
+
+{ #category : 'tests' }
+PhLLaunchConfigurationTest >> testImageLaunchCommandOnWindowsIgnoresTheLoginShell [
+
+	| command |
+	command := self launchCommandOn: WinPlatform new loginShell: true.
+
+	self assert: command program equals: (command argumentVector first).
+	self deny: (command arguments includes: '-l').
+	self assert: (command environmentFrom: Dictionary new) isNil
+]
+
+{ #category : 'tests' }
+PhLLaunchConfigurationTest >> testImageLaunchCommandRunsTheVmDirectly [
+
+	| command |
+	command := self launchCommandOn: MacOSXPlatform new loginShell: false.
+
+	self assert: (command program endsWith: '-vm.bin').
+	self assert: command arguments equals: { image imageFile pathString }
+]
+
+{ #category : 'tests' }
+PhLLaunchConfigurationTest >> testImageLaunchCommandRunsTheVmFromALoginShell [
+
+	| command |
+	command := self launchCommandOn: MacOSXPlatform new loginShell: true.
+
+	self assert: (command arguments first: 2) equals: #( '-l' '-c' ).
+	self assert: (command arguments third includesSubstring: 'PHARO_WINDOW_DRIVER=OSSDL2Driver')
+]
+
+{ #category : 'tests' }
+PhLLaunchConfigurationTest >> testImageLaunchCommandUnquotesArguments [
+	"Arguments saved when they were given to a shell may be surrounded with double quotes"
+
+	| command launchConfig |
+	image versionFile writeStreamDo: [ :stream | stream nextPutAll: '80' ].
+	launchConfig := image defaultLaunchConfiguration asLaunchConfiguration.
+	launchConfig
+		vmArguments: #( '"--logLevel=4"' );
+		imageArguments: #( '"my argument"' 'plain' '"' ).
+	self installVmOf: launchConfig.
+
+	command := launchConfig launchCommand.
+
+	self assert: (command arguments includes: '--logLevel=4').
+	self assert: (command arguments last: 3) equals: #( 'my argument' 'plain' '"' )
+]
+
 { #category : 'tests' }
 PhLLaunchConfigurationTest >> testImageLaunchProcessDoesNotHaveInitializationScriptArgumentsIfInitializationScriptIsNil [
 	| command launchConfig arguments |
@@ -219,8 +318,8 @@ PhLLaunchConfigurationTest >> testImageLaunchProcessDoesNotHaveInitializationScr
 	launchConfig := image defaultLaunchConfiguration.
 	self installVmOf: launchConfig.
 	
-	command := launchConfig launchProcess.
-	arguments := self stripExportFrom: command arguments.
+	command := launchConfig launchCommand.
+	arguments := command argumentVector.
 	
 	self 
 		assert: arguments size
@@ -238,13 +337,13 @@ PhLLaunchConfigurationTest >> testImageLaunchProcessDoesNotHaveInitializationScr
 	launchConfig := image defaultLaunchConfiguration.
 	self installVmOf: launchConfig.
 	
-	command := launchConfig launchProcess.
-	arguments := self stripExportFrom: command arguments.
+	command := launchConfig launchCommand.
+	arguments := command argumentVector.
 	
 	self 
 		assert: arguments size
 	 	equals: 2.
-	self deny: (arguments includesAny: #('eval' '"/foo.st')).
+	self deny: (arguments includesAny: #('eval' '/foo.st')).
 ]
 
 { #category : 'tests' }
@@ -255,9 +354,9 @@ PhLLaunchConfigurationTest >> testImageLaunchProcessHasImageArguments [
 	launchConfig imageArguments: #( 1 2 3 ).
 	self installVmOf: launchConfig.
 	
-	command := launchConfig launchProcess.
+	command := launchConfig launchCommand.
 	
-	self assert: (command arguments includesAll: #( 1 2 3 )).
+	self assert: (command arguments includesAll: #( '1' '2' '3' )).
 ]
 
 { #category : 'tests' }
@@ -268,11 +367,11 @@ PhLLaunchConfigurationTest >> testImageLaunchProcessHasInitializationScriptArgum
 	launchConfig := image defaultLaunchConfiguration.
 	self installVmOf: launchConfig.
 	
-	command := launchConfig launchProcess.
+	command := launchConfig launchCommand.
 	
 	self 
-		assertCollection: (command arguments last: 2) "remove vm and image argument (and possible exports)"
-	 	hasSameElements: #('eval' '"/foo.st"').
+		assert: (command arguments last: 2)
+	 	equals: #('eval' '/foo.st').
 ]
 
 { #category : 'tests' }
@@ -285,7 +384,7 @@ PhLLaunchConfigurationTest >> testImageLaunchProcessHasVmArguments [
 		vm: self pharo80HeadlessVm.
 	self installVmOf: launchConfig.
 	
-	command := launchConfig launchProcess.
+	command := launchConfig launchCommand.
 	
 	self assert: (command arguments includes: PhLVirtualMachine headlessOptionString)
 ]
@@ -298,7 +397,7 @@ PhLLaunchConfigurationTest >> testImageLaunchWitSettingsDoesNotHaveNoPreferences
 	launchConfig := image defaultLaunchConfiguration.
 	self installVmOf: launchConfig.
 	
-	command := launchConfig launchProcess.
+	command := launchConfig launchCommand.
 	
 	self deny: (command arguments includes: '--no-default-preferences')
 ]
@@ -314,7 +413,7 @@ PhLLaunchConfigurationTest >> testImageLaunchWithoutSettingsDoesNotHavePreferenc
 		on: PhLArchitectureMismatchWarning 
 		do: [ :error | error resume. "ignore" ].
 	
-	command := launchConfig launchProcess.
+	command := launchConfig launchCommand.
 	
 	self deny: (command arguments includes: '--no-default-preferences')
 ]
@@ -328,7 +427,7 @@ PhLLaunchConfigurationTest >> testImageLaunchWithoutSettingsHasNoPreferencesFlag
 	launchConfig doNotUseSettings.
 	self installVmOf: launchConfig.
 	
-	command := launchConfig launchProcess.
+	command := launchConfig launchCommand.
 	
 	self assert: (command arguments includes: '--no-default-preferences')
 ]

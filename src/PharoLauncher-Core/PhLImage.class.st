@@ -199,13 +199,20 @@ PhLImage >> asPhLImage [
 { #category : 'private' }
 PhLImage >> basicLaunchWithConfiguration: aPhLLaunchConfiguration detached: shouldBeDetached [
 
-	| processWrapper |
-	processWrapper := aPhLLaunchConfiguration launchProcess.
-	shouldBeDetached
-		ifTrue: [ processWrapper runUnwatch ]
-		ifFalse: [ processWrapper runAndWait ].
+	"The image uses the standard streams of the launcher. Answer the Subprocess child process."
+
+	| command child status |
+	command := aPhLLaunchConfiguration launchCommand.
+	command
+		stdin: SPXStreamWiring inherit;
+		stdout: SPXStreamWiring inherit;
+		stderr: SPXStreamWiring inherit.
+	child := command spawnIn: PhLSpawner current.
+	shouldBeDetached ifFalse: [
+		status := child waitForExit.
+		status isSuccess ifFalse: [ self error: 'command ' , command printString , ' failed: ' , status printString ] ].
 	self doNotRunInitializationScript. "Image just initialized with previous run, disable init"
-	^ processWrapper
+	^ child
 ]
 
 { #category : 'testing' }

@@ -4,7 +4,8 @@ Class {
 	#traits : 'TPhLVirtualMachineTestUtil',
 	#classTraits : 'TPhLVirtualMachineTestUtil classTrait',
 	#instVars : [
-		'presenter'
+		'presenter',
+		'launchInALoginShellBackup'
 	],
 	#category : 'PharoLauncher-Tests-Commands',
 	#package : 'PharoLauncher-Tests-Commands'
@@ -13,8 +14,17 @@ Class {
 { #category : 'running' }
 PhLCopyLaunchCommandTest >> setUp [
 	super setUp.
+	launchInALoginShellBackup := PhLDefaultLaunchConfiguration launchInALoginShell.
+	PhLDefaultLaunchConfiguration launchInALoginShell: false.
 	self createVmNamed: '70-x64'. "the VM of the image is not downloaded"
 	presenter := PhLTestImagesPresenter new
+]
+
+{ #category : 'running' }
+PhLCopyLaunchCommandTest >> tearDown [
+
+	PhLDefaultLaunchConfiguration launchInALoginShell: launchInALoginShellBackup.
+	super tearDown
 ]
 
 { #category : 'tests' }
@@ -33,8 +43,6 @@ PhLCopyLaunchCommandTest >> testCanCopyImageLaunchCommand [
 		execute.
 		
 	commandString := Clipboard clipboardText asString.
-	self assert:
-		(commandString beginsWith: 'bash -c ''cd "/TestImage" && ').
-	self assert: (commandString endsWith:
-			 ' "/TestImage/TestImage.image" --no-default-preferences''')
+	self assert: (commandString beginsWith: 'cd /TestImage && ').
+	self assert: (commandString endsWith: ' /TestImage/TestImage.image --no-default-preferences')
 ]

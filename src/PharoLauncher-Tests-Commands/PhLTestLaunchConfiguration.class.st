@@ -16,18 +16,10 @@ PhLTestLaunchConfiguration >> canBeLaunched [
 ]
 
 { #category : 'querying' }
-PhLTestLaunchConfiguration >> command [	
-	"dummy call, only requirement is that the command is available on supported Operating Systems."
+PhLTestLaunchConfiguration >> launchCommand [
+	"A command that does nothing, available on every Operating System. cd is not a program on Windows."
 
-	^ OSPlatform current isWindows 
-		ifTrue: [ 'cd' ] 
-		ifFalse: [ 'true' ]
-]
-
-{ #category : 'querying' }
-PhLTestLaunchConfiguration >> launchProcess [
-
-	^ PhLProcessWrapper new
-		  command: self command;
-		  yourself
+	^ OSPlatform current isWindows
+		  ifTrue: [ SPXCommand program: 'cmd.exe' arguments: #( '/c' 'cd' ) ]
+		  ifFalse: [ SPXCommand program: 'true' ]
 ]

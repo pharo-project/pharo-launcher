@@ -30,7 +30,9 @@ PhLDefaultLaunchConfiguration class >> defaultName [
 
 { #category : 'settings' }
 PhLDefaultLaunchConfiguration class >> launchInALoginShell [
-	^ LaunchInALoginShell ifNil: [ LaunchInALoginShell := true ]
+	"Off by default: the launcher gives the images the environment variables they need itself"
+
+	^ LaunchInALoginShell ifNil: [ LaunchInALoginShell := false ]
 ]
 
 { #category : 'settings' }

@@ -20,7 +20,15 @@ Class {
 
 { #category : 'unzipping' }
 PhLVirtualMachineManager class >> canUseSytemZip [
-	^ PhLProcessWrapper isCommandAvailable: 'unzip'
+	"Whether an unzip program can be run"
+
+	^ [
+	  ((SPXCommand program: 'unzip' arguments: #( '-v' ))
+		   stdout: SPXStreamWiring null;
+		   stderr: SPXStreamWiring null;
+		   runWithTimeout: 2 seconds in: PhLSpawner current) isSuccess ]
+		  on: SPXSpawnFailed , SPXTimeout
+		  do: [ false ]
 ]
 
 { #category : 'unzipping' }
@@ -210,17 +218,16 @@ PhLVirtualMachineManager class >> supportedImageFormat [
 
 { #category : 'unzipping' }
 PhLVirtualMachineManager class >> systemUnzip: aZipFileReference to: outputDirectory [
-	PhLProcessWrapper new 
-		shellCommand;
-		addArguments: 'unzip -o -d';
-		addArgument: outputDirectory fullName surroundedByDoubleQuotes;
-		addArgument: aZipFileReference fullName surroundedByDoubleQuotes;
-		in: [ :process |
-				"on Windows, unzip logs can corrupt extracted files. 
-				See https://github.com/pharo-project/pharo-launcher/issues/349"
-				OSPlatform current isWindows
-					ifTrue: [ process addArgument: ' > nul' ] ];
-		runAndWait.
+	"The list of the extracted files is discarded: on Windows, it can corrupt them.
+	See https://github.com/pharo-project/pharo-launcher/issues/349"
+
+	(SPXCommand program: 'unzip' arguments: {
+			 '-o'.
+			 '-d'.
+			 outputDirectory fullName.
+			 aZipFileReference fullName })
+		stdout: SPXStreamWiring null;
+		runCheckedIn: PhLSpawner current
 ]
 
 { #category : 'unzipping' }

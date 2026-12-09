@@ -442,12 +442,6 @@ PhLCliCommand >> notifyTemplateSourcesUpdateAvailable [
 	self logInfoMessage: message
 ]
 
-{ #category : 'command execution' }
-PhLCliCommand >> osShellArgArray [
-	"No OS shell arguments by default, using array instead of string"
-	^ #()
-]
-
 { #category : 'private' }
 PhLCliCommand >> outStream [
 	"using VTermOutputDriver will help us to use colors and other formatting"

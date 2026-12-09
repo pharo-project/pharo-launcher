@@ -41,22 +41,48 @@ PhLProcessCliCommand >> checkOS [
 { #category : 'accessing' }
 PhLProcessCliCommand >> currentVMPid [
 
-	^ OSSVMProcess vmProcess pid
+	^ LibC uniqueInstance currentProcessId
+]
+
+{ #category : 'private' }
+PhLProcessCliCommand >> isPharoProcessLine: aString [
+	"aString is a line printed by ps: a pid and the command line of the process"
+
+	| words |
+	words := aString substrings.
+	^ words size > 1 and: [
+		  (words first = self currentVMPid asString) not and: [
+			  '.*pharo.*\.image.*' asRegexIgnoringCase matches: aString ] ]
 ]
 
 { #category : 'command execution' }
-PhLProcessCliCommand >> executeOSShellCommand [
+PhLProcessCliCommand >> pharoProcessLines [
+	"The pid and the command line of each running Pharo image, the launcher left out"
 
-	^ self executeOSShellCommandWithArgs: self osShellArgArray
+	^ self pharoProcessLinesIn: (self run: (SPXCommand program: 'ps' arguments: #( '-A' '-o' 'pid=,args=' )))
+]
+
+{ #category : 'private' }
+PhLProcessCliCommand >> pharoProcessLinesIn: aPsOutput [
+
+	^ (aPsOutput lines collect: [ :line | line trimBoth ]) select: [ :line | self isPharoProcessLine: line ]
 ]
 
 { #category : 'command execution' }
-PhLProcessCliCommand >> executeOSShellCommandWithArgs: argArray [
+PhLProcessCliCommand >> run: aCommand [
+	"Answer what aCommand prints on its standard output. Signal PhLProcessCommandError when it cannot be run or fails."
 
-^ PhLProcessWrapper new 
-		shellCommand;
-		addAllArguments: argArray;
-		runAndWaitWithStdOutput
+	| result |
+	result := [ aCommand runIn: PhLSpawner current ]
+		          on: SPXSpawnFailed
+		          do: [ :error | PhLProcessCommandError signal: error messageText ].
+	result isSuccess ifFalse: [
+		PhLProcessCommandError signal: ('OS process command: ''{1}'' exited with: {2}.{3}Stderr contents: "{4}".' format: {
+					 aCommand printString.
+					 result exitStatus printString.
+					 OSPlatform current lineEnding.
+					 result stderrString trimBoth }) ].
+	^ result stdoutString
 ]
 
 { #category : 'error signalling' }

@@ -47,14 +47,21 @@ PhLProcessListCliCommandTest >> testImageProcesListFrom [
 ]
 
 { #category : 'tests' }
-PhLProcessListCliCommandTest >> testOsShellArgArray [
+PhLProcessListCliCommandTest >> testStartDateFrom [
 
-	| processListCmd argArray |
-	processListCmd := PhLProcessListCliCommand new.
-	argArray := processListCmd osShellArgArray.
+	self
+		assert: (PhLProcessListCliCommand new startDateFrom: 'Wed Dec  9 10:12:03 2026' , String lf)
+		equals: '2026-12-09 10:12:03'
+]
 
-	"test whether current PID of vm is filtered from list"
+{ #category : 'tests' }
+PhLProcessListCliCommandTest >> testStartDateOfPid [
 
-	self assert: (argArray first includesSubstring: 'pgrep').
-	self assert: (argArray first includesSubstring: 'grep -v ' , processListCmd currentVMPid asString)
+	| startDate |
+	self skipOnWindows.
+
+	startDate := PhLProcessListCliCommand new startDateOfPid: PhLProcessListCliCommand new currentVMPid asString.
+
+	self assert: startDate size equals: '2026-12-09 10:12:03' size.
+	self assert: (DateAndTime fromString: startDate) <= DateAndTime now
 ]

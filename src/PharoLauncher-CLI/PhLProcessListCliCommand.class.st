@@ -35,8 +35,7 @@ PhLProcessListCliCommand >> basicExecute [
 	"TODO: Win Powershell version should be something like this: Get-Process | Where-Object { $_.Path -like '*Pharo*' -and $_.Path -like '*.image*' -and $_.Id -ne 2232 } | Select-Object Id, Path, StartTime, CommandLine"
 	self checkOS.
 	
-	"trim trailing newlines"
-	shellOutput := self executeOSShellCommand trim.
+	shellOutput := OSPlatform current lineEnding join: self pharoProcessLines.
 	processList := self imageProcesList.
 	self list: processList
 ]
@@ -64,36 +63,28 @@ PhLProcessListCliCommand >> modelClass [
  ^ self class environment at: #PhLImageProcess
 ]
 
-{ #category : 'command execution' }
-PhLProcessListCliCommand >> osShellArgArray [
+{ #category : 'private' }
+PhLProcessListCliCommand >> startDateFrom: anLstartString [
+	"'Wed Dec  9 10:12:03 2026', as ps prints the start of a process in the C locale, as '2026-12-09 10:12:03'"
 
-	^ Array with: self processListCmdArgs
-]
-
-{ #category : 'command execution' }
-PhLProcessListCliCommand >> processListCmdArgs [
-
-	"process grep of all processes with 'pharo' (case-insensitive), where launcher process is ommited as well as export commands for path env. variables"
-	^ String streamContents: [:aStream |
-		aStream 
-			nextPutAll: OSPlatform current processListArgs;
-			nextPutAll: ' | grep -v ".bash"| grep -v "export LD_LIBRARY_PATH" | grep -v ';
-			nextPutAll: self currentVMPid asString;
-			"returns 0 exit code also for cases, when no process is found. (default for no match is 1)"
-			nextPutAll: '; pgrep_exit_code=$?; if [ "$pgrep_exit_code" -eq 1 ]; then exit 0; else exit "$pgrep_exit_code"; fi'			
-		]
+	| words date |
+	words := anLstartString substrings.
+	words size = 5 ifFalse: [ ^ anLstartString trimBoth ].
+	date := Date
+		        newDay: words third asNumber
+		        month: (Month indexOfMonth: words second)
+		        year: words fifth asNumber.
+	^ date yyyymmdd , ' ' , words fourth
 ]
 
 { #category : 'private' }
 PhLProcessListCliCommand >> startDateOfPid: pidString [
+	"Empty when the process is gone"
 
-	| pidDateCmd |
-	pidDateCmd := String streamContents: [: aStream |
-		aStream 
-			nextPutAll:  'LANG=C ps -o lstart= -p "';
-			nextPutAll: pidString;
-			nextPutAll: '" | ';
-			nextPutAll: OSPlatform current processStartDateArgs.
-	].
-	^ (self executeOSShellCommandWithArgs: (Array with: pidDateCmd)) trim
+	| command result |
+	command := SPXCommand program: 'ps' arguments: { '-o'. 'lstart='. '-p'. pidString }.
+	command environmentAt: 'LC_ALL' put: 'C'.
+	result := command runIn: PhLSpawner current.
+	result isSuccess ifFalse: [ ^ '' ].
+	^ self startDateFrom: result stdoutString
 ]

@@ -47,8 +47,8 @@ PhLProcessKillCliCommand class >> raiseMissingImageToKill [
 PhLProcessKillCliCommand >> basicExecute [
 	"currently unsupported on Windows"
 	self checkOS.
-	
-	^ self executeOSShellCommand 
+
+	^ self kill: self pidsToKill
 
 ]
 
@@ -64,25 +64,24 @@ PhLProcessKillCliCommand >> imageName [
 	^ self positional: #existingImageName
 ]
 
-{ #category : 'commands' }
-PhLProcessKillCliCommand >> killArgString [
+{ #category : 'command execution' }
+PhLProcessKillCliCommand >> kill: somePids [
 
-	^ String
-		streamContents: [ :aStream | 
-			aStream nextPutAll: '$(pgrep -a -f Pharo | grep -v ';
-			nextPutAll: self currentVMPid asString.
-			self hasAllFlag ifFalse: [ aStream
-						nextPutAll: ' | grep ';
-						nextPutAll:  self imageName ].
-			aStream nextPutAll: ' | tr -s '' '' | cut -d '' '' -f1)>' ]
+	somePids ifEmpty: [ ^ PhLProcessCommandError signal: 'No running Pharo image to kill.' ].
+	^ self run: (SPXCommand program: 'kill' arguments: somePids)
 ]
 
 { #category : 'command execution' }
-PhLProcessKillCliCommand >> osShellArgArray [
-	"provide the command and its args in array"
+PhLProcessKillCliCommand >> pidsToKill [
 
-	^ Array 
-		with: 'kill' 
-		with: self killArgString
-		with: '/dev/null'
+	^ self pidsToKillAmong: self pharoProcessLines
+]
+
+{ #category : 'private' }
+PhLProcessKillCliCommand >> pidsToKillAmong: somePharoProcessLines [
+
+	^ (self hasAllFlag
+		   ifTrue: [ somePharoProcessLines ]
+		   ifFalse: [ somePharoProcessLines select: [ :line | line includesSubstring: self imageName ] ])
+		  collect: [ :line | line substrings first ]
 ]

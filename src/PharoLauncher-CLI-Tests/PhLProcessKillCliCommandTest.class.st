@@ -24,34 +24,40 @@ PhLProcessKillCliCommandTest >> testHasAllFlag [
 ]
 
 { #category : 'tests' }
-PhLProcessKillCliCommandTest >> testKillArgString [
+PhLProcessKillCliCommandTest >> testKillNoProcess [
 
-	| killCliCommand aResult |
-	
-	killCliCommand := (PhLProcessKillCliCommand asCliCommand activationWith: #('kill' 'someImage.image')) command.
-	
-	aResult := killCliCommand killArgString.
-	
-	"test if command includes grep of image name"
-	self assert: (aResult includesSubstring: 'grep someImage.image').
-	"test whether current PID of vm is filtered from list"
-	self assert: (aResult includesSubstring: ('grep -v ', (killCliCommand currentVMPid asString))).	
-	"avoid doubling pipes in cascading"
-	self deny: (aResult includesSubstring: '||').
+	| killCliCommand |
+	killCliCommand := (PhLProcessKillCliCommand asCliCommand activationWith: #( 'kill' 'someImage.image' )) command.
+
+	self should: [ killCliCommand kill: #(  ) ] raise: PhLProcessCommandError
 ]
 
 { #category : 'tests' }
-PhLProcessKillCliCommandTest >> testKillArgStringWithAllFlag [
+PhLProcessKillCliCommandTest >> testPidsToKillAmongAllImages [
 
-	| killCliCommand aResult |
-	
-	killCliCommand := (PhLProcessKillCliCommand asCliCommand activationWith: #('kill' '--all')) command.
-	aResult := killCliCommand killArgString.
-	
-	"grep of image name shound not be included anymore"
-	self deny: (aResult includesSubstring: 'grep someImage.image').
-	"test whether current PID of vm is filtered from list"
-	self assert: (aResult includesSubstring: ('grep -v ', (killCliCommand currentVMPid asString))).
+	| killCliCommand |
+	killCliCommand := (PhLProcessKillCliCommand asCliCommand activationWith: #( 'kill' '--all' )) command.
+
+	self
+		assert: (killCliCommand pidsToKillAmong: self pharoProcessLines)
+		equals: #( '933' '2021' )
+]
+
+{ #category : 'tests' }
+PhLProcessKillCliCommandTest >> testPidsToKillAmongOneImage [
+
+	| killCliCommand |
+	killCliCommand := (PhLProcessKillCliCommand asCliCommand activationWith: #( 'kill' 'someImage.image' )) command.
+
+	self
+		assert: (killCliCommand pidsToKillAmong: self pharoProcessLines)
+		equals: #( '2021' )
+]
+
+{ #category : 'private' }
+PhLProcessKillCliCommandTest >> pharoProcessLines [
+
+	^ #( '933 /opt/vms/pharo /home/me/Pharo/images/A/A.image' '2021 /opt/vms/pharo --headless /tmp/someImage.image --no-quit' )
 ]
 
 { #category : 'tests' }
@@ -62,15 +68,3 @@ PhLProcessKillCliCommandTest >> testMissingImageName [
 	self assert: ( self errorString includesSubstring: 'specify the local image name to kill it process')
 ]
 
-{ #category : 'tests' }
-PhLProcessKillCliCommandTest >> testOsShellArgArray [
-
-	| killCliCommand  result|
-	
-	killCliCommand := (PhLProcessKillCliCommand asCliCommand activationWith: #('kill' 'someImageName')) command.
-	
-	result := killCliCommand osShellArgArray.
-	
-	self assert: (result first includesSubstring: 'kill').
-	self assert: (result second includesSubstring: killCliCommand killArgString)
-]

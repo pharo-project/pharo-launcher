@@ -13,6 +13,7 @@ BaselineOfPharoLauncher >> baseline: spec [
 
 		self osSubprocess: spec.
 		self osWinSubprocess: spec.
+		self subprocess: spec.
 		self xmlParser: spec.
 		self objCBridge: spec.
 		self interactions: spec.
@@ -28,6 +29,7 @@ BaselineOfPharoLauncher >> baseline: spec [
 					'XMLParser' 
 					'OSSubprocess' 
 					'OSWinSubprocess' 
+					'Subprocess'
 					'Interactions'
 					'ObjCBridge' 
 					'PharoLauncher-100Compatibility'). ];
@@ -158,6 +160,18 @@ BaselineOfPharoLauncher >> ston: spec [
 	spec 
 		baseline: #Ston
 		with: [ spec repository: 'github://svenvc/ston:master/repository' ]
+]
+
+{ #category : 'external projects' }
+BaselineOfPharoLauncher >> subprocess: spec [
+	"Follows main while the launcher moves to it: a release of the launcher must pin a release tag (build.sh check_release_dependencies).
+	build.sh puts the C library of the same version in the packages and next to the build image, so loading downloads nothing"
+
+	spec 
+		baseline: #Subprocess
+		with: [ spec 
+					repository: 'github://demarey/SubProcess:main/src';
+					loads: #('core') ]
 ]
 
 { #category : 'external projects' }

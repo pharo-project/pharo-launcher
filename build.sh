@@ -9,11 +9,15 @@ set -ex
 # $VM : 			version of the VM, e.g. vm
 # $ARCHITECTURE : 	targeted architecture 32 or 64 bits. Default will be 32.
 # $UI_BACKEND : 	UI backend of the mac package: gtk (default) or morphic.
+# $IS_RELEASE : 	true when building a release: its dependencies must be pinned to releases.
 
 # Script parameters
 # $1: the target to run
 
 function prepare_image() {
+	if [ "$IS_RELEASE" = "true" ]; then
+		check_release_dependencies
+	fi
 	echo "$PHARO_VERSION" > 'pharo.version'
 	# Loading the launcher downloads nothing when the library is already next to the image
 	fetch_subprocess_library_to . "$(host_subprocess_system)" "$(host_subprocess_processor)"
@@ -233,6 +237,14 @@ function fetch_subprocess_library_to() {
 	local URL="https://github.com/demarey/SubProcess/releases/download/$(subprocess_release)/spx_subprocess-$SYSTEM-$PROCESSOR.${LIBRARY##*.}"
 	mkdir -p "$DEST_PATH"
 	curl --fail --silent --show-error --location --output "$DEST_PATH/$LIBRARY" "$URL"
+}
+
+# A release ships the C library of a Subprocess release, never the nightly one of a branch that keeps moving
+function check_release_dependencies() {
+	if [ "$(subprocess_release)" = "nightly" ]; then
+		echo "Error! A release cannot load Subprocess from its main branch: pin a release tag in BaselineOfPharoLauncher>>#subprocess:"
+		exit 1
+	fi
 }
 
 function host_subprocess_system() {

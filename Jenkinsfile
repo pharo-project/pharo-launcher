@@ -31,7 +31,7 @@ def buildArchitecture(architecture, pharoVersion) {
           dir('pharo-build-scripts') {
             git('https://github.com/pharo-project/pharo-build-scripts.git')
           }
-          sh "VERSION=$version ./build.sh prepare"
+          sh "VERSION=$version IS_RELEASE=$isRelease ./build.sh prepare"
         }
         stage("Test Pharo${pharoVersion}-${architecture}-bits") {
           sh "VERSION=$version ./build.sh test"

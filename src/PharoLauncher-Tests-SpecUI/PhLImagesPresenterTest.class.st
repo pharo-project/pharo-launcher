@@ -174,6 +174,29 @@ PhLImagesPresenterTest >> testNewImagesIsSelectedWhenNewImageJustCreatedAndImage
 ]
 
 { #category : 'tests' }
+PhLImagesPresenterTest >> testSelectingImagesWhoseInitializationScriptIsNotListedDoesNotFail [
+	"The initialization script of an image can be missing from the scripts directory (deleted, or the directory changed in the settings).
+	 Moving the selection on such an image signaled NotFound in SpDropListPresenter>>#selectItem:"
+
+	| script |
+	presenter := PhLTestImagesPresenter new.
+	script := presenter application scriptsDirectory / 'deleted.st'.
+	script ensureCreateFile.
+	(PhLImage location: (presenter createImageNamed: 'Foo')) initializationScript: script.
+	script delete.
+	presenter application imageRepositoryChanged.
+	presenter open.
+
+	#( 2 1 2 1 ) do: [ :index | presenter selectImagesAt: { index } ].
+
+	self
+		assertCollection: (#( 1 2 ) collect: [ :index |
+			presenter selectImagesAt: { index }.
+			presenter imageLabel ])
+		hasSameElements: #( 'TestImage' 'Foo' )
+]
+
+{ #category : 'tests' }
 PhLImagesPresenterTest >> testVmManagerOpenedFromToolbarSelectsVmsToUpdate [
 
 	| vmManager |

@@ -364,7 +364,7 @@ PhLImageDetailPresenter >> templateUrl [
 
 { #category : 'private - updating' }
 PhLImageDetailPresenter >> updateImage [
-	| image initializationScript |
+	| image initializationScript initializationScripts |
 	
 	image := self image ifNil: [ PhLNullImage new ].
 	
@@ -383,10 +383,12 @@ PhLImageDetailPresenter >> updateImage [
 		help: image originTemplateUrl.
 	
 	"setting initializationScriptList items will select first element and update image initializationScriptvalue"
-	initializationScript := image initializationScript. 
-	initializationScriptList 
-		items: self application initializationScripts;
-		selectItem: initializationScript.
+	initializationScript := image initializationScript.
+	initializationScripts := self application initializationScripts.
+	"the script of the image may not be listed: deleted, or the scripts directory changed"
+	initializationScriptList
+		items: initializationScripts;
+		selectItem: ((initializationScripts includes: initializationScript) ifTrue: [ initializationScript ]).
 	
 	location 
 		label: image location asFileReference parent fullName;

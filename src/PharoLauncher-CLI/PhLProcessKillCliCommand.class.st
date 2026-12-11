@@ -74,14 +74,14 @@ PhLProcessKillCliCommand >> killProcesses: somePids [
 { #category : 'command execution' }
 PhLProcessKillCliCommand >> pidsOfImagesToKill [
 
-	^ self pidsOfImagesToKillAmong: self pharoProcessLines
+	^ self pidsOfImagesToKillAmong: self runningImageEntries
 ]
 
 { #category : 'private' }
-PhLProcessKillCliCommand >> pidsOfImagesToKillAmong: somePharoProcessLines [
+PhLProcessKillCliCommand >> pidsOfImagesToKillAmong: someProcessListEntries [
 
 	^ (self hasAllFlag
-		   ifTrue: [ somePharoProcessLines ]
-		   ifFalse: [ somePharoProcessLines select: [ :line | line includesSubstring: self imageName ] ])
-		  collect: [ :line | line substrings first ]
+		   ifTrue: [ someProcessListEntries ]
+		   ifFalse: [ someProcessListEntries select: [ :entry | entry commandLineIncludes: self imageName ] ])
+		  collect: [ :entry | entry pidString ]
 ]

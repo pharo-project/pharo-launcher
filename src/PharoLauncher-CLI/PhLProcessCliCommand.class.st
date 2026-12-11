@@ -45,28 +45,26 @@ PhLProcessCliCommand >> launcherPid [
 ]
 
 { #category : 'private' }
-PhLProcessCliCommand >> isPharoProcessLine: aString [
-	"aString is a line printed by ps: a pid and the command line of the process"
+PhLProcessCliCommand >> isEntryOfAnotherImage: aProcessListEntry [
 
-	| words |
-	words := aString substrings.
-	^ words size > 1 and: [
-		  (words first = self launcherPid asString) not and: [
-			  '.*pharo.*\.image.*' asRegexIgnoringCase matches: aString ] ]
+	^ aProcessListEntry isPharoImage and: [ (aProcessListEntry pidString = self launcherPid asString) not ]
 ]
 
 { #category : 'command execution' }
-PhLProcessCliCommand >> pharoProcessLines [
-	"The pid and the command line of each running Pharo image, the launcher left out.
+PhLProcessCliCommand >> runningImageEntries [
+	"An entry for each running Pharo image, the launcher left out.
 	-ww: the command lines are never cut, whatever COLUMNS says, which ps of Linux follows when its output is not a terminal"
 
-	^ self pharoProcessLinesIn: (self outputOf: (SPXCommand program: 'ps' arguments: #( '-ww' '-A' '-o' 'pid=,args=' )))
+	^ self runningImageEntriesIn: (self outputOf: (SPXCommand program: 'ps' arguments: #( '-ww' '-A' '-o' 'pid=,args=' )))
 ]
 
 { #category : 'private' }
-PhLProcessCliCommand >> pharoProcessLinesIn: aPsOutput [
+PhLProcessCliCommand >> runningImageEntriesIn: aPsOutput [
+	"aPsOutput gives the pid and the command line of a process on each line"
 
-	^ (aPsOutput lines collect: [ :line | line trimBoth ]) select: [ :line | self isPharoProcessLine: line ]
+	^ ((aPsOutput lines collect: [ :line | line trimBoth ]) reject: [ :line | line isEmpty ])
+		  collect: [ :line | PhLProcessListEntry with: line ]
+		  thenSelect: [ :entry | self isEntryOfAnotherImage: entry ]
 ]
 
 { #category : 'error signalling' }

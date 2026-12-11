@@ -39,7 +39,7 @@ PhLProcessKillCliCommandTest >> testPidsOfImagesToKillAmongAllImages [
 	killCliCommand := (PhLProcessKillCliCommand asCliCommand activationWith: #( 'kill' '--all' )) command.
 
 	self
-		assert: (killCliCommand pidsOfImagesToKillAmong: self pharoProcessLines)
+		assert: (killCliCommand pidsOfImagesToKillAmong: self runningImageEntries)
 		equals: #( '933' '2021' )
 ]
 
@@ -50,14 +50,15 @@ PhLProcessKillCliCommandTest >> testPidsOfImagesToKillAmongOneImage [
 	killCliCommand := (PhLProcessKillCliCommand asCliCommand activationWith: #( 'kill' 'someImage.image' )) command.
 
 	self
-		assert: (killCliCommand pidsOfImagesToKillAmong: self pharoProcessLines)
+		assert: (killCliCommand pidsOfImagesToKillAmong: self runningImageEntries)
 		equals: #( '2021' )
 ]
 
 { #category : 'private' }
-PhLProcessKillCliCommandTest >> pharoProcessLines [
+PhLProcessKillCliCommandTest >> runningImageEntries [
 
 	^ #( '933 /opt/vms/pharo /home/me/Pharo/images/A/A.image' '2021 /opt/vms/pharo --headless /tmp/someImage.image --no-quit' )
+		  collect: [ :line | PhLProcessListEntry with: line ]
 ]
 
 { #category : 'tests' }

@@ -13,7 +13,7 @@ PhLProcessCliCommandTest >> skipOnWindows [
 ]
 
 { #category : 'tests' }
-PhLProcessCliCommandTest >> testPharoProcessLinesInKeepOnlyOtherPharoImages [
+PhLProcessCliCommandTest >> testRunningImageEntriesInKeepOnlyOtherImages [
 
 	| command psOutput |
 	command := PhLProcessCliCommand new.
@@ -22,24 +22,23 @@ PhLProcessCliCommandTest >> testPharoProcessLinesInKeepOnlyOtherPharoImages [
 			            ' 1974 /bin/zsh -l'.
 			            ' 2021 /Users/me/Documents/Pharo/vms/140-x64/Pharo.app/Contents/MacOS/Pharo --headless /tmp/B.image --no-quit'.
 			            ' 2048 /opt/vms/pharo --version'.
-			            command launcherPid asString , ' /opt/vms/pharo /home/me/launcher/PharoLauncher.image' }.
+			            command launcherPid asString , ' /opt/vms/pharo /home/me/launcher/PharoLauncher.image'.
+			            '' }.
 
 	self
-		assert: (command pharoProcessLinesIn: psOutput) asArray
-		equals: {
-				'933 /opt/vms/pharo /home/me/Pharo/images/A/A.image'.
-				'2021 /Users/me/Documents/Pharo/vms/140-x64/Pharo.app/Contents/MacOS/Pharo --headless /tmp/B.image --no-quit' }
+		assert: ((command runningImageEntriesIn: psOutput) collect: [ :entry | entry pidString ])
+		equals: #( '933' '2021' )
 ]
 
 { #category : 'tests' }
-PhLProcessCliCommandTest >> testPharoProcessLinesLeaveTheLauncherOut [
+PhLProcessCliCommandTest >> testRunningImageEntriesLeaveTheLauncherOut [
 	"The image running the tests is a Pharo image itself"
 
 	| command |
 	self skipOnWindows.
 	command := PhLProcessCliCommand new.
 
-	self deny: (command pharoProcessLines anySatisfy: [ :line | line substrings first = command launcherPid asString ])
+	self deny: (command runningImageEntries anySatisfy: [ :entry | entry pidString = command launcherPid asString ])
 ]
 
 { #category : 'tests' }

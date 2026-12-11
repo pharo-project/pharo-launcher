@@ -4,9 +4,6 @@ Command to list all the Pharo processes, i.e. all running Pharo images.
 Class {
 	#name : 'PhLProcessListCliCommand',
 	#superclass : 'PhLProcessCliCommand',
-	#instVars : [
-		'shellOutput'
-	],
 	#category : 'PharoLauncher-CLI-Commands',
 	#package : 'PharoLauncher-CLI',
 	#tag : 'Commands'
@@ -31,30 +28,30 @@ PhLProcessListCliCommand class >> launcherCmdDescription [
 
 { #category : 'command execution' }
 PhLProcessListCliCommand >> basicExecute [
-	|processList|
 	"TODO: Win Powershell version should be something like this: Get-Process | Where-Object { $_.Path -like '*Pharo*' -and $_.Path -like '*.image*' -and $_.Id -ne 2232 } | Select-Object Id, Path, StartTime, CommandLine"
 	self checkOS.
-	
-	shellOutput := OSPlatform current lineEnding join: self pharoProcessLines.
-	processList := self imageProcesses.
-	self list: processList
+
+	self list: self imageProcesses
 ]
 
 { #category : 'private' }
-PhLProcessListCliCommand >> imageProcessFrom: lineString [
+PhLProcessListCliCommand >> imageProcessFrom: aProcessListEntry [
 
-	| imageProcess |
-	
-	imageProcess :=  PhLImageProcess newFrom: lineString.
-	imageProcess startDateTime: (self startDateOfPid: imageProcess pid).
-	^ imageProcess
+	^ aProcessListEntry asImageProcess
+		  startDateTime: (self startDateOfPid: aProcessListEntry pidString);
+		  yourself
 ]
 
 { #category : 'command execution' }
 PhLProcessListCliCommand >> imageProcesses [
 
-	^ (shellOutput substrings: OSPlatform current lineEnding)
-		collect: [:line | self imageProcessFrom: line ]
+	^ self imageProcessesOf: self runningImageEntries
+]
+
+{ #category : 'private' }
+PhLProcessListCliCommand >> imageProcessesOf: someProcessListEntries [
+
+	^ someProcessListEntries collect: [ :entry | self imageProcessFrom: entry ]
 ]
 
 { #category : 'private' }

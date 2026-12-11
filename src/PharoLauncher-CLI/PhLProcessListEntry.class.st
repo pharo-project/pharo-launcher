@@ -1,6 +1,6 @@
 "
-I represent the output of a Shell process listing command for one entry.
-I can parse this output to retrieve the Pharo VM and image.
+I represent a process listed by ps: its pid followed by its command line.
+I can parse this line to retrieve the Pharo VM and image.
 
 Example of input string from a process listing command:
 '933 /tmp/61d1f200-02cc-0d00-88d2-05d60e98deae/110-x64/pharo /tmp/61d1f200-02cc-0d00-88d2-05d60e98deae/PharoLauncher.image'
@@ -9,6 +9,7 @@ Class {
 	#name : 'PhLProcessListEntry',
 	#superclass : 'Object',
 	#instVars : [
+		'line',
 		'words',
 		'vmIndex',
 		'imageIndex'
@@ -67,6 +68,19 @@ PhLProcessListEntry >> imagePath [
 		) trim
 ]
 
+{ #category : 'testing' }
+PhLProcessListEntry >> commandLineIncludes: aString [
+
+	^ (line copyAfter: Character space) includesSubstring: aString
+]
+
+{ #category : 'testing' }
+PhLProcessListEntry >> isPharoImage [
+	"Whether the process is a Pharo virtual machine running an image"
+
+	^ '.*pharo.*\.image.*' asRegexIgnoringCase matches: (line copyAfter: Character space)
+]
+
 { #category : 'private' }
 PhLProcessListEntry >> pidIndex [
 
@@ -82,7 +96,8 @@ PhLProcessListEntry >> pidString [
 { #category : 'initialization' }
 PhLProcessListEntry >> shellString: aString [
 
-	words := aString substrings.
+	line := aString trimBoth.
+	words := line substrings.
 	self computeVmIndex.
 	self computeImageIndex
 ]

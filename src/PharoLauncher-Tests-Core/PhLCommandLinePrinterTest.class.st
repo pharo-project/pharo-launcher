@@ -41,6 +41,21 @@ PhLCommandLinePrinterTest >> testUnixEnvironmentComesBeforeTheProgramSortedByNam
 ]
 
 { #category : 'tests' }
+PhLCommandLinePrinterTest >> testUnixRemovedVariablesAreUnsetByEnv [
+
+	| command |
+	command := SPXCommand program: 'pharo'.
+	command
+		withoutEnvironmentVariable: 'PHARO_WINDOW_DRIVER';
+		withoutEnvironmentVariable: 'DISPLAY';
+		environmentAt: 'SQUEAK_PLUGINS' put: ''.
+
+	self
+		assert: (self printForUnix: command)
+		equals: 'env -u DISPLAY -u PHARO_WINDOW_DRIVER SQUEAK_PLUGINS='''' pharo'
+]
+
+{ #category : 'tests' }
 PhLCommandLinePrinterTest >> testUnixProgramAndArguments [
 
 	self
@@ -85,6 +100,18 @@ PhLCommandLinePrinterTest >> testWindowsEnvironmentIsSetBeforeTheProgram [
 	self
 		assert: (self printForWindows: command)
 		equals: 'set "PHARO_WINDOW_DRIVER=OSSDL2Driver" && Pharo.exe'
+]
+
+{ #category : 'tests' }
+PhLCommandLinePrinterTest >> testWindowsRemovedVariablesAreSetToNothing [
+
+	| command |
+	command := SPXCommand program: 'Pharo.exe'.
+	command withoutEnvironmentVariable: 'PHARO_WINDOW_DRIVER'.
+
+	self
+		assert: (self printForWindows: command)
+		equals: 'set "PHARO_WINDOW_DRIVER=" && Pharo.exe'
 ]
 
 { #category : 'tests' }

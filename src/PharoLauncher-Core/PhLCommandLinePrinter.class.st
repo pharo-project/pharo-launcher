@@ -1,6 +1,6 @@
 "
 I write a Subprocess command as a command line to paste in a terminal of the platform I am made for: a POSIX shell on Linux and macOS, cmd.exe on Windows.
-The working directory comes first, then the environment variables the command sets, then the program and its arguments, quoted when they need it.
+The working directory comes first, then the environment variables the command leaves out and those it sets, then the program and its arguments, quoted when they need it.
 
 	(PhLCommandLinePrinter forPlatform: OSPlatform current) print: aCommand
 "
@@ -22,6 +22,16 @@ PhLCommandLinePrinter class >> forPlatform: anOSPlatform [
 ]
 
 { #category : 'accessing' }
+PhLCommandLinePrinter >> unsetArgumentsOf: aCommand [
+	"The arguments of env that leave out the variables aCommand removes: env -u NAME -u OTHER"
+
+	| names |
+	names := self removedVariablesOf: aCommand.
+	names ifEmpty: [ ^ #(  ) ].
+	^ { 'env' } , (names flatCollect: [ :each | { '-u'. each } ])
+]
+
+{ #category : 'accessing' }
 PhLCommandLinePrinter >> environmentAssignmentsOf: aCommand [
 	"The variables aCommand sets, 'NAME=value' sorted by name. An empty image environment leaves only them."
 
@@ -37,6 +47,7 @@ PhLCommandLinePrinter >> print: aCommand [
 				  nextPutAll: (isWindows ifTrue: [ 'cd /d ' ] ifFalse: [ 'cd ' ]);
 				  nextPutAll: (self quote: directory);
 				  nextPutAll: ' && ' ].
+		  self printRemovedVariablesOf: aCommand on: stream.
 		  (self environmentAssignmentsOf: aCommand) do: [ :assignment |
 			  self printAssignment: assignment on: stream ].
 		  stream nextPutAll: (self quoteAll: aCommand argumentVector) ]
@@ -58,6 +69,23 @@ PhLCommandLinePrinter >> printAssignment: aString on: aStream [
 				nextPut: $=;
 				nextPutAll: (self quote: (aString copyAfter: $=));
 				space ]
+]
+
+{ #category : 'printing' }
+PhLCommandLinePrinter >> printRemovedVariablesOf: aCommand on: aStream [
+	"With env -u in a POSIX shell. cmd.exe removes a variable set to nothing."
+
+	| names |
+	names := self removedVariablesOf: aCommand.
+	names ifEmpty: [ ^ self ].
+	isWindows ifTrue: [
+		^ names do: [ :each |
+			  aStream
+				  nextPutAll: 'set "';
+				  nextPutAll: each;
+				  nextPutAll: '=" && ' ] ].
+	aStream nextPutAll: (self quoteAll: (self unsetArgumentsOf: aCommand)).
+	aStream space
 ]
 
 { #category : 'quoting' }
@@ -91,6 +119,13 @@ PhLCommandLinePrinter >> quoteForWindows: aString [
 	(aString notEmpty and: [ aString noneSatisfy: [ :each | each isSeparator or: [ '"&|<>^()%!' includes: each ] ] ])
 		ifTrue: [ ^ aString ].
 	^ '"' , (aString copyReplaceAll: '"' with: '\"') , '"'
+]
+
+{ #category : 'accessing' }
+PhLCommandLinePrinter >> removedVariablesOf: aCommand [
+	"The variables of the environment aCommand leaves out, sorted by name"
+
+	^ aCommand removedEnvironmentVariables asSortedCollection asArray
 ]
 
 { #category : 'initialization' }

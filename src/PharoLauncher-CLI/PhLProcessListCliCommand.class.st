@@ -36,12 +36,12 @@ PhLProcessListCliCommand >> basicExecute [
 	self checkOS.
 	
 	shellOutput := OSPlatform current lineEnding join: self pharoProcessLines.
-	processList := self imageProcesList.
+	processList := self imageProcesses.
 	self list: processList
 ]
 
 { #category : 'private' }
-PhLProcessListCliCommand >> getImageProcessFrom: lineString [
+PhLProcessListCliCommand >> imageProcessFrom: lineString [
 
 	| imageProcess |
 	
@@ -51,10 +51,10 @@ PhLProcessListCliCommand >> getImageProcessFrom: lineString [
 ]
 
 { #category : 'command execution' }
-PhLProcessListCliCommand >> imageProcesList [
+PhLProcessListCliCommand >> imageProcesses [
 
 	^ (shellOutput substrings: OSPlatform current lineEnding)
-		collect: [:line | self getImageProcessFrom: line ]
+		collect: [:line | self imageProcessFrom: line ]
 ]
 
 { #category : 'private' }

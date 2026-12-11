@@ -21,7 +21,7 @@ PhLProcessListCliCommandTest >> testExecute [
 ]
 
 { #category : 'tests' }
-PhLProcessListCliCommandTest >> testImageProcesListFrom [
+PhLProcessListCliCommandTest >> testImageProcessesFrom [
 
 	| processListCmd  resultArray |
 	processListCmd := PhLProcessListCliCommand new.
@@ -40,7 +40,7 @@ PhLProcessListCliCommandTest >> testImageProcesListFrom [
 			nextPutAll: '57499 /Users/dbajger/Documents/Pharo/vms/110-x64/Pharo.app/Contents/MacOS/Pharo /Users/dbajger/Documents/Pharo/images/P11-launcher-dev/P11-launcher-dev.image' ]).
 	
 	"each of string lines above represents information about one Pharo process, so there should be 6 processes (PhLImageProcess instances) determined from these lines"
-	resultArray := processListCmd imageProcesList.
+	resultArray := processListCmd imageProcesses.
 	
 	self assert: resultArray size equals: 6.
 

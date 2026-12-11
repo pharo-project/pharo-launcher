@@ -11,8 +11,6 @@ BaselineOfPharoLauncher >> baseline: spec [
 
 	spec for: #'common' do: [
 
-		self osSubprocess: spec.
-		self osWinSubprocess: spec.
 		self subprocess: spec.
 		self xmlParser: spec.
 		self objCBridge: spec.
@@ -27,8 +25,6 @@ BaselineOfPharoLauncher >> baseline: spec [
 			package: 'PharoLauncher-Core' with: [
 				spec requires: #(
 					'XMLParser' 
-					'OSSubprocess' 
-					'OSWinSubprocess' 
 					'Subprocess'
 					'Interactions'
 					'ObjCBridge' 
@@ -36,11 +32,11 @@ BaselineOfPharoLauncher >> baseline: spec [
 			package: 'PharoLauncher-Settings';
 			package: 'PharoLauncher-Settings-Tests' with: [ 
 				spec requires: #('PharoLauncher-Settings' 'PharoLauncher-Spec2' 'PharoLauncher-Core') ];
-			"Spec, NewTools and OSSubprocess fixes waiting for their PR integration, one extension protocol per PR.
-			 To be dropped once integrated in the Pharo version used to build the launcher, or in the OSSubprocess it loads.
-			 Loaded after NewTools and OSSubprocess to override their methods"
+			"Spec and NewTools fixes waiting for their PR integration, one extension protocol per PR.
+			 To be dropped once integrated in the Pharo version used to build the launcher.
+			 Loaded after NewTools to override its methods"
 			package: 'PharoLauncher-SpecPatches' with: [
-				spec requires: #('NewTools' 'OSSubprocess') ];
+				spec requires: #('NewTools') ];
 			package: 'PharoLauncher-Spec2' with: [
 				spec requires: #('PharoLauncher-Core' 'PharoLauncher-Settings' 'PharoLauncher-SpecPatches' 'NewTools') ];
 			package: 'PharoLauncher-Spec2-Gtk' with: [ 
@@ -120,22 +116,6 @@ BaselineOfPharoLauncher >> objCBridge: spec [
 	spec 
 		baseline: #ObjCBridge
 		with: [ spec repository: 'github://estebanlm/objcbridge:v0.10' ]
-]
-
-{ #category : 'external projects' }
-BaselineOfPharoLauncher >> osSubprocess: spec [
-
-	spec 
-		baseline: #OSSubprocess
-		with: [ spec repository: 'github://pharo-contributions/OSSubprocess:master/repository' ]
-]
-
-{ #category : 'external projects' }
-BaselineOfPharoLauncher >> osWinSubprocess: spec [
-
-	spec 
-		baseline: #OSWinSubprocess
-		with: [ spec repository: 'github://pharo-contributions/OSWinSubprocess:v1.1.1' ]
 ]
 
 { #category : 'external projects' }

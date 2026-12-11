@@ -27,8 +27,16 @@ env:
 jobs:
 
   build:
+    name: Build and test on ${{ matrix.os }}
+    strategy:
+      # Report the results of every system, even when the tests fail on one
+      fail-fast: false
+      matrix:
+        # The tests run on Linux and macOS: the process commands rely on ps and kill.
+        # The launcher is deployed and packaged on Linux only.
+        os: [ ubuntu-latest, macos-latest ]
     # The type of runner that the job will run on
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -82,21 +90,23 @@ jobs:
       - uses: actions/upload-artifact@v7  # upload test results
         if: success() || failure()        # run this step even if previous step failed
         with:
-            name: test-results
+            name: test-results-${{ runner.os }}
             path: ./*.xml
 
       - name: Test report
         uses: dorny/test-reporter@v3
         if: success() || failure()    # run this step even if previous step failed
         with:
-          name: Pharo Launcher Tests        # Name of the check run which will be created
+          name: Pharo Launcher Tests (${{ runner.os }})  # Name of the check run which will be created
           path: ./*.xml                     # Path to test results
           reporter: java-junit              # Format of test results
 
       - name: Make Pharo Launcher deployed
+        if: runner.os == 'Linux'
         run: ./build.sh make-deployed
 
       - uses: actions/upload-artifact@v7
+        if: runner.os == 'Linux'
         with:
             name: packaging-user
             path: |
@@ -105,12 +115,14 @@ jobs:
               Pharo*.sources
 
       - name: Linux packaging
+        if: runner.os == 'Linux'
         run: |
           VERSION=${LAUNCHER_VERSION} ./build.sh linux-package
           mv pharo-launcher-linux.tar PharoLauncher-linux-${LAUNCHER_VERSION}-${FILE_NAME_ARCH_SUFFIX}.tar
 
       # Upload the tar as is (not zipped): its name is the artifact name
       - uses: actions/upload-artifact@v7
+        if: runner.os == 'Linux'
         with:
             path: PharoLauncher-linux-${{ env.LAUNCHER_VERSION }}-${{ env.FILE_NAME_ARCH_SUFFIX }}.tar
             archive: false

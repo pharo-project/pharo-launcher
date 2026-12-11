@@ -7,7 +7,8 @@ Class {
 	#instVars : [
 		'presenter',
 		'warnOnArchMismatch',
-		'quitOnLaunch'
+		'quitOnLaunch',
+		'child'
 	],
 	#category : 'PharoLauncher-Tests-Commands',
 	#package : 'PharoLauncher-Tests-Commands'
@@ -37,7 +38,8 @@ PhLLaunchImageCommandInteractionTest >> setUp [
 	quitOnLaunch := PhLLaunchImageCommand quitOnLaunch.
 	PhLLaunchImageCommand warnOnArchMismatch: true.
 	PhLLaunchImageCommand quitOnLaunch: false.
-	presenter := PhLTestImagesPresenter new
+	presenter := PhLTestImagesPresenter new.
+	child := PhLTestChildProcess new
 ]
 
 { #category : 'helper' }
@@ -58,10 +60,31 @@ PhLLaunchImageCommandInteractionTest >> tearDown [
 PhLLaunchImageCommandInteractionTest >> testConfirmingWarningGoesOnWithLaunch [
 
 	| result |
-	result := self launchDoing: [ self signalWarning. #process ].
+	result := self launchDoing: [ self signalWarning. child ].
 
-	self assert: result equals: #process.
+	self assert: result equals: child.
 	self assert: (presenter request message includesSubstring: '32-bit')
+]
+
+{ #category : 'tests' }
+PhLLaunchImageCommandInteractionTest >> testEarlyExitCanBeCopied [
+
+	| error |
+	error := PhLEarlyExitError image: (PhLImage location: FileSystem memory / 'Foo.image') exitStatus: (SPXExitStatus exitCode: 1).
+	presenter confirmationAnswer: true.
+
+	(PhLLaunchImageCommand new context: presenter; yourself) showEarlyExit: error.
+
+	self assert: presenter request message equals: error longDescription.
+	self assert: Clipboard clipboardText asString equals: error longDescription
+]
+
+{ #category : 'tests' }
+PhLLaunchImageCommandInteractionTest >> testLaunchWatchesTheImageForAnEarlyExit [
+
+	self launchDoing: [ child ].
+
+	self assert: child hasExitBlock
 ]
 
 { #category : 'tests' }
@@ -84,9 +107,9 @@ PhLLaunchImageCommandInteractionTest >> testOnlyOneConfirmationIsAskedForALaunch
 		"A second confirmation would be refused"
 		presenter confirmationAnswer: false.
 		self signalWarning.
-		#process ].
+		child ].
 
-	self assert: result equals: #process
+	self assert: result equals: child
 ]
 
 { #category : 'tests' }
@@ -121,7 +144,7 @@ PhLLaunchImageCommandInteractionTest >> testWarningIsNotShownWhenDisabledInSetti
 	PhLLaunchImageCommand warnOnArchMismatch: false.
 	presenter confirmationAnswer: false.
 
-	result := self launchDoing: [ self signalWarning. #process ].
+	result := self launchDoing: [ self signalWarning. child ].
 
-	self assert: result equals: #process
+	self assert: result equals: child
 ]

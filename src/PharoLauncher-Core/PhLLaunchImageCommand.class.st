@@ -149,8 +149,7 @@ PhLLaunchImageCommand >> launchImage: aPhLImage [
 			warning resume ] ]
 	on: PhLError
 	do: [ :error | self showError: error. ^ process ].
-	"Waiting for https://github.com/pharo-contributions/OSSubprocess/issues/58 to be fixed
-	(PhLLaunchedImagesWatcher process: process image: aPhLImage) check."
+	self reportEarlyExitOf: process image: aPhLImage.
 	self class quitOnLaunch
 		ifTrue: [ self quit ].
 	^ process
@@ -176,6 +175,28 @@ PhLLaunchImageCommand >> shouldContinueAfter: aWarning [
 		title: aWarning name;
 		message: aWarning longDescription;
 		confirm
+]
+
+{ #category : 'executing' }
+PhLLaunchImageCommand >> reportEarlyExitOf: aChildProcess image: aPhLImage [
+	"The watcher calls back in a Pharo process of Subprocess: the user is told in the one of the UI"
+
+	PhLLaunchedImagesWatcher
+		watch: aChildProcess
+		image: aPhLImage
+		onEarlyExit: [ :error | self imagesPresenter application defer: [ self showEarlyExit: error ] ]
+]
+
+{ #category : 'private' }
+PhLLaunchImageCommand >> showEarlyExit: aPhLEarlyExitError [
+	"The user can copy the report, e.g. to open an issue"
+
+	(self imagesPresenter newConfirmation
+		 title: aPhLEarlyExitError name;
+		 message: aPhLEarlyExitError longDescription;
+		 yesLabel: 'Copy';
+		 noLabel: 'Close';
+		 confirm) ifTrue: [ Clipboard clipboardText: aPhLEarlyExitError longDescription ]
 ]
 
 { #category : 'private' }

@@ -21,7 +21,7 @@ PhLCopyPathname >> asSpecCommand [
 { #category : 'executing' }
 PhLCopyPathname >> execute [
 	Clipboard clipboardText: 
-		self imagesPresenter singleImage file fullName surroundedByDoubleQuotes.
+		(self imagesPresenter singleImage file fullName surroundedBy: '"').
 ]
 
 { #category : 'initialization' }

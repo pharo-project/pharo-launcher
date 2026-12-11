@@ -218,7 +218,7 @@ PhLImage >> basicLaunchWithConfiguration: aPhLLaunchConfiguration detached: shou
 	child := command spawnIn: PhLSpawner current.
 	shouldBeDetached ifFalse: [
 		status := child waitForExit.
-		status isSuccess ifFalse: [ self error: 'command ' , command printString , ' failed: ' , status printString ] ].
+		status isSuccess ifFalse: [ (PhLImageExitError image: self exitStatus: status) signal ] ].
 	self doNotRunInitializationScript. "Image just initialized with previous run, disable init"
 	^ child
 ]

@@ -1,52 +1,14 @@
 "
-I tell that an image stopped with an error soon after its launch: with an exit code other than 0, or killed by a signal.
+I tell that an image stopped with an error soon after its launch.
 I give the last lines it wrote, from its output file.
 "
 Class {
 	#name : 'PhLEarlyExitError',
-	#superclass : 'PhLLaunchError',
-	#instVars : [
-		'exitStatus'
-	],
+	#superclass : 'PhLImageExitError',
 	#category : 'PharoLauncher-Core-Model',
 	#package : 'PharoLauncher-Core',
 	#tag : 'Model'
 }
-
-{ #category : 'instance creation' }
-PhLEarlyExitError class >> image: aPhLImage exitStatus: anSPXExitStatus [
-
-	^ self new
-		  process: nil image: aPhLImage;
-		  exitStatus: anSPXExitStatus;
-		  yourself
-]
-
-{ #category : 'accessing' }
-PhLEarlyExitError >> exitDescription [
-
-	^ exitStatus wasTerminatedBySignal
-		  ifTrue: [ 'killed by signal ' , exitStatus terminationSignal printString ]
-		  ifFalse: [ 'exit code ' , exitStatus exitCode printString ]
-]
-
-{ #category : 'accessing' }
-PhLEarlyExitError >> exitStatus [
-
-	^ exitStatus
-]
-
-{ #category : 'initialization' }
-PhLEarlyExitError >> exitStatus: anSPXExitStatus [
-
-	exitStatus := anSPXExitStatus
-]
-
-{ #category : 'accessing' }
-PhLEarlyExitError >> image [
-
-	^ image
-]
 
 { #category : 'accessing' }
 PhLEarlyExitError >> lastOutputLines [
@@ -74,12 +36,6 @@ PhLEarlyExitError >> longDescription [
 				  stream
 					  cr;
 					  nextPutAll: each ] ] ]
-]
-
-{ #category : 'accessing' }
-PhLEarlyExitError >> name [
-
-	^ 'Image stopped'
 ]
 
 { #category : 'accessing' }

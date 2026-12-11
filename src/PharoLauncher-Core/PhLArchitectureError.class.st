@@ -23,7 +23,7 @@ PhLArchitectureError class >> signalConfiguration: aPhLConfiguration [
 { #category : 'signalling' }
 PhLArchitectureError class >> signalImageOsNon32bitCompliant: anImage [
 	^ self new 
-		process: nil image: anImage;
+		image: anImage;
 		osNon32bitCompliantDescription;
 		signal
 ]

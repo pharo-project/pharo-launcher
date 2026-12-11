@@ -16,7 +16,7 @@ Class {
 PhLImageExitError class >> image: aPhLImage exitStatus: anSPXExitStatus [
 
 	^ self new
-		  process: nil image: aPhLImage;
+		  image: aPhLImage;
 		  exitStatus: anSPXExitStatus;
 		  yourself
 ]

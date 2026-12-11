@@ -5,8 +5,7 @@ Class {
 	#name : 'PhLLaunchError',
 	#superclass : 'PhLError',
 	#instVars : [
-		'image',
-		'process'
+		'image'
 	],
 	#category : 'PharoLauncher-Core-Model',
 	#package : 'PharoLauncher-Core',
@@ -24,7 +23,7 @@ PhLLaunchError >> name [
 ]
 
 { #category : 'initialization' }
-PhLLaunchError >> process: aPhLProcessWrapper image: aPhLImage [ 
-	process := aPhLProcessWrapper.
-	image := aPhLImage.
+PhLLaunchError >> image: aPhLImage [
+
+	image := aPhLImage
 ]

@@ -246,20 +246,20 @@ PhLLaunchConfigurationTest >> testImageLaunchCommandOnLinuxSetsTheEnvironmentOfT
 
 	variables := command environmentFrom: Dictionary new.
 	self assert: (variables includes: 'SQUEAK_PLUGINS=').
-	self assert: (variables includes: 'PHARO_WINDOW_DRIVER=OSSDL2Driver').
 	self assert: (variables anySatisfy: [ :each |
 			 each beginsWith: 'LD_LIBRARY_PATH=' , command program asFileReference parent fullName ])
 ]
 
 { #category : 'tests' }
-PhLLaunchConfigurationTest >> testImageLaunchCommandOnMacUsesTheSDL2WindowDriver [
+PhLLaunchConfigurationTest >> testImageLaunchCommandLeavesOutTheWindowDriverOfTheLauncher [
 
-	| command |
-	command := self launchCommandOn: MacOSXPlatform new loginShell: false.
-
-	self
-		assert: (command environmentFrom: Dictionary new) asArray
-		equals: #( 'PHARO_WINDOW_DRIVER=OSSDL2Driver' )
+	{ UnixPlatform new. MacOSXPlatform new. WinPlatform new } do: [ :platform |
+		| command |
+		command := self launchCommandOn: platform loginShell: false.
+		self
+			assert: (command environmentFrom: { 'PHARO_WINDOW_DRIVER' -> 'OSGtkDriver' } asDictionary)
+				 asArray
+			equals: (command environmentFrom: Dictionary new) asArray ]
 ]
 
 { #category : 'tests' }
@@ -269,8 +269,7 @@ PhLLaunchConfigurationTest >> testImageLaunchCommandOnWindowsIgnoresTheLoginShel
 	command := self launchCommandOn: WinPlatform new loginShell: true.
 
 	self assert: command program equals: (command argumentVector first).
-	self deny: (command arguments includes: '-l').
-	self assert: (command environmentFrom: Dictionary new) isNil
+	self deny: (command arguments includes: '-l')
 ]
 
 { #category : 'tests' }
@@ -290,7 +289,7 @@ PhLLaunchConfigurationTest >> testImageLaunchCommandRunsTheVmFromALoginShell [
 	command := self launchCommandOn: MacOSXPlatform new loginShell: true.
 
 	self assert: (command arguments first: 2) equals: #( '-l' '-c' ).
-	self assert: (command arguments third includesSubstring: 'PHARO_WINDOW_DRIVER=OSSDL2Driver')
+	self assert: (command arguments third includesSubstring: 'env -u PHARO_WINDOW_DRIVER')
 ]
 
 { #category : 'tests' }

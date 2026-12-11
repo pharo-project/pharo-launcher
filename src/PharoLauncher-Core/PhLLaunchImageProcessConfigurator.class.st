@@ -1,5 +1,6 @@
 "
 I build the Subprocess command that launches an image with a launch configuration: the virtual machine, its arguments and the environment variables the target OS platform needs.
+The image does not get the window driver of the launcher: it chooses its own, as when it is started from a terminal.
 When the configuration asks for it, the command runs from a login shell of the user, except on Windows.
 "
 Class {
@@ -86,18 +87,13 @@ PhLLaunchImageProcessConfigurator >> usePharoSettings [
 	^ launchConfiguration isUsingPharoSettings
 ]
 
-{ #category : 'private' }
-PhLLaunchImageProcessConfigurator >> useSDL2WindowDriver [
-	"The launcher itself may run with another window driver, e.g. GTK in the mac app: the image must not inherit it"
-
-	command environmentAt: 'PHARO_WINDOW_DRIVER' put: 'OSSDL2Driver'
-]
-
 { #category : 'visiting' }
 PhLLaunchImageProcessConfigurator >> visit [
 
 	command := SPXCommand program: self vmPath arguments: self arguments.
 	command workingDirectory: launchConfiguration workingDirectory pathString.
+	"The launcher may run with a window driver of its own, e.g. GTK in the mac app"
+	command withoutEnvironmentVariable: 'PHARO_WINDOW_DRIVER'.
 	super visit. "platform specific environment"
 	^ (self launchInALoginShell and: [ OSPlatform current isWindows not ])
 		  ifTrue: [ PhLLoginShell new wrap: command ]
@@ -110,18 +106,11 @@ PhLLaunchImageProcessConfigurator >> visitGeneric: aPlatform [
 ]
 
 { #category : 'visiting' }
-PhLLaunchImageProcessConfigurator >> visitMacOS: aPlatform [
-
-	self useSDL2WindowDriver
-]
-
-{ #category : 'visiting' }
 PhLLaunchImageProcessConfigurator >> visitUnix: aPlatform [
 
 	command
 		environmentAt: 'LD_LIBRARY_PATH' put: ($: join: (self cleanLDLibraryPath copyWithFirst: self vmDirectoryPath));
-		environmentAt: 'SQUEAK_PLUGINS' put: ''.
-	self useSDL2WindowDriver
+		environmentAt: 'SQUEAK_PLUGINS' put: ''
 ]
 
 { #category : 'private' }

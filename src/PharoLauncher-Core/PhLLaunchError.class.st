@@ -13,17 +13,9 @@ Class {
 	#tag : 'Model'
 }
 
-{ #category : 'signalling' }
-PhLLaunchError class >> signalProcess: aProcess image: anImage [
-	^ self new 
-		process: aProcess image: anImage;
-		signal
-]
-
 { #category : 'accessing' }
 PhLLaunchError >> longDescription [
-	^ ('An error occured while launching {1} image' format: image name), 
-		String cr, process stderrString
+	^ 'An error occured while launching {1} image' format: { image name }
 ]
 
 { #category : 'accessing' }

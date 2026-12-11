@@ -1,70 +1,73 @@
 "
-I'm in charge of watching launched images to detect if a problem occured at the launch.
+I watch a launched image to tell when it stops with an error soon after its launch: it is likely the launch went wrong.
+I am called back by Subprocess when the image ends: nothing waits for it.
 
-To watch a process:
-	PhLLaunchedImagesWatcher new
-		checkProcess: aPhLProcess image: aPhLImage
+	PhLLaunchedImagesWatcher
+		watch: aChildProcess
+		image: aPhLImage
+		onEarlyExit: [ :aPhLEarlyExitError | ... ]
 "
 Class {
 	#name : 'PhLLaunchedImagesWatcher',
 	#superclass : 'Object',
 	#instVars : [
-		'process',
-		'image'
+		'child',
+		'image',
+		'launchTime',
+		'earlyExitDelay'
 	],
 	#category : 'PharoLauncher-Core-Model',
 	#package : 'PharoLauncher-Core',
 	#tag : 'Model'
 }
 
-{ #category : 'initialization' }
-PhLLaunchedImagesWatcher class >> process: aPhLProcess image: aPhLImage [
-	^ self new 
-		process: aPhLProcess image: aPhLImage;
-		yourself 
+{ #category : 'accessing' }
+PhLLaunchedImagesWatcher class >> defaultEarlyExitDelay [
+	"An image stopping with an error within this delay is reported"
+
+	^ 10 seconds
 ]
 
-{ #category : 'private' }
-PhLLaunchedImagesWatcher >> basicCheckProcess [
-	| timeout pollingDelay failed |
+{ #category : 'watching' }
+PhLLaunchedImagesWatcher class >> watch: anSPXChildProcess image: aPhLImage onEarlyExit: aBlock [
+	"aBlock gets a PhLEarlyExitError, in a Pharo process of Subprocess"
 
-	timeout := 5 seconds.
-	pollingDelay := 500 milliSeconds.
-	failed := false.
-	[ timeout isZero or: [ failed ] ]
-		whileFalse: [
-			timeout := timeout - pollingDelay.
-			pollingDelay wait.
-			failed := self hasProcessFailed ].
-	failed ifTrue: [ PhLLaunchError signalProcess: process image: image ]
+	^ self new
+		  setChild: anSPXChildProcess image: aPhLImage;
+		  watchOnEarlyExit: aBlock;
+		  yourself
 ]
 
-{ #category : 'initialization' }
-PhLLaunchedImagesWatcher >> check [
-	"process ifNil: [ ^ self ]."
-	
-	[ self basicCheckProcess ]
-		forkAt: self priority named: self name
+{ #category : 'accessing' }
+PhLLaunchedImagesWatcher >> earlyExitDelay [
+
+	^ earlyExitDelay ifNil: [ self class defaultEarlyExitDelay ]
+]
+
+{ #category : 'accessing' }
+PhLLaunchedImagesWatcher >> earlyExitDelay: aDuration [
+
+	earlyExitDelay := aDuration
 ]
 
 { #category : 'testing' }
-PhLLaunchedImagesWatcher >> hasProcessFailed [
-	process isRunning ifTrue: [ ^ false ].
-	^ process isSuccess not
-]
+PhLLaunchedImagesWatcher >> isEarlyFailure: anSPXExitStatus [
 
-{ #category : 'private' }
-PhLLaunchedImagesWatcher >> name [
-	^ 'Pharo Launcher launched images watcher'
-]
-
-{ #category : 'private' }
-PhLLaunchedImagesWatcher >> priority [
-	^ 20
+	^ anSPXExitStatus isSuccess not and: [ DateAndTime now - launchTime <= self earlyExitDelay ]
 ]
 
 { #category : 'initialization' }
-PhLLaunchedImagesWatcher >> process: aPhLProcess image: aPhLImage [
-	process := aPhLProcess.
-	image := aPhLImage.
+PhLLaunchedImagesWatcher >> setChild: anSPXChildProcess image: aPhLImage [
+
+	child := anSPXChildProcess.
+	image := aPhLImage
+]
+
+{ #category : 'watching' }
+PhLLaunchedImagesWatcher >> watchOnEarlyExit: aBlock [
+
+	launchTime := DateAndTime now.
+	child onExit: [ :exitStatus |
+		(self isEarlyFailure: exitStatus) ifTrue: [
+			aBlock value: (PhLEarlyExitError image: image exitStatus: exitStatus) ] ]
 ]

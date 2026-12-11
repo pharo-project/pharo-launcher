@@ -57,9 +57,10 @@ PhLProcessCliCommand >> isPharoProcessLine: aString [
 
 { #category : 'command execution' }
 PhLProcessCliCommand >> pharoProcessLines [
-	"The pid and the command line of each running Pharo image, the launcher left out"
+	"The pid and the command line of each running Pharo image, the launcher left out.
+	-ww: the command lines are never cut, whatever COLUMNS says, which ps of Linux follows when its output is not a terminal"
 
-	^ self pharoProcessLinesIn: (self run: (SPXCommand program: 'ps' arguments: #( '-A' '-o' 'pid=,args=' )))
+	^ self pharoProcessLinesIn: (self run: (SPXCommand program: 'ps' arguments: #( '-ww' '-A' '-o' 'pid=,args=' )))
 ]
 
 { #category : 'private' }

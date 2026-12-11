@@ -91,7 +91,8 @@ PhLLaunchedImagesWatcherTest >> testAnEarlyFailureIsReportedWithTheOutputOfTheIm
 	self assert: reported image equals: image.
 	self assert: (reported longDescription includesSubstring: 'Foo').
 	self assert: (reported longDescription includesSubstring: 'exit code 3').
-	self assert: (reported longDescription includesSubstring: 'cannot open the image')
+	self assert: (reported longDescription includesSubstring: 'cannot open the image').
+	self deny: (reported longDescription includes: Character cr)
 ]
 
 { #category : 'tests' }

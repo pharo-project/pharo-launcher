@@ -27,14 +27,15 @@ PhLEarlyExitError >> longDescription [
 		  stream nextPutAll: ('The image {1} stopped right after its launch: {2}.' format: {
 					   image name.
 					   self exitDescription }).
+		  "Line feeds: a carriage return would make a terminal write the next line over the previous one"
 		  self lastOutputLines ifNotEmpty: [ :lines |
 			  stream
-				  cr;
-				  cr;
+				  lf;
+				  lf;
 				  nextPutAll: ('It wrote, last lines of {1}:' format: { image outputFile fullName }).
 			  lines do: [ :each |
 				  stream
-					  cr;
+					  lf;
 					  nextPutAll: each ] ] ]
 ]
 

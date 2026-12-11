@@ -172,6 +172,11 @@ PhLImage class >> versionFileName [
 ]
 
 { #category : 'accessing' }
+PhLImage class >> outputFileName [
+	^ 'pharo-launcher-output.log'
+]
+
+{ #category : 'accessing' }
 PhLImage class >> versionPrefix [
 	"Used in matching me to a VM. See class comment, 'VM Matching' section"
 
@@ -199,14 +204,17 @@ PhLImage >> asPhLImage [
 { #category : 'private' }
 PhLImage >> basicLaunchWithConfiguration: aPhLLaunchConfiguration detached: shouldBeDetached [
 
-	"The image uses the standard streams of the launcher. Answer the Subprocess child process."
+	"A detached image writes to its output file; otherwise it uses the standard streams of the launcher. Answer the Subprocess child process."
 
 	| command child status |
 	command := aPhLLaunchConfiguration launchCommand.
-	command
-		stdin: SPXStreamWiring inherit;
-		stdout: SPXStreamWiring inherit;
-		stderr: SPXStreamWiring inherit.
+	shouldBeDetached
+		ifTrue: [ self redirectOutputOf: command ]
+		ifFalse: [
+			command
+				stdin: SPXStreamWiring inherit;
+				stdout: SPXStreamWiring inherit;
+				stderr: SPXStreamWiring inherit ].
 	child := command spawnIn: PhLSpawner current.
 	shouldBeDetached ifFalse: [
 		status := child waitForExit.
@@ -304,6 +312,28 @@ PhLImage >> ensurePharoVersion [
 				self pharoVersion ]
 			ifTrue: [ self computePharoVersion ]
 	
+]
+
+{ #category : 'accessing' }
+PhLImage >> outputFile [
+	"What the image wrote at its last detached launch, standard output and error together"
+
+	^ self file parent / self class outputFileName
+]
+
+{ #category : 'private' }
+PhLImage >> redirectOutputOf: aCommand [
+	"A detached image has no terminal: it reads nothing, and writes to its output file, replaced at each launch.
+	The output of an image outside the disk, as in tests, goes nowhere."
+
+	aCommand stdin: SPXStreamWiring null.
+	self file fileSystem isDiskFileSystem ifFalse: [
+		^ aCommand
+			  stdout: SPXStreamWiring null;
+			  stderr: SPXStreamWiring null ].
+	aCommand
+		stdoutTo: self outputFile;
+		mergeStderr
 ]
 
 { #category : 'accessing' }

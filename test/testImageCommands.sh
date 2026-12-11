@@ -7,7 +7,8 @@ source PharoLauncherCommonFunctions.sh
 ensureShunitIsPresent
 
 #setup sample image name and template name
-TEST_IMAGE="PhLTestImage"
+# Unique: the tests kill the processes of this image, never those of another run or of another image
+TEST_IMAGE="PhLTestImage-$$-$RANDOM"
 TEST_TEMPLATE="Pharo 10.0 - 64bit (stable)"
 IMAGE_METADATA_FILE="meta-inf.ston"
 TEST_IMAGE_PATH="$ROOT"/Pharo/images/$TEST_IMAGE
@@ -15,7 +16,7 @@ TEST_IMAGE_PATH="$ROOT"/Pharo/images/$TEST_IMAGE
 # setup commands for sample image manipulation
 createTestImageCommand () {
     runLauncherScript image create $TEST_IMAGE --no-launch --templateName "$TEST_TEMPLATE"
-    cp -f "$ROOT"/$IMAGE_METADATA_FILE $TEST_IMAGE_PATH/$IMAGE_METADATA_FILE
+    sed "s/PhLTestImage/$TEST_IMAGE/g" "$ROOT"/$IMAGE_METADATA_FILE > "$TEST_IMAGE_PATH"/$IMAGE_METADATA_FILE
 }
 
 launchTestImageCommand () {

@@ -29,28 +29,28 @@ PhLProcessKillCliCommandTest >> testKillNoProcess [
 	| killCliCommand |
 	killCliCommand := (PhLProcessKillCliCommand asCliCommand activationWith: #( 'kill' 'someImage.image' )) command.
 
-	self should: [ killCliCommand kill: #(  ) ] raise: PhLProcessCommandError
+	self should: [ killCliCommand killProcesses: #(  ) ] raise: PhLProcessCommandError
 ]
 
 { #category : 'tests' }
-PhLProcessKillCliCommandTest >> testPidsToKillAmongAllImages [
+PhLProcessKillCliCommandTest >> testPidsOfImagesToKillAmongAllImages [
 
 	| killCliCommand |
 	killCliCommand := (PhLProcessKillCliCommand asCliCommand activationWith: #( 'kill' '--all' )) command.
 
 	self
-		assert: (killCliCommand pidsToKillAmong: self pharoProcessLines)
+		assert: (killCliCommand pidsOfImagesToKillAmong: self pharoProcessLines)
 		equals: #( '933' '2021' )
 ]
 
 { #category : 'tests' }
-PhLProcessKillCliCommandTest >> testPidsToKillAmongOneImage [
+PhLProcessKillCliCommandTest >> testPidsOfImagesToKillAmongOneImage [
 
 	| killCliCommand |
 	killCliCommand := (PhLProcessKillCliCommand asCliCommand activationWith: #( 'kill' 'someImage.image' )) command.
 
 	self
-		assert: (killCliCommand pidsToKillAmong: self pharoProcessLines)
+		assert: (killCliCommand pidsOfImagesToKillAmong: self pharoProcessLines)
 		equals: #( '2021' )
 ]
 

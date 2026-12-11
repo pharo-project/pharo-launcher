@@ -60,7 +60,7 @@ PhLProcessListCliCommandTest >> testStartDateOfPid [
 	| startDate |
 	self skipOnWindows.
 
-	startDate := PhLProcessListCliCommand new startDateOfPid: PhLProcessListCliCommand new currentVMPid asString.
+	startDate := PhLProcessListCliCommand new startDateOfPid: PhLProcessListCliCommand new launcherPid asString.
 
 	self assert: startDate size equals: '2026-12-09 10:12:03' size.
 	self assert: (DateAndTime fromString: startDate) <= DateAndTime now

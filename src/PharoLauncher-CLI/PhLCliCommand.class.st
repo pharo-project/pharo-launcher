@@ -443,7 +443,7 @@ PhLCliCommand >> notifyTemplateSourcesUpdateAvailable [
 ]
 
 { #category : 'command execution' }
-PhLCliCommand >> run: aCommand [
+PhLCliCommand >> outputOf: aCommand [
 	"Answer what aCommand prints on its standard output. Signal PhLProcessCommandError when it cannot be run or fails."
 
 	| result |

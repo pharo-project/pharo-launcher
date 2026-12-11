@@ -39,7 +39,7 @@ PhLProcessCliCommand >> checkOS [
 ]
 
 { #category : 'accessing' }
-PhLProcessCliCommand >> currentVMPid [
+PhLProcessCliCommand >> launcherPid [
 
 	^ LibC uniqueInstance currentProcessId
 ]
@@ -51,7 +51,7 @@ PhLProcessCliCommand >> isPharoProcessLine: aString [
 	| words |
 	words := aString substrings.
 	^ words size > 1 and: [
-		  (words first = self currentVMPid asString) not and: [
+		  (words first = self launcherPid asString) not and: [
 			  '.*pharo.*\.image.*' asRegexIgnoringCase matches: aString ] ]
 ]
 
@@ -60,7 +60,7 @@ PhLProcessCliCommand >> pharoProcessLines [
 	"The pid and the command line of each running Pharo image, the launcher left out.
 	-ww: the command lines are never cut, whatever COLUMNS says, which ps of Linux follows when its output is not a terminal"
 
-	^ self pharoProcessLinesIn: (self run: (SPXCommand program: 'ps' arguments: #( '-ww' '-A' '-o' 'pid=,args=' )))
+	^ self pharoProcessLinesIn: (self outputOf: (SPXCommand program: 'ps' arguments: #( '-ww' '-A' '-o' 'pid=,args=' )))
 ]
 
 { #category : 'private' }

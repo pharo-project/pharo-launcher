@@ -48,7 +48,7 @@ PhLProcessKillCliCommand >> basicExecute [
 	"currently unsupported on Windows"
 	self checkOS.
 
-	^ self kill: self pidsToKill
+	^ self killProcesses: self pidsOfImagesToKill
 
 ]
 
@@ -65,20 +65,20 @@ PhLProcessKillCliCommand >> imageName [
 ]
 
 { #category : 'command execution' }
-PhLProcessKillCliCommand >> kill: somePids [
+PhLProcessKillCliCommand >> killProcesses: somePids [
 
 	somePids ifEmpty: [ ^ PhLProcessCommandError signal: 'No running Pharo image to kill.' ].
-	^ self run: (SPXCommand program: 'kill' arguments: somePids)
+	^ self outputOf: (SPXCommand program: 'kill' arguments: somePids)
 ]
 
 { #category : 'command execution' }
-PhLProcessKillCliCommand >> pidsToKill [
+PhLProcessKillCliCommand >> pidsOfImagesToKill [
 
-	^ self pidsToKillAmong: self pharoProcessLines
+	^ self pidsOfImagesToKillAmong: self pharoProcessLines
 ]
 
 { #category : 'private' }
-PhLProcessKillCliCommand >> pidsToKillAmong: somePharoProcessLines [
+PhLProcessKillCliCommand >> pidsOfImagesToKillAmong: somePharoProcessLines [
 
 	^ (self hasAllFlag
 		   ifTrue: [ somePharoProcessLines ]

@@ -22,7 +22,7 @@ PhLProcessCliCommandTest >> testPharoProcessLinesInKeepOnlyOtherPharoImages [
 			            ' 1974 /bin/zsh -l'.
 			            ' 2021 /Users/me/Documents/Pharo/vms/140-x64/Pharo.app/Contents/MacOS/Pharo --headless /tmp/B.image --no-quit'.
 			            ' 2048 /opt/vms/pharo --version'.
-			            command currentVMPid asString , ' /opt/vms/pharo /home/me/launcher/PharoLauncher.image' }.
+			            command launcherPid asString , ' /opt/vms/pharo /home/me/launcher/PharoLauncher.image' }.
 
 	self
 		assert: (command pharoProcessLinesIn: psOutput) asArray
@@ -39,33 +39,33 @@ PhLProcessCliCommandTest >> testPharoProcessLinesLeaveTheLauncherOut [
 	self skipOnWindows.
 	command := PhLProcessCliCommand new.
 
-	self deny: (command pharoProcessLines anySatisfy: [ :line | line substrings first = command currentVMPid asString ])
+	self deny: (command pharoProcessLines anySatisfy: [ :line | line substrings first = command launcherPid asString ])
 ]
 
 { #category : 'tests' }
-PhLProcessCliCommandTest >> testRunAnswersTheStandardOutput [
+PhLProcessCliCommandTest >> testOutputOfAnswersTheStandardOutput [
 
 	self skipOnWindows.
 
 	self
-		assert: (PhLProcessCliCommand new run: (SPXCommand program: 'echo' arguments: #( 'hello' )))
+		assert: (PhLProcessCliCommand new outputOf: (SPXCommand program: 'echo' arguments: #( 'hello' )))
 		equals: 'hello' , String lf
 ]
 
 { #category : 'tests' }
-PhLProcessCliCommandTest >> testRunSignalsACommandThatCannotBeRun [
+PhLProcessCliCommandTest >> testOutputOfSignalsACommandThatCannotBeRun [
 
 	self
-		should: [ PhLProcessCliCommand new run: (SPXCommand program: 'non-existing-command') ]
+		should: [ PhLProcessCliCommand new outputOf: (SPXCommand program: 'non-existing-command') ]
 		raise: PhLProcessCommandError
 ]
 
 { #category : 'tests' }
-PhLProcessCliCommandTest >> testRunSignalsAFailingCommand [
+PhLProcessCliCommandTest >> testOutputOfSignalsAFailingCommand [
 
 	self skipOnWindows.
 
 	self
-		should: [ PhLProcessCliCommand new run: (SPXCommand program: 'ls' arguments: #( '/no/such/directory' )) ]
+		should: [ PhLProcessCliCommand new outputOf: (SPXCommand program: 'ls' arguments: #( '/no/such/directory' )) ]
 		raise: PhLProcessCommandError
 ]

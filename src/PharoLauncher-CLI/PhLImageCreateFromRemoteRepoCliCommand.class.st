@@ -167,7 +167,7 @@ PhLImageCreateFromRemoteRepoCliCommand >> loadPullRequestCodeToImage: anImage [
 	imageConfig := self getPullRequestLoadConfigFor: anImage.
 	self logLoadingPullRequestUsing: self mcLoadProjectFromRepo.
 	
-	self run: imageConfig launchCommand.
+	self outputOf: imageConfig launchCommand.
 	self logLoadingFinished: anImage.
 	
 ]

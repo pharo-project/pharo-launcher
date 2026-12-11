@@ -18,6 +18,13 @@ Class {
 	#tag : 'Commands'
 }
 
+{ #category : 'accessing' }
+PhLImageCliCommand class >> detachedLaunchCheckDelay [
+	"How long a detached launch waits to tell an image that stops with an error"
+
+	^ 2 seconds
+]
+
 { #category : 'command line' }
 PhLImageCliCommand class >> asCliCommand [
 	^ self newLauncherCommandSpec: #image
@@ -77,6 +84,26 @@ PhLImageCliCommand >> findInRepository: anImageName [
 	^ self imageRepository imageNamed: anImageName asLowercase
 ]
 
+{ #category : 'command execution' }
+PhLImageCliCommand >> checkDetachedLaunchOf: aChildProcess image: anImage [
+
+	self logInfoMessage: ('Output of the image: {1}' format: { anImage outputFile fullName }).
+	(self earlyExitOf: aChildProcess image: anImage) ifNotNil: [ :error |
+		self logExceptionMessage: error longDescription.
+		self context exitFailure ]
+]
+
+{ #category : 'command execution' }
+PhLImageCliCommand >> earlyExitOf: aChildProcess image: anImage [
+	"An error when the image stops with an error within the check delay, nil otherwise.
+	The delay is short: it catches an image that cannot start at all, without delaying every detached launch much"
+
+	| exitStatus |
+	exitStatus := aChildProcess waitForExitFor: self class detachedLaunchCheckDelay.
+	(exitStatus isNil or: [ exitStatus isSuccess ]) ifTrue: [ ^ nil ].
+	^ PhLEarlyExitError image: anImage exitStatus: exitStatus
+]
+
 { #category : 'accessing' }
 PhLImageCliCommand >> imageName [
 
@@ -86,9 +113,9 @@ PhLImageCliCommand >> imageName [
 { #category : 'command execution' }
 PhLImageCliCommand >> launchImage: anImage configuration: aLaunchConfiguration detached: shouldBeDetached [
 
-	| warned |
+	| warned child |
 	warned := false.
-	[ [ anImage launchWithConfiguration: aLaunchConfiguration detached: shouldBeDetached ]
+	child := [ [ anImage launchWithConfiguration: aLaunchConfiguration detached: shouldBeDetached ]
 		on: PhLArchitectureMismatchWarning
 		do: [ :warning |
 			warned ifFalse: [ "only log one warning"
@@ -98,7 +125,8 @@ PhLImageCliCommand >> launchImage: anImage configuration: aLaunchConfiguration d
 	on: PhLLaunchError
 	do: [ :error |
 		self logExceptionMessage: error longDescription.
-		self context exitFailure ]
+		^ self context exitFailure ].
+	shouldBeDetached ifTrue: [ self checkDetachedLaunchOf: child image: anImage ]
 ]
 
 { #category : 'private' }

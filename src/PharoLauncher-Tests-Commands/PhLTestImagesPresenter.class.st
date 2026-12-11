@@ -12,11 +12,24 @@ Class {
 		'selection',
 		'confirmationAnswer',
 		'choiceAnswerIndex',
-		'information'
+		'information',
+		'earlyExit'
 	],
 	#category : 'PharoLauncher-Tests-Commands',
 	#package : 'PharoLauncher-Tests-Commands'
 }
+
+{ #category : 'accessing' }
+PhLTestImagesPresenter >> earlyExit [
+
+	^ earlyExit
+]
+
+{ #category : 'user interaction' }
+PhLTestImagesPresenter >> showEarlyExit: aPhLEarlyExitError [
+
+	earlyExit := aPhLEarlyExitError
+]
 
 { #category : 'configuring' }
 PhLTestImagesPresenter >> choiceAnswerIndex: anIndex [

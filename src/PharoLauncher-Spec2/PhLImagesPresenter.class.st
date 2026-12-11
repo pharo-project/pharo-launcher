@@ -403,6 +403,12 @@ PhLImagesPresenter >> rootCommandsGroup [
 	^ rootCommandsGroup ifNil: [ rootCommandsGroup := super rootCommandsGroup ]
 ]
 
+{ #category : 'user interaction' }
+PhLImagesPresenter >> showEarlyExit: aPhLEarlyExitError [
+
+	(PhLEarlyExitPresenter newApplication: self application model: aPhLEarlyExitError) openDialog
+]
+
 { #category : 'accessing' }
 PhLImagesPresenter >> selectConfiguration: aLaunchConfiguration [
 	

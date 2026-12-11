@@ -49,18 +49,6 @@ PhLTestConfirmation >> parentWindow: aWindowPresenter [
 ]
 
 { #category : 'accessing' }
-PhLTestConfirmation >> noLabel: aString [
-
-	self noop
-]
-
-{ #category : 'accessing' }
-PhLTestConfirmation >> yesLabel: aString [
-
-	self noop
-]
-
-{ #category : 'accessing' }
 PhLTestConfirmation >> title: aString [ 
 	title := aString
 ]

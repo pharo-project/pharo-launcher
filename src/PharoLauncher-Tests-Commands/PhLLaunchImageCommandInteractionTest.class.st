@@ -67,19 +67,6 @@ PhLLaunchImageCommandInteractionTest >> testConfirmingWarningGoesOnWithLaunch [
 ]
 
 { #category : 'tests' }
-PhLLaunchImageCommandInteractionTest >> testEarlyExitCanBeCopied [
-
-	| error |
-	error := PhLEarlyExitError image: (PhLImage location: FileSystem memory / 'Foo.image') exitStatus: (SPXExitStatus exitCode: 1).
-	presenter confirmationAnswer: true.
-
-	(PhLLaunchImageCommand new context: presenter; yourself) showEarlyExit: error.
-
-	self assert: presenter request message equals: error longDescription.
-	self assert: Clipboard clipboardText asString equals: error longDescription
-]
-
-{ #category : 'tests' }
 PhLLaunchImageCommandInteractionTest >> testLaunchWatchesTheImageForAnEarlyExit [
 
 	self launchDoing: [ child ].

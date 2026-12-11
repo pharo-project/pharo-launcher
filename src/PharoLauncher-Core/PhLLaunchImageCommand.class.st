@@ -184,19 +184,7 @@ PhLLaunchImageCommand >> reportEarlyExitOf: aChildProcess image: aPhLImage [
 	PhLLaunchedImagesWatcher
 		watch: aChildProcess
 		image: aPhLImage
-		onEarlyExit: [ :error | self imagesPresenter application defer: [ self showEarlyExit: error ] ]
-]
-
-{ #category : 'private' }
-PhLLaunchImageCommand >> showEarlyExit: aPhLEarlyExitError [
-	"The user can copy the report, e.g. to open an issue"
-
-	(self imagesPresenter newConfirmation
-		 title: aPhLEarlyExitError name;
-		 message: aPhLEarlyExitError longDescription;
-		 yesLabel: 'Copy';
-		 noLabel: 'Close';
-		 confirm) ifTrue: [ Clipboard clipboardText: aPhLEarlyExitError longDescription ]
+		onEarlyExit: [ :error | self imagesPresenter application defer: [ self imagesPresenter showEarlyExit: error ] ]
 ]
 
 { #category : 'private' }

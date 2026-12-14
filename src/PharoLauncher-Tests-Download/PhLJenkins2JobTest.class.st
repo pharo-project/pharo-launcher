@@ -38,7 +38,7 @@ PhLJenkins2JobTest >> lastSuccessfulBuildUrlString [
 { #category : 'instance creation' }
 PhLJenkins2JobTest >> newJobWithNoSuccessfulBuild [
 	^ (PhLJenkins2Job newWithProperties: (Dictionary new
-				    at: 'url' put: 'url' asUrl;
+				    at: 'url' put: 'url' asZnUrl;
 				    at: 'name' put: 'thejob';
 				    yourself))
 		  parent: PhLJenkins2ServerTest newInstance;
@@ -48,7 +48,7 @@ PhLJenkins2JobTest >> newJobWithNoSuccessfulBuild [
 { #category : 'instance creation' }
 PhLJenkins2JobTest >> newJobWithNullSuccessfulBuild [
 	^ (PhLJenkins2Job newWithProperties: (Dictionary new
-				    at: 'url' put: 'url' asUrl;
+				    at: 'url' put: 'url' asZnUrl;
 				    at: 'name' put: 'thejob';
 				    at: 'lastSuccessfulBuild' put: nil;
 				    yourself))
@@ -59,7 +59,7 @@ PhLJenkins2JobTest >> newJobWithNullSuccessfulBuild [
 { #category : 'instance creation' }
 PhLJenkins2JobTest >> newJobWithSuccessfulBuild [
 	^ (PhLJenkins2Job newWithProperties: (Dictionary new
-				    at: 'url' put: 'url' asUrl;
+				    at: 'url' put: 'url' asZnUrl;
 				    at: 'name' put: 'thejob';
 				    at: 'lastSuccessfulBuild' put: (Dictionary newFromPairs: { 
 								     'number'.
@@ -74,7 +74,7 @@ PhLJenkins2JobTest >> newJobWithSuccessfulBuild [
 { #category : 'instance creation' }
 PhLJenkins2JobTest >> newPipelineJob [
 	^ (PhLJenkins2Job newWithProperties: (Dictionary new
-				    at: 'url' put: 'url' asUrl;
+				    at: 'url' put: 'url' asZnUrl;
 				    at: 'name' put: 'thejob';
 				    yourself))
 		  parent: PhLJenkins2ServerTest newInstance;

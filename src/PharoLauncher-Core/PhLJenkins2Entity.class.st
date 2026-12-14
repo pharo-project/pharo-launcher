@@ -158,7 +158,7 @@ PhLJenkins2Entity >> url [
 	"We get the URL from the json sent by Jenkins. In case of a secure Jenkins, we need to set the username and token to the URL we get."
 
 	| url |
-	url := (properties at: 'url') asUrl.
+	url := (properties at: 'url') asZnUrl.
 	self username ifNotNil: [ :username | url username: username ].
 	self password ifNotNil: [ :token | url password: token ].
 	^ url

@@ -65,7 +65,7 @@ PhLImageCreateFromBuildCliCommand >> findTemplate [
 	| url imageFinder |
 
 	imageFinder := self imageFinderClass pharoVersion: self pharoVersionNumber build: self buildNumber.
-	[ url := imageFinder findUrl asUrl. ]
+	[ url := imageFinder findUrl asZnUrl. ]
 		on: NotFound, PhLDownloadError  
 		do: [ :ex | self raiseImageTemplateFromBuildNrNotFound].
 

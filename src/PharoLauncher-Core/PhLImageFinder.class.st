@@ -99,7 +99,7 @@ PhLImageFinder >> buildNumbers [
 { #category : 'finding/searching' }
 PhLImageFinder >> findTemplateUrlForRemoteArtifact [
 
-	^ (self pullRequestBuildArtifactsUrlString, self templateArtifactName) asUrl
+	^ (self pullRequestBuildArtifactsUrlString, self templateArtifactName) asZnUrl
 ]
 
 { #category : 'finding/searching' }

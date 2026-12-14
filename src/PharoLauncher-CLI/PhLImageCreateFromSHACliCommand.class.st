@@ -53,7 +53,7 @@ PhLImageCreateFromSHACliCommand >> findTemplate [
 	imageFinder := self imageFinderClass
 		               pharoVersion: self pharoVersionNumber
 		               sha: self sha.
-	[ url := imageFinder findUrl asUrl ]
+	[ url := imageFinder findUrl asZnUrl ]
 		on: NotFound , PhLDownloadError
 		do: [ :ex | self raiseCantFindImageTemplate].
 

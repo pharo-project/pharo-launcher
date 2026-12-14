@@ -7,7 +7,7 @@ Class {
 
 { #category : 'instance creation' }
 PhLJenkins2ServerTest class >> newInstance [
-	^ PhLJenkins2Server name: 'foo' url: 'bar' asUrl
+	^ PhLJenkins2Server name: 'foo' url: 'bar' asZnUrl
 ]
 
 { #category : 'instance creation' }
@@ -57,5 +57,5 @@ PhLJenkins2ServerTest >> testWith1Job [
 	self assert: server jobs size equals: 1.
 	job := server jobs first.
 	self assert: job name equals: self defaultJobName.
-	self assert: job url equals: self defaultJobUrlString asUrl
+	self assert: job url equals: self defaultJobUrlString asZnUrl
 ]

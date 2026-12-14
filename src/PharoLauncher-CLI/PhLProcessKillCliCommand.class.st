@@ -82,6 +82,9 @@ PhLProcessKillCliCommand >> pidsOfImagesToKillAmong: someProcessListEntries [
 
 	^ (self hasAllFlag
 		   ifTrue: [ someProcessListEntries ]
-		   ifFalse: [ someProcessListEntries select: [ :entry | entry commandLineIncludes: self imageName ] ])
+		   ifFalse: [
+			   | imageName |
+			   imageName := self imageName.
+			   someProcessListEntries select: [ :entry | entry commandLineIncludes: imageName ] ])
 		  collect: [ :entry | entry pidString ]
 ]

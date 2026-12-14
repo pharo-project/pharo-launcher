@@ -191,20 +191,12 @@ PhLAbstractSetting >> order: aNumber [
 
 { #category : 'old setting builder compatibility' }
 PhLAbstractSetting >> parent: aSymbol [
-	
-	self 
-		deprecated: 'Use #groupName: instead. #Pharo14'
-		transformWith: '`@receiver parent: `@aSymbol' -> '`@receiver groupName: `@aSymbol'.
 
 	self groupName: aSymbol
 ]
 
 { #category : 'old setting builder compatibility' }
 PhLAbstractSetting >> parentName: aSymbol [
-	
-	self 
-		deprecated: 'Use #groupName: instead. #Pharo14'
-		transformWith: '`@receiver parent: `@aSymbol' -> '`@receiver groupName: `@aSymbol'.
 
 	self groupName: aSymbol
 ]

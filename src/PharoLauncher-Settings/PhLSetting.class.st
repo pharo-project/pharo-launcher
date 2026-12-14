@@ -41,9 +41,6 @@ PhLSetting >> basicRealValue [
 { #category : 'old setting builder compatibility' }
 PhLSetting >> default: aValue [
 
-	self 
-		deprecated: 'Use #defaultValue: instead. #Pharo14'
-		transformWith: '`@receiver default: `@aValue' -> '`@receiver defaultValue: `@aValue'.
 	self defaultValue: aValue
 ]
 

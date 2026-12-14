@@ -36,7 +36,7 @@ PharoLauncherSettingsTest >> testCanStoreSettings [
 	settings manager settingsFile: settingsFile.
 	expextedSettingSerialization := '	StoredSetting {
 		#settingNodeIdentifier : ''#pharoLauncher#launchInALoginShell'',
-		#realValue : true
+		#realValue : false
 	}'.
 	
 	settings store.
@@ -59,13 +59,13 @@ PharoLauncherSettingsTest >> testChangeInASettingTriggerSettingsSaving [
 	settings manager settingsFile: settingsFile.
 	presenter := PhLGeneralSettingsPresenter on: settings.
 	
-	self assert: PhLDefaultLaunchConfiguration launchInALoginShell equals: true.
-	presenter launchInALoginShell: false.
-	
 	self deny: PhLDefaultLaunchConfiguration launchInALoginShell.
+	presenter launchInALoginShell: true.
+	
+	self assert: PhLDefaultLaunchConfiguration launchInALoginShell.
 	storedSettings := settings manager allStoredSettings.
 	launchInALoginShellSetting := storedSettings detect: [ :storedSetting | storedSetting settingNodeIdentifier = '#pharoLauncher#launchInALoginShell' ].
-	self assert: launchInALoginShellSetting realValue equals: false
+	self assert: launchInALoginShellSetting realValue equals: true
 	
 	
 ]

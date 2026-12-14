@@ -42,9 +42,6 @@ PhLLaunchImageTest >> copyCurrentVmTo: aDirectory [
 
 	vmDirectory := Smalltalk vmDirectory asFileReference.
 	vmId := self currentVmId.
-	vmDirectory basename = 'pharo-vm'
-		ifTrue: [ vmDirectory renameTo: vmId ].
-	
 	LibC runCommand: 'cp -R ' , vmDirectory fullName , ' ' , aDirectory fullName, '/' , vmId
 ]
 

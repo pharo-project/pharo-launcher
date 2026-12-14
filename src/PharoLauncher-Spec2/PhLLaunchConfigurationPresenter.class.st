@@ -283,7 +283,7 @@ PhLLaunchConfigurationPresenter >> setVmFromConfiguration [
 	[ vmList selectItem: vm ]
 		on: NotFound
 		do: [ vmList
-				addItemLabeled: vm do: [ "no action" ];
+				items: (vmList items copyWith: vm);
 				selectItem: vm ]
 ]
 

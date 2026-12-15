@@ -17,7 +17,7 @@ PhLForegroundLaunchTest >> launchRunning: aShellCommand [
 
 	| configuration |
 	configuration := PhLTestLaunchConfiguration withImage: image.
-	configuration launchCommand: (SPXCommand program: '/bin/sh' arguments: { '-c'. aShellCommand }).
+	configuration launchCommand: (SPXCommand shellCommand: aShellCommand).
 	^ image basicLaunchWithConfiguration: configuration detached: false
 ]
 
@@ -41,8 +41,6 @@ PhLForegroundLaunchTest >> tearDown [
 PhLForegroundLaunchTest >> testAnImageStoppingWithAnErrorSignalsItsExitStatus [
 
 	| error |
-	OSPlatform current isWindows ifTrue: [ ^ self skip ].
-
 	error := [ self launchRunning: 'exit 4'. nil ]
 		         on: PhLImageExitError
 		         do: [ :exception | exception return: exception ].
@@ -53,8 +51,6 @@ PhLForegroundLaunchTest >> testAnImageStoppingWithAnErrorSignalsItsExitStatus [
 
 { #category : 'tests' }
 PhLForegroundLaunchTest >> testAnImageStoppingWithoutErrorSignalsNothing [
-
-	OSPlatform current isWindows ifTrue: [ ^ self skip ].
 
 	self shouldnt: [ self launchRunning: 'exit 0' ] raise: Error
 ]

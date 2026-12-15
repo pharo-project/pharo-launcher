@@ -26,7 +26,10 @@ PhLLaunchImageFromDiskCommandTest >> setUp [
 { #category : 'running' }
 PhLLaunchImageFromDiskCommandTest >> tearDown [
 	presenter delete.
-	(process isNotNil and: [ process isRunning ]) ifTrue: [ process terminate ].
+	(process isNotNil and: [ process isRunning ]) ifTrue: [
+		process terminate.
+		"Windows cannot delete the files of the VM before it exits"
+		process waitForExitFor: 10 seconds ].
 	super tearDown
 ]
 

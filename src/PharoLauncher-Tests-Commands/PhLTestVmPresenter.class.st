@@ -16,19 +16,6 @@ Class {
 	#package : 'PharoLauncher-Tests-Commands'
 }
 
-{ #category : 'adding' }
-PhLTestVmPresenter >> createVmNamed: aName [
-	| vmDirectory appDir |
-	vmDirectory := vmStoreRoot / aName.
-	vmDirectory ensureCreateDirectory.
-	"needed on OS X"
-	appDir := (vmDirectory / 'Pharo.app') ensureCreateDirectory.
-	(appDir / 'Pharo') ensureCreateFile.
-	"needed on Linux"
-	(vmDirectory / 'pharo') binaryWriteStreamDo: [ :stream | stream nextPutAll: PhLVirtualMachine elfMagicNumber ].
-	 
-]
-
 { #category : 'testing' }
 PhLTestVmPresenter >> hasAlternateRowsColor [
 

@@ -31,6 +31,6 @@ PhLTestVirtualMachineManager >> createVmNamed: aName [
 	"needed on OS X"
 	appDir := (vmDirectory / 'Pharo.app') ensureCreateDirectory.
 	(appDir / 'Pharo') ensureCreateFile.
-	"needed on Linux"
-	(vmDirectory / 'pharo') binaryWriteStreamDo: [ :stream | stream nextPutAll: PhLVirtualMachine elfMagicNumber ].
+	"needed on Linux and Windows"
+	(vmDirectory / PhLVirtualMachine executableName) binaryWriteStreamDo: [ :stream | stream nextPutAll: PhLVirtualMachine elfMagicNumber ].
 ]

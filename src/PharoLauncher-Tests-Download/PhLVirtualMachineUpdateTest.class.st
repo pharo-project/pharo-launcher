@@ -386,7 +386,7 @@ PhLVirtualMachineUpdateTest >> testVmFetchedToLaunchAnImageRecordsItsInstallatio
 
 { #category : 'helpers' }
 PhLVirtualMachineUpdateTest >> vmArchiveVersioned: aString [
-	"A zip archive with the VM executables expected on OS X and Linux: scripts printing a VM version, and a binary on Linux.
+	"A zip archive with the VM executables expected on OS X, Linux and Windows: scripts printing a VM version, a binary on Linux, an executable on Windows.
 	Its files are dated from 2020, like a VM built long ago."
 
 	| archive script |
@@ -396,6 +396,7 @@ PhLVirtualMachineUpdateTest >> vmArchiveVersioned: aString [
 	archive addString: script as: 'Pharo.app/Contents/MacOS/Pharo'.
 	archive addString: script as: 'pharo'.
 	archive addString: PhLVirtualMachine elfMagicNumber as: 'lib/pharo'.
+	archive addString: 'MZ' asByteArray as: 'Pharo.exe'.
 	archive members do: [ :each | each modifiedAt: (DateAndTime year: 2020 month: 1 day: 1) ].
 	^ ByteArray streamContents: [ :stream | archive writeTo: stream ]
 ]

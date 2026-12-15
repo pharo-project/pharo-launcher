@@ -1,5 +1,5 @@
 "
-I check the patch of SpMorphicBackend>>#executeOpenFileDialog: (see PhLPatchNewToolsIssue1552).
+I check SpMorphicBackend>>#executeOpenFileDialog: of NewTools (fixed by NewTools#1566).
 "
 Class {
 	#name : 'PhLMorphicOpenFileDialogTest',

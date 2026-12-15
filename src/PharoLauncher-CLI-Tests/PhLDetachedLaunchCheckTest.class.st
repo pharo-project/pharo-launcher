@@ -17,7 +17,7 @@ Class {
 { #category : 'running' }
 PhLDetachedLaunchCheckTest >> earlyExitOfImageRunning: aShellCommand [
 
-	child := (SPXCommand program: '/bin/sh' arguments: { '-c'. aShellCommand })
+	child := (SPXCommand shellCommand: aShellCommand)
 		         stdin: SPXStreamWiring null;
 		         stdoutTo: image outputFile;
 		         mergeStderr;
@@ -37,7 +37,8 @@ PhLDetachedLaunchCheckTest >> setUp [
 { #category : 'running' }
 PhLDetachedLaunchCheckTest >> tearDown [
 
-	(child isNotNil and: [ child isRunning ]) ifTrue: [ child kill ].
+	"Waits rather than kills: on Windows, killing cmd.exe would leave the program it runs writing to the output file, which cannot be deleted then"
+	(child isNotNil and: [ (child waitForExitFor: 10 seconds) isNil ]) ifTrue: [ child kill ].
 	directory ensureDeleteAll.
 	super tearDown
 ]
@@ -45,18 +46,19 @@ PhLDetachedLaunchCheckTest >> tearDown [
 { #category : 'tests' }
 PhLDetachedLaunchCheckTest >> testAnImageStillRunningIsNotTold [
 
-	OSPlatform current isWindows ifTrue: [ ^ self skip ].
-
-	self assert: (self earlyExitOfImageRunning: 'sleep 10') isNil
+	"Runs a bit longer than the check delay"
+	self assert: (self earlyExitOfImageRunning: (OSPlatform current isWindows
+				  ifTrue: [ 'ping -n 4 127.0.0.1 >nul' ]
+				  ifFalse: [ 'sleep 3' ])) isNil
 ]
 
 { #category : 'tests' }
 PhLDetachedLaunchCheckTest >> testAnImageStoppingWithAnErrorIsTold [
 
 	| error |
-	OSPlatform current isWindows ifTrue: [ ^ self skip ].
-
-	error := self earlyExitOfImageRunning: 'echo "cannot open the image"; exit 3'.
+	error := self earlyExitOfImageRunning: (OSPlatform current isWindows
+			          ifTrue: [ 'echo cannot open the image& exit 3' ]
+			          ifFalse: [ 'echo "cannot open the image"; exit 3' ]).
 
 	self assert: error exitStatus exitCode equals: 3.
 	self assert: (error longDescription includesSubstring: 'cannot open the image')
@@ -64,8 +66,6 @@ PhLDetachedLaunchCheckTest >> testAnImageStoppingWithAnErrorIsTold [
 
 { #category : 'tests' }
 PhLDetachedLaunchCheckTest >> testAnImageStoppingWithoutErrorIsNotTold [
-
-	OSPlatform current isWindows ifTrue: [ ^ self skip ].
 
 	self assert: (self earlyExitOfImageRunning: 'exit 0') isNil
 ]

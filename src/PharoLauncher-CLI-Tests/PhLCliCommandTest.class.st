@@ -49,14 +49,21 @@ PhLCliCommandTest >> errorString [
 
 { #category : 'accessing' }
 PhLCliCommandTest >> launcherConfigurationContentForTestsIn: aDirectory [
+	"Paths as STON strings: the backslashes of Windows paths are escaped"
 
+	| path |
+	path := [ :aRelativePath | STON toString: aDirectory fullName , aRelativePath ].
 	^ 'PharoLauncherCLIConfiguration \{
-	#imagesDirectory : FILE [ ''{1}/Pharo/images'' ],
-	#vmsDirectory : FILE [ ''{1}/Pharo/vms'' ],
-	#templateSourcesFileLocation : FILE [ ''{1}/Pharo'' ],
+	#imagesDirectory : FILE [ {1} ],
+	#vmsDirectory : FILE [ {2} ],
+	#templateSourcesFileLocation : FILE [ {3} ],
 	#launchImageFromALoginShell : true,
-	#initScriptsDirectory : FILE [ ''{1}/Pharo/scripts'' ]
-\}' format: { aDirectory fullName }
+	#initScriptsDirectory : FILE [ {4} ]
+\}' format: {
+			  (path value: '/Pharo/images').
+			  (path value: '/Pharo/vms').
+			  (path value: '/Pharo').
+			  (path value: '/Pharo/scripts') }
 ]
 
 { #category : 'running' }

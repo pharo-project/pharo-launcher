@@ -28,7 +28,10 @@ function prepare_image() {
 function run_tests() {
 	rm -rf ~/Pharo # clean posssible remaining Pharo files
 	$PHARO --headless PharoLauncher.image test --junit-xml-output "PharoLauncher.*"	
-	run_shell_cli_tests
+	# The shell CLI tests list and kill image processes: the process commands are not supported on Windows
+	if [ "$(host_subprocess_system)" != "windows" ]; then
+		run_shell_cli_tests
+	fi
 }
 
 #this will run integration tests for CLI interface of Pharo Launcher

@@ -16,13 +16,22 @@ Class {
 	#package : 'PharoLauncher-Tests-Functional'
 }
 
+{ #category : 'private' }
+PhLLaunchedImagesWatcherTest >> commandLine: aUnixCommandLine windows: aWindowsCommandLine [
+	"The command line for the shell of this platform: /bin/sh or cmd.exe"
+
+	^ OSPlatform current isWindows
+		  ifTrue: [ aWindowsCommandLine ]
+		  ifFalse: [ aUnixCommandLine ]
+]
+
 { #category : 'running' }
 PhLLaunchedImagesWatcherTest >> launchRunning: aShellCommand [
 	"Answer the watcher of the launched image"
 
 	| configuration |
 	configuration := PhLTestLaunchConfiguration withImage: image.
-	configuration launchCommand: (SPXCommand program: '/bin/sh' arguments: { '-c'. aShellCommand }).
+	configuration launchCommand: (SPXCommand shellCommand: aShellCommand).
 	child := image basicLaunchWithConfiguration: configuration detached: true.
 	^ PhLLaunchedImagesWatcher
 		  watch: child
@@ -62,9 +71,9 @@ PhLLaunchedImagesWatcherTest >> tearDown [
 { #category : 'tests' }
 PhLLaunchedImagesWatcherTest >> testAFailureAfterTheDelayIsNotReported [
 
-	OSPlatform current isWindows ifTrue: [ ^ self skip ].
-
-	(self launchRunning: 'sleep 1; exit 3') earlyExitDelay: 200 milliSeconds.
+	(self launchRunning: (self
+			  commandLine: 'sleep 1; exit 3'
+			  windows: 'ping -n 2 127.0.0.1 >nul & exit 3')) earlyExitDelay: 200 milliSeconds.
 
 	self assert: self reportedAfterExit isNil
 ]
@@ -72,7 +81,7 @@ PhLLaunchedImagesWatcherTest >> testAFailureAfterTheDelayIsNotReported [
 { #category : 'tests' }
 PhLLaunchedImagesWatcherTest >> testAKilledImageIsReported [
 
-	OSPlatform current isWindows ifTrue: [ ^ self skip ].
+	OSPlatform current isWindows ifTrue: [ ^ self skip: 'No signals on Windows' ].
 
 	self launchRunning: 'kill -9 $$'.
 
@@ -83,9 +92,9 @@ PhLLaunchedImagesWatcherTest >> testAKilledImageIsReported [
 { #category : 'tests' }
 PhLLaunchedImagesWatcherTest >> testAnEarlyFailureIsReportedWithTheOutputOfTheImage [
 
-	OSPlatform current isWindows ifTrue: [ ^ self skip ].
-
-	self launchRunning: 'echo "cannot open the image"; exit 3'.
+	self launchRunning: (self
+			 commandLine: 'echo "cannot open the image"; exit 3'
+			 windows: 'echo cannot open the image& exit 3').
 
 	self assert: self reportedAfterExit exitStatus exitCode equals: 3.
 	self assert: reported image equals: image.
@@ -98,8 +107,6 @@ PhLLaunchedImagesWatcherTest >> testAnEarlyFailureIsReportedWithTheOutputOfTheIm
 { #category : 'tests' }
 PhLLaunchedImagesWatcherTest >> testASuccessIsNotReported [
 
-	OSPlatform current isWindows ifTrue: [ ^ self skip ].
-
 	self launchRunning: 'exit 0'.
 
 	self assert: self reportedAfterExit isNil
@@ -108,9 +115,9 @@ PhLLaunchedImagesWatcherTest >> testASuccessIsNotReported [
 { #category : 'tests' }
 PhLLaunchedImagesWatcherTest >> testOnlyTheLastLinesOfTheOutputAreReported [
 
-	OSPlatform current isWindows ifTrue: [ ^ self skip ].
-
-	self launchRunning: 'for i in $(seq 1 30); do echo "line $i"; done; exit 1'.
+	self launchRunning: (self
+			 commandLine: 'for i in $(seq 1 30); do echo "line $i"; done; exit 1'
+			 windows: '(for /L %i in (1,1,30) do @echo line %i) & exit 1').
 
 	self assert: self reportedAfterExit lastOutputLines size equals: PhLEarlyExitError maximumOutputLines.
 	self assert: reported lastOutputLines last equals: 'line 30'

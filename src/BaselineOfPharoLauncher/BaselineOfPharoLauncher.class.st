@@ -76,14 +76,6 @@ BaselineOfPharoLauncher >> baseline: spec [
 ]
 
 { #category : 'external projects' }
-BaselineOfPharoLauncher >> clap: spec [
-
-	spec 
-		baseline: #Clap
-		with: [ spec repository: 'github://pharo-contributions/clap-st:master/src' ]
-]
-
-{ #category : 'external projects' }
 BaselineOfPharoLauncher >> gtkBindings: spec [
 
 	spec 
@@ -132,14 +124,6 @@ BaselineOfPharoLauncher >> specGtk: spec [
 	spec 
 		baseline: #SpecGtk
 		with: [ spec repository: 'github://pharo-spec/Spec-Gtk:main' ]
-]
-
-{ #category : 'external projects' }
-BaselineOfPharoLauncher >> ston: spec [
-
-	spec 
-		baseline: #Ston
-		with: [ spec repository: 'github://svenvc/ston:master/repository' ]
 ]
 
 { #category : 'external projects' }

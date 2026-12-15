@@ -79,7 +79,8 @@ PhLVirtualMachineTest >> testCanGetExecutablePathWhenBeeingSerializedAsString [
 				#arch : ''64''
 }'.	
 
-	self assert: vm executablePath equals: '/Users/me/Documents/Pharo/vms/80-x64/Pharo.app/Contents/MacOS/Pharo'
+	"The path of this system: with backslashes on Windows"
+	self assert: vm executablePath equals: '/Users/me/Documents/Pharo/vms/80-x64/Pharo.app/Contents/MacOS/Pharo' asFileReference fullName
 ]
 
 { #category : 'tests' }

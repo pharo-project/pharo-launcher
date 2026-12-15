@@ -112,7 +112,8 @@ PhLGeneralSettingsPresenter >> initializePresenters [
 
 	clearTemplatesSwitch := self newSwitchFor: #templatesClearedOnStartup.
 	quitOnLaunchSwitch := self newSwitchFor: #quitOnLaunch.
-	launchFromALoginShellSwitch := self newSwitchFor: #launchInALoginShell .
+	"Images are launched from a login shell on Linux and macOS only: the setting is not declared on Windows"
+	OSPlatform current isWindows ifFalse: [ launchFromALoginShellSwitch := self newSwitchFor: #launchInALoginShell ].
 	warnOnImageArchMisMatchSwitch := self newSwitchFor: #warnOnArchMismatch.
 	checkForLauncherUpdateSwitch := self newSwitchFor: #shouldCheckLauncherUpdate.
 	checkForTemplateSourcesUpdateSwitch := self newSwitchFor: #shouldCheckTemplateSourcesUpdate.
@@ -173,11 +174,11 @@ PhLGeneralSettingsPresenter >> newGeneralSection [
 				add: 'Quit On Launch';
 				add: quitOnLaunchSwitch expand: false;
 				yourself) expand: false;
-			in: [ :layout | "Images are launched from a login shell on Linux and macOS only"
-				OSPlatform current isWindows ifFalse: [
+			in: [ :layout |
+				launchFromALoginShellSwitch ifNotNil: [ :switch |
 					layout add: (SpBoxLayout newLeftToRight 
 						add: 'Launch image from a login shell';
-						add: launchFromALoginShellSwitch expand: false;
+						add: switch expand: false;
 						yourself) expand: false ] ];
 			add: (SpBoxLayout newLeftToRight 
 				add: 'Warn on image architecture mismatch?';

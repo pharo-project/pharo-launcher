@@ -15,6 +15,18 @@ PhLGeneralSettingsPresenterTest >> setUp [
 ]
 
 { #category : 'tests' }
+PhLGeneralSettingsPresenterTest >> testCanBeOpenedOnWindows [
+	"The login shell setting is not declared on Windows"
+
+	| windows |
+	windows := OSPlatform current class newAnonymousSubclass.
+	windows compile: 'isWindows ^ true'.
+
+	OSPlatform usePlatform: windows new during: [
+		self shouldnt: [ (PhLGeneralSettingsPresenter on: PharoLauncherSettings new) newGeneralSection ] raise: Error ]
+]
+
+{ #category : 'tests' }
 PhLGeneralSettingsPresenterTest >> testCanSetCheckLauncherUpdate [
 
 	presenter checkForLauncherUpdateSwitch: false.
@@ -69,6 +81,7 @@ PhLGeneralSettingsPresenterTest >> testCanSetInitializationScriptsLocation [
 { #category : 'tests' }
 PhLGeneralSettingsPresenterTest >> testCanSetLaunchInALoginShell [
 
+	OSPlatform current isWindows ifTrue: [ ^ self skip: 'No login shell on Windows' ].
 	presenter launchInALoginShell: false.
 	self deny: PhLDefaultLaunchConfiguration launchInALoginShell.
 	

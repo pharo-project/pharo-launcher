@@ -85,15 +85,18 @@ PhLDeleteImageCommandTest >> testImagesPresenterIsRefreshedWhenImageDeleted [
 
 { #category : 'tests' }
 PhLDeleteImageCommandTest >> testWarningMessageWhenDeletingManyImages [
-	| command images |
+	"Images created in a row may have the same date, e.g. on Windows: their order in the table is not known"
+
+	| command images names lines |
 	command := PhLDeleteImageCommand new.
 	command context: presenter.
 	presenter 
 		createImageNamed: 'Foo';
 		createImageNamed: 'Bar';
 		createImageNamed: 'baz';
-		refresh;
-		selectImagesAt: #(1 3).
+		refresh.
+	names := presenter imageNames.
+	presenter selectImagesAt: { names indexOf: 'baz'. names indexOf: 'Foo' }.
 		
 	command execute.
 	
@@ -101,7 +104,7 @@ PhLDeleteImageCommandTest >> testWarningMessageWhenDeletingManyImages [
 	self
 		assertCollection: images
 		hasSameElements: #('Bar' 'TestImage').
-	self
-		assert: presenter request message
-		equals: 'Are you sure you want to delete 2 images?', String cr, 'baz', String cr, 'Foo'
+	lines := presenter request message lines.
+	self assert: lines first equals: 'Are you sure you want to delete 2 images?'.
+	self assertCollection: lines allButFirst hasSameElements: #('baz' 'Foo')
 ]

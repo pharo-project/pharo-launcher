@@ -80,7 +80,8 @@ jobs:
         # A step timeout lets the next steps upload the test results.
         timeout-minutes: 20
         run: |
-          VERSION=${SHORT_SHA} ./build.sh prepare
+          # A release fails when its dependencies are not pinned to releases
+          VERSION=${SHORT_SHA} IS_RELEASE=${{ env.isRelease }} ./build.sh prepare
           # When the tests hang, print the stacks of the image processes to find where: the VM prints them on SIGUSR1
           ( sleep 600; while true; do pkill -USR1 -f 'PharoLauncher.image test' || true; sleep 300; done ) &
           WATCHDOG=$!

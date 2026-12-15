@@ -47,6 +47,7 @@ PhLImageProcessTest >> testImageName [
 PhLImageProcessTest >> testNewFrom [
 
 	|imgProcess|
+	OSPlatform current isWindows ifTrue: [ ^ self skip: 'Image processes are read from ps, which Windows does not have' ].
 	imgProcess := PhLImageProcess newFrom: '1111 path/to/vm/pharo path/to/1st.image May 1 2023'.
 	self assert: imgProcess pid equals: '1111'.
 	self assert: imgProcess imageName equals: '1st'.

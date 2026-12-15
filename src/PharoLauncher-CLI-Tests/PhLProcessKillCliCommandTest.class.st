@@ -63,6 +63,7 @@ PhLProcessKillCliCommandTest >> runningImageEntries [
 
 { #category : 'tests' }
 PhLProcessKillCliCommandTest >> testMissingImageName [
+	self skipOnWindows.
 	self runCommand: #('launcher' 'process' 'kill').
 	
  	self assertFailure.

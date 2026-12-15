@@ -12,6 +12,7 @@ Class {
 { #category : 'tests' }
 PhLProcessListCliCommandTest >> testExecute [ 
 
+	self skipOnWindows.
 	self runCommand: #('launcher' 'process' 'list').
 	
 	self assertSuccess.
@@ -24,6 +25,7 @@ PhLProcessListCliCommandTest >> testExecute [
 PhLProcessListCliCommandTest >> testImageProcessesFrom [
 
 	| processListCmd entries resultArray |
+	self skipOnWindows.
 	processListCmd := PhLProcessListCliCommand new.
 	entries := processListCmd runningImageEntriesIn: (String streamContents: [: aStream | 
 		aStream 

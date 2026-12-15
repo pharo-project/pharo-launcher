@@ -16,6 +16,7 @@ PhLProcessCliCommandTest >> skipOnWindows [
 PhLProcessCliCommandTest >> testRunningImageEntriesInKeepOnlyOtherImages [
 
 	| command psOutput |
+	self skipOnWindows.
 	command := PhLProcessCliCommand new.
 	psOutput := String lf join: {
 			            '  933 /opt/vms/pharo /home/me/Pharo/images/A/A.image'.

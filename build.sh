@@ -316,6 +316,11 @@ linux-package)
 mac-package)
   package_mac_version "$SHOULD_SIGN"
   ;;
+# The Windows package is made by the CI job: it only needs the Subprocess library next to Pharo.exe and the image
+# $2: the directory of the package
+win-subprocess-library)
+  fetch_subprocess_library_to "$2" windows x64
+  ;;
 *)
   echo "No valid target specified! Exiting"
   ;;

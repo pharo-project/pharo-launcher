@@ -167,6 +167,11 @@ jobs:
           mkdir "$Env:IMAGES_DIR"
           Invoke-WebRequest -OutFile ${Env:IMAGES_DIR}\pharo-stable.zip -Uri https://files.pharo.org/image/stable/stable-64.zip
 
+      # The launcher starts processes with the Subprocess C library: Pharo.exe loads it from its directory
+      - name: Add the Subprocess library
+        shell: bash
+        run: ./build.sh win-subprocess-library "${PACKAGE_DIR//\\//}"
+
       - uses: actions/download-artifact@v8
         with:
           name: packaging-user

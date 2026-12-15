@@ -32,11 +32,15 @@ jobs:
       # Report the results of every system, even when the tests fail on one
       fail-fast: false
       matrix:
-        # The tests run on Linux and macOS: the process commands rely on ps and kill.
+        # On Windows, the shell CLI tests are left out: the process commands rely on ps and kill.
         # The launcher is deployed and packaged on Linux only.
-        os: [ ubuntu-latest, macos-latest ]
+        os: [ ubuntu-latest, macos-latest, windows-latest ]
     # The type of runner that the job will run on
     runs-on: ${{ matrix.os }}
+    # The steps and build.sh are bash scripts, on Windows too (Git Bash)
+    defaults:
+      run:
+        shell: bash
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -74,6 +78,7 @@ jobs:
         with:
           version: ${{ env.PHARO_MAJOR }}
           imageName: PharoLauncher
+          useBashOnWindows: true
 
       - name: Build and test
         # Tests take about 3 minutes: stop them when they hang instead of waiting for the 6 hours limit of the job.
@@ -82,10 +87,13 @@ jobs:
         run: |
           # A release fails when its dependencies are not pinned to releases
           VERSION=${SHORT_SHA} IS_RELEASE=${{ env.isRelease }} ./build.sh prepare
-          # When the tests hang, print the stacks of the image processes to find where: the VM prints them on SIGUSR1
-          ( sleep 600; while true; do pkill -USR1 -f 'PharoLauncher.image test' || true; sleep 300; done ) &
-          WATCHDOG=$!
-          trap 'kill $WATCHDOG' EXIT
+          # When the tests hang, print the stacks of the image processes to find where: the VM prints them on SIGUSR1.
+          # Windows has no signals.
+          if [ "$RUNNER_OS" != "Windows" ]; then
+            ( sleep 600; while true; do pkill -USR1 -f 'PharoLauncher.image test' || true; sleep 300; done ) &
+            WATCHDOG=$!
+            trap 'kill $WATCHDOG' EXIT
+          fi
           VERSION=${SHORT_SHA} ./build.sh test
 
       - uses: actions/upload-artifact@v7  # upload test results

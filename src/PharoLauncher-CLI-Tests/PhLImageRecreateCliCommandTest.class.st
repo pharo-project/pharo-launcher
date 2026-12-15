@@ -38,6 +38,8 @@ PhLImageRecreateCliCommandTest >> testCanRecreateAnImageWhenNoImageNameProvidedB
 	imageFile := self imageRepository createImageNamed: 'myImage'.
 	image := PhLImage location: imageFile.
 	image originTemplate: (self templateRepository createLocalTemplateNamed: 'Foo test template').
+	"Images created in a row may have the same date, e.g. on Windows: myImage is made the newest, the first one listed"
+	(imageFile fileSystem store nodeAt: imageFile path) modificationTime: DateAndTime now + 1 minute.
 	self addInputAnswer: '1'.
 		
 	DiskStore

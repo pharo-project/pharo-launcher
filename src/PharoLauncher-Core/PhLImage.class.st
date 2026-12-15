@@ -597,20 +597,6 @@ PhLImage >> stonString [
 	^ STON toStringPretty: self
 ]
 
-{ #category : 'printing' }
-PhLImage >> summaryInfo [
-	^ String
-		streamContents: [ :s | 
-			s nextPutAll: 'Last modified: '.
-			self file modificationTime printOn: s.
-			s
-				cr;
-				nextPutAll: self file parent fullName;
-				cr;
-				cr;
-				nextPutAll: self description ]
-]
-
 { #category : 'accessing' }
 PhLImage >> versionFile [
 	^ self file parent / self class versionFileName

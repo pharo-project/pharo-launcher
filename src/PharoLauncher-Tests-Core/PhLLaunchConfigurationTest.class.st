@@ -152,6 +152,7 @@ PhLLaunchConfigurationTest >> testCanSerializeLaunchConfiguration [
 { #category : 'tests - canBeLaunched' }
 PhLLaunchConfigurationTest >> testCannotLaunchWhen32bitVmFoundAnd64bitArchitectureExpected [
 	| launchConfig vm |
+	self skipOnWindows.
 	
 	launchConfig := (PhLDefaultLaunchConfiguration withImage: image) asLaunchConfiguration.
 	vm := self newVm: '110-x64' exeHeader: self vmMac32bitHeader.
@@ -165,6 +166,7 @@ PhLLaunchConfigurationTest >> testCannotLaunchWhen32bitVmFoundAnd64bitArchitectu
 { #category : 'tests - canBeLaunched' }
 PhLLaunchConfigurationTest >> testCannotLaunchWhen64bitVmFoundAnd32bitArchitectureExpected [
 	| launchConfig vm |
+	self skipOnWindows.
 	
 	launchConfig := (PhLDefaultLaunchConfiguration withImage: image) asLaunchConfiguration.
 	vm := self newVm: '110-x86' exeHeader: self vmMac64bitHeader.
@@ -177,6 +179,7 @@ PhLLaunchConfigurationTest >> testCannotLaunchWhen64bitVmFoundAnd32bitArchitectu
 { #category : 'tests - canBeLaunched' }
 PhLLaunchConfigurationTest >> testCannotLaunchWhenArmVmFoundAndIntelVmArchitectureDetected [
 	| launchConfig vm |
+	self skipOnWindows.
 	
 	launchConfig := (PhLDefaultLaunchConfiguration withImage: image) asLaunchConfiguration.
 	vm := self newVm: '110-x64' exeHeader: self vmMacArm64bitHeader.
@@ -191,6 +194,7 @@ PhLLaunchConfigurationTest >> testCannotLaunchWhenArmVmFoundAndIntelVmArchitectu
 { #category : 'tests - canBeLaunched' }
 PhLLaunchConfigurationTest >> testCannotLaunchWhenVmFoundNotExecutable [
 	| launchConfig vm |
+	self skipOnWindows.
 	
 	launchConfig := (PhLDefaultLaunchConfiguration withImage: image) asLaunchConfiguration.
 	vm := self newVm: '110-x86' exeHeader: #[0 1 2 3].
@@ -203,6 +207,7 @@ PhLLaunchConfigurationTest >> testCannotLaunchWhenVmFoundNotExecutable [
 { #category : 'tests - canBeLaunched' }
 PhLLaunchConfigurationTest >> testCannotLaunchWhenVmNotValidForArchitecture [
 	| launchConfig |
+	self skipOnWindows.
 	
 	self writeIntoVersionFile: '11'.
 	image pharoVersion: nil.
@@ -458,6 +463,7 @@ PhLLaunchConfigurationTest >> testVmHasSameVmManagerAsImage [
 { #category : 'tests - canBeLaunched' }
 PhLLaunchConfigurationTest >> testWarningRaisedWhenIntelVmFoundAndArmVmArchitectureDetected [
 	| launchConfig vm |
+	self skipOnWindows.
 	
 	launchConfig := (PhLDefaultLaunchConfiguration withImage: image) asLaunchConfiguration.
 	vm := self newVm: '110-x64' exeHeader: self vmMac64bitHeader.
@@ -468,6 +474,13 @@ PhLLaunchConfigurationTest >> testWarningRaisedWhenIntelVmFoundAndArmVmArchitect
 		self 
 			should: [launchConfig canBeLaunched ]
 			raise: PhLTranslatedModeWarning ]
+]
+
+{ #category : 'helper' }
+PhLLaunchConfigurationTest >> skipOnWindows [
+	"The architecture of a VM is not checked on Windows: WinPlatform>>isValid: answers true"
+
+	OSPlatform current isWindows ifTrue: [ self skip: 'No architecture check of the VM on Windows' ]
 ]
 
 { #category : 'helper' }

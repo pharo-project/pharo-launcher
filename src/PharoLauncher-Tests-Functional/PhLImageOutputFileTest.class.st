@@ -17,7 +17,7 @@ PhLImageOutputFileTest >> launchDetachedRunning: aShellCommand [
 
 	| configuration |
 	configuration := PhLTestLaunchConfiguration withImage: image.
-	configuration launchCommand: (SPXCommand program: '/bin/sh' arguments: { '-c'. aShellCommand }).
+	configuration launchCommand: (SPXCommand shellCommand: aShellCommand).
 	(image basicLaunchWithConfiguration: configuration detached: true) waitForExitFor: 5 seconds
 ]
 
@@ -40,7 +40,6 @@ PhLImageOutputFileTest >> tearDown [
 { #category : 'tests' }
 PhLImageOutputFileTest >> testOutputFileIsReplacedAtEachLaunch [
 
-	OSPlatform current isWindows ifTrue: [ ^ self skip ].
 	self launchDetachedRunning: 'echo first'.
 
 	self launchDetachedRunning: 'echo second'.
@@ -57,9 +56,9 @@ PhLImageOutputFileTest >> testOutputFileIsTheImageFolder [
 { #category : 'tests' }
 PhLImageOutputFileTest >> testStandardOutputAndErrorGoToTheOutputFile [
 
-	OSPlatform current isWindows ifTrue: [ ^ self skip ].
-
-	self launchDetachedRunning: 'echo out; echo err >&2'.
+	self launchDetachedRunning: (OSPlatform current isWindows
+			 ifTrue: [ 'echo out& echo err>&2' ]
+			 ifFalse: [ 'echo out; echo err >&2' ]).
 
 	self assert: image outputFile contents lines asArray equals: #( 'out' 'err' )
 ]

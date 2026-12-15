@@ -34,8 +34,9 @@ PharoLauncherSettingsTest >> testCanStoreSettings [
 	
 	settingsFile := FileSystem memory root / 'settings.ston'.
 	settings manager settingsFile: settingsFile.
+	PhLLaunchImageCommand quitOnLaunch: false.
 	expextedSettingSerialization := '	StoredSetting {
-		#settingNodeIdentifier : ''#pharoLauncher#launchInALoginShell'',
+		#settingNodeIdentifier : ''#pharoLauncher#quitOnLaunch'',
 		#realValue : false
 	}'.
 	
@@ -53,19 +54,19 @@ PharoLauncherSettingsTest >> testCanStoreSettings [
 { #category : 'tests' }
 PharoLauncherSettingsTest >> testChangeInASettingTriggerSettingsSaving [
 
-	| settingsFile presenter storedSettings launchInALoginShellSetting |
+	| settingsFile presenter storedSettings quitOnLaunchSetting |
 	
 	settingsFile := FileSystem memory root / 'settings.ston'.
 	settings manager settingsFile: settingsFile.
 	presenter := PhLGeneralSettingsPresenter on: settings.
+	presenter quitOnLaunch: false.
 	
-	self deny: PhLDefaultLaunchConfiguration launchInALoginShell.
-	presenter launchInALoginShell: true.
+	presenter quitOnLaunch: true.
 	
-	self assert: PhLDefaultLaunchConfiguration launchInALoginShell.
+	self assert: PhLLaunchImageCommand quitOnLaunch.
 	storedSettings := settings manager allStoredSettings.
-	launchInALoginShellSetting := storedSettings detect: [ :storedSetting | storedSetting settingNodeIdentifier = '#pharoLauncher#launchInALoginShell' ].
-	self assert: launchInALoginShellSetting realValue equals: true
+	quitOnLaunchSetting := storedSettings detect: [ :storedSetting | storedSetting settingNodeIdentifier = '#pharoLauncher#quitOnLaunch' ].
+	self assert: quitOnLaunchSetting realValue equals: true
 	
 	
 ]

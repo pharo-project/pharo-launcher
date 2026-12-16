@@ -75,7 +75,7 @@ PhLGeneralSettingsPresenterTest >> testCanSetInitializationScriptsLocation [
 
 	self
 		assert: PharoLauncherApplication initializationScriptsLocation
-		equals: '/tmp/foo'
+		equals: '/tmp/foo' asFileReference fullName
 ]
 
 { #category : 'tests' }
@@ -106,7 +106,7 @@ PhLGeneralSettingsPresenterTest >> testCanSetSourcesFileLocation [
 
 	self
 		assert: PhLTemplateSources launcherCoreDirString
-		equals: '/tmp/foo'
+		equals: '/tmp/foo' asFileReference fullName
 ]
 
 { #category : 'tests' }
@@ -126,7 +126,7 @@ PhLGeneralSettingsPresenterTest >> testCanSetVmsLocation [
 
 	self
 		assert: PhLVirtualMachineManager vmStoreString
-		equals: '/tmp/foo'
+		equals: '/tmp/foo' asFileReference fullName
 ]
 
 { #category : 'tests' }

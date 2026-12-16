@@ -232,10 +232,38 @@ PhLVirtualMachineManager class >> systemUnzip: aZipFileReference to: outputDirec
 
 { #category : 'unzipping' }
 PhLVirtualMachineManager class >> unzip: aZipFileReference to: outputDirectory [
+	"A program keeps the dates of the files and fails on a damaged archive, unlike the Pharo unzip"
+
 	outputDirectory ensureCreateDirectory.
-	self canUseSytemZip
-		ifTrue: [ self systemUnzip: aZipFileReference to: outputDirectory ]
-		ifFalse: [ self pharoUnzip: aZipFileReference to: outputDirectory ]
+	self canUseSytemZip ifTrue: [ ^ self systemUnzip: aZipFileReference to: outputDirectory ].
+	self windowsTar ifNotNil: [ :tar | ^ self unzip: aZipFileReference to: outputDirectory withTar: tar ].
+	self pharoUnzip: aZipFileReference to: outputDirectory
+]
+
+{ #category : 'unzipping' }
+PhLVirtualMachineManager class >> unzip: aZipFileReference to: outputDirectory withTar: aTarExecutable [
+	"aTarExecutable must read zip files, as the bsdtar of Windows and macOS do, not the GNU tar"
+
+	(SPXCommand program: aTarExecutable fullName arguments: {
+			 '-x'.
+			 '-f'.
+			 aZipFileReference fullName.
+			 '-C'.
+			 outputDirectory fullName })
+		stdout: SPXStreamWiring null;
+		runCheckedIn: PhLSpawner current
+]
+
+{ #category : 'unzipping' }
+PhLVirtualMachineManager class >> windowsTar [
+	"The tar of Windows, from Windows 10: unlike the GNU tar, it reads zip files. Nil on other systems, or when it is missing"
+
+	| tar |
+	OSPlatform current isWindows ifFalse: [ ^ nil ].
+	tar := (OSEnvironment current at: 'SYSTEMROOT' ifAbsent: [ 'C:\Windows' ]) asFileReference / 'System32' / 'tar.exe'.
+	^ tar isFile
+		  ifTrue: [ tar ]
+		  ifFalse: [ nil ]
 ]
 
 { #category : 'accessing' }

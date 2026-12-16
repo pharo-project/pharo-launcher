@@ -36,7 +36,7 @@ PhLVirtualMachineManagerFunctionalTest >> testCanDetectPreSpurImage [
 
 { #category : 'tests' }
 PhLVirtualMachineManagerFunctionalTest >> testCanDetectSystemUnzip [
-	"Linux and macOS come with unzip, Windows does not: the launcher unzips VMs by itself there"
+	"Linux and macOS come with unzip, Windows does not: the launcher extracts VMs with its tar there"
 
 	OSPlatform current isWindows ifTrue: [ ^ self skip: 'No unzip on Windows' ].
 	self assert: PhLVirtualMachineManager canUseSytemZip

@@ -336,7 +336,7 @@ PhLVirtualMachine >> installationDate [
 	Before the Launcher stored it, the best guess is the date of my executable."
 
 	self isValid ifFalse: [ ^ nil ].
-	^ (self metadata installedOn ifNil: [ self lastUpdateTime ]) asDate
+	^ (self metadata installedOn ifNil: [ self lastUpdateTime ]) ifNotNil: [ :time | time asDate ]
 ]
 
 { #category : 'querying' }
@@ -366,7 +366,7 @@ PhLVirtualMachine >> isOutdatedBy: aPublishedStamp [
 
 	self isUpdatable ifFalse: [ ^ false ].
 	^ self installedStamp
-		  ifNil: [ aPublishedStamp isNewerThan: self lastUpdateTime ]
+		  ifNil: [ self lastUpdateTime ifNil: [ false ] ifNotNil: [ :time | aPublishedStamp isNewerThan: time ] ]
 		  ifNotNil: [ :installedStamp | (installedStamp isSameFileAs: aPublishedStamp) not ]
 ]
 
@@ -423,7 +423,12 @@ PhLVirtualMachine >> isValidForArchitecture [
 
 { #category : 'querying' }
 PhLVirtualMachine >> lastUpdateTime [
-	^ executableRef modificationTime
+	"Answer the modification time of my executable, nil when it is missing, e.g. my folder is being deleted while I am shown"
+
+	executableRef ifNil: [ ^ nil ].
+	^ [ executableRef modificationTime ]
+		  on: FileDoesNotExistException
+		  do: [ nil ]
 ]
 
 { #category : 'accessing' }
@@ -509,7 +514,7 @@ PhLVirtualMachine >> record: aVersion in: aMetadata [
 PhLVirtualMachine >> recordedVersion [
 	"Answer the version recorded for my executable as it is now, nil if none"
 
-	^ self metadata versionOfExecutableModifiedOn: self lastUpdateTime
+	^ self lastUpdateTime ifNotNil: [ :time | self metadata versionOfExecutableModifiedOn: time ]
 ]
 
 { #category : 'updating' }

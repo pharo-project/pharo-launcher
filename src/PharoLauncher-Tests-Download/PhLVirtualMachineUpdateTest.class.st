@@ -73,6 +73,18 @@ PhLVirtualMachineUpdateTest >> setUp [
 ]
 
 { #category : 'tests' }
+PhLVirtualMachineUpdateTest >> testVmWithoutExecutableHasNoUpdateTime [
+	"Its folder may be deleted while the VM manager shows it"
+
+	self installVmWithoutStamp.
+	vm executablePath asFileReference delete.
+
+	self assert: vm lastUpdateTime isNil.
+	self assert: vm recordedVersion isNil.
+	self deny: (vm isOutdatedBy: (PhLRemoteFileStamp etag: nil lastModified: DateAndTime now))
+]
+
+{ #category : 'tests' }
 PhLVirtualMachineUpdateTest >> testCheckKeepsLastResultWhenServerDoesNotAnswer [
 
 	self installVmWithoutStamp.

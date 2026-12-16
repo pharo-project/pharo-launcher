@@ -68,6 +68,7 @@ PhLVMPresenterUpdateTest >> setUp [
 PhLVMPresenterUpdateTest >> tearDown [
 
 	PhLTestVirtualMachineManager reset.
+	self waitForTheUserInterface.
 	vmStore ensureDeleteAll.
 	PhLDownloadManagerMock remove.
 	super tearDown
@@ -279,4 +280,14 @@ PhLVMPresenterUpdateTest >> testVersionOfVmIsShown [
 	outdatedVm refreshVersion.
 
 	self assert: (presenter versionDescriptionFor: outdatedVm) equals: '10.3.12'
+]
+
+{ #category : 'running' }
+PhLVMPresenterUpdateTest >> waitForTheUserInterface [
+	"The UI process may not have finished drawing the window of the presenter: let it end its cycle before the VMs are deleted"
+
+	| cycleEnded |
+	cycleEnded := Semaphore new.
+	UIManager default defer: [ cycleEnded signal ].
+	cycleEnded waitTimeoutSeconds: 5
 ]

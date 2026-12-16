@@ -44,6 +44,10 @@ PhLCopyLaunchCommandTest >> testCanCopyImageLaunchCommand [
 		
 	commandString := Clipboard clipboardText asString.
 	"cmd.exe needs /d to change the drive too"
-	self assert: (commandString beginsWith: (OSPlatform current isWindows ifTrue: [ 'cd /d ' ] ifFalse: [ 'cd ' ]) , '/TestImage && ').
-	self assert: (commandString endsWith: ' /TestImage/TestImage.image --no-default-preferences')
+	self
+		assert: (commandString beginsWith: (OSPlatform current isWindows ifTrue: [ 'cd /d ' ] ifFalse: [ 'cd ' ]) , '/TestImage && ')
+		description: 'Copied: ' , commandString.
+	self
+		assert: (commandString endsWith: ' /TestImage/TestImage.image --no-default-preferences')
+		description: 'Copied: ' , commandString
 ]

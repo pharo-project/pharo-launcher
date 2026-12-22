@@ -86,6 +86,17 @@ PhLLaunchImageCommandInteractionTest >> testLaunchErrorIsShownToTheUser [
 ]
 
 { #category : 'tests' }
+PhLLaunchImageCommandInteractionTest >> testSubprocessErrorIsShownToTheUser [
+	"For example when the C library of Subprocess cannot be loaded: the launch must not end in an unhandled error"
+
+	| result |
+	result := self launchDoing: [ SPXLibraryNotFound signal: 'no C library' ].
+
+	self assert: result isNil.
+	self assert: presenter information message equals: 'The program could not be run: no C library'
+]
+
+{ #category : 'tests' }
 PhLLaunchImageCommandInteractionTest >> testOnlyOneConfirmationIsAskedForALaunch [
 
 	| result |

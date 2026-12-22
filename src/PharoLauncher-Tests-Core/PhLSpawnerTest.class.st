@@ -28,3 +28,11 @@ PhLSpawnerTest >> testUseDuringGivesTheSpawnerBackOnError [
 		do: [ :error | error return ].
 	self assert: PhLSpawner current identicalTo: SPXSpawner default
 ]
+
+{ #category : 'tests' }
+PhLSpawnerTest >> testNoSystemUnzipWhenSubprocessCannotRunPrograms [
+
+	PhLSpawner
+		use: PhLMissingLibrarySpawner new
+		during: [ self deny: PhLVirtualMachineManager canUseSytemZip ]
+]

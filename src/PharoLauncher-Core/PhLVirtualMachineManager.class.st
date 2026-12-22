@@ -20,14 +20,14 @@ Class {
 
 { #category : 'unzipping' }
 PhLVirtualMachineManager class >> canUseSytemZip [
-	"Whether an unzip program can be run"
+	"Whether an unzip program can be run. Not when Subprocess itself cannot run programs, e.g. without its C library."
 
 	^ [
 	  ((SPXCommand program: 'unzip' arguments: #( '-v' ))
 		   stdout: SPXStreamWiring null;
 		   stderr: SPXStreamWiring null;
 		   runWithTimeout: 2 seconds in: PhLSpawner current) isSuccess ]
-		  on: SPXSpawnFailed , SPXTimeout
+		  on: SPXError
 		  do: [ false ]
 ]
 

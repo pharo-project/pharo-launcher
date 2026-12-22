@@ -138,7 +138,7 @@ PhLLaunchImageCommand >> launchImage: aPhLImage [
 
 	self imagesPresenter ensurePharoVersionFor: aPhLImage.
 	confirmed := false.
-	[  [ launchConfig := self launchConfigurationOfImage: aPhLImage.
+	[  [ [ launchConfig := self launchConfigurationOfImage: aPhLImage.
 		  launchConfig useSettings: useSettings.
 		  process := aPhLImage launchWithConfiguration: launchConfig ]
 		on: PhLArchitectureMismatchWarning
@@ -147,6 +147,8 @@ PhLLaunchImageCommand >> launchImage: aPhLImage [
 				(self shouldContinueAfter: warning) ifFalse: [ ^ nil ].
 				confirmed := true ].
 			warning resume ] ]
+		on: SPXError
+		do: [ :error | "No program can be run, e.g. without the C library of Subprocess" PhLSubprocessError signalFor: error ] ]
 	on: PhLError
 	do: [ :error | self showError: error. ^ process ].
 	self reportEarlyExitOf: process image: aPhLImage.

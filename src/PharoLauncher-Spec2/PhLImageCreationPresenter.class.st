@@ -72,7 +72,9 @@ PhLImageCreationPresenter >> createImage [
 PhLImageCreationPresenter >> createImageWithCommand: createCommand [
 	
 	[ createCommand execute.
-		self application newImageCreated.
+		"The command shows the error of a failed creation and returns: another image is then selected, do not launch it"
+		(self owner imageRepository hasImageNamed: self owner imageName)
+			ifTrue: [ self application newImageCreated ].
 		self close ] 
 	on: PhLNameNotAvailableError
 	do: [

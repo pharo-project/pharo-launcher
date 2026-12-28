@@ -65,6 +65,32 @@ PhLTemplatesPresenterTest >> testCannotCreateImageIfNoTemplateSelected [
 ]
 
 { #category : 'tests' }
+PhLTemplatesPresenterTest >> testCreatedImageIsLaunched [
+
+	presenter
+		createLocalTemplateNamed: 'Foo';
+		selectLocalGroup;
+		selectTemplateNamed: 'Foo';
+		clickOnCreateButton.
+
+	self assert: presenter application hasLaunchedNewImage
+]
+
+{ #category : 'tests' }
+PhLTemplatesPresenterTest >> testFailedCreationLaunchesNoImage [
+
+	presenter remoteTemplatesGroup addTemplate: (PhLFailingTemplate new renameTo: 'Foo').
+	presenter
+		refresh;
+		selectRemoteGroup;
+		selectTemplateNamed: 'Foo';
+		clickOnCreateButton.
+
+	self assert: presenter application error class equals: PhLDownloadError.
+	self deny: presenter application hasLaunchedNewImage
+]
+
+{ #category : 'tests' }
 PhLTemplatesPresenterTest >> testTemplatesPresenterClosesWhenClickingOnCreateImage [
 
 	presenter

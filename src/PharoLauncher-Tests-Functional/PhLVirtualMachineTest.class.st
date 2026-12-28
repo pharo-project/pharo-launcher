@@ -116,6 +116,13 @@ PhLVirtualMachineTest >> testSerialization [
 ]
 
 { #category : 'tests' }
+PhLVirtualMachineTest >> testVmWithAShortIdIsNot64Bit [
+
+	self deny: (PhLVirtualMachine new basicInitializeOn: FileSystem memory / 'vm') is64bit.
+	self assert: (PhLVirtualMachine new basicInitializeOn: FileSystem memory / '130-x64') is64bit
+]
+
+{ #category : 'tests' }
 PhLVirtualMachineTest >> testvm10IsGreaterThanVm1 [
 	| vm10 vm1 |
 	vm10 := (PhLVirtualMachine id: '100-x64')

@@ -181,6 +181,19 @@ PhLVirtualMachineManagerTest >> testPreSpurImageUrlIsCorrect [
 		equals: 'https://files.pharo.org/get-files/40/pharo-mac-stable.zip' 
 ]
 
+{ #category : 'tests' }
+PhLVirtualMachineManagerTest >> testVmWithoutVersionNumberIsListedLast [
+
+	self
+		createVmNamed: 'vm';
+		createVmNamed: '130-x64'.
+	PhLVirtualMachineManager useVmStore: vmStoreRoot during: [
+		| vms |
+		vms := PhLVirtualMachinesDataSource default virtualMachines.
+		self assert: vms first id equals: '130-x64'.
+		self assert: vms last id equals: 'vm' ]
+]
+
 { #category : 'input data' }
 PhLVirtualMachineManagerTest >> thirtyTwoBitsHeader [
 	" too long to process this request

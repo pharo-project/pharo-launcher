@@ -160,10 +160,18 @@ PhLDirectoryBasedImageRepository >> ensureNoImageWithName: anImageName [
 
 { #category : 'action' }
 PhLDirectoryBasedImageRepository >> extractTemplate: aTemplate to: anImageName [
-	| destination image |
+	| isNewDirectory destination image |
 	self ensureNoImageWithName: anImageName.
+	isNewDirectory := (self directoryForImageNamed: anImageName) exists not.
 	destination := self prepareForNewImageNamed: anImageName.
-	image := aTemplate extractTo: destination.
+	image := [ aTemplate extractTo: destination ]
+		on: Error
+		do: [ :error |
+			"Not an unwind block: the command line exits without unwinding the stack.
+			Another creation can have put its image there meanwhile"
+			(isNewDirectory and: [ (self hasImageNamed: anImageName) not ])
+				ifTrue: [ destination ensureDeleteAll ].
+			error pass ].
 	self contentsChanged.
 	^ image
 ]

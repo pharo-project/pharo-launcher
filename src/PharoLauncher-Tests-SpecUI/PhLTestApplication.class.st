@@ -31,6 +31,11 @@ PhLTestApplication >> hasError [
 	^ requestAttributes includesKey: #error
 ]
 
+{ #category : 'testing' }
+PhLTestApplication >> hasLaunchedNewImage [
+	^ requestAttributes includesKey: #newImageCreated
+]
+
 { #category : 'accessing' }
 PhLTestApplication >> imageRepository [
 	^ 	imageRepository ifNil: [ imageRepository := PhLTestImageRepository new ]
@@ -79,6 +84,13 @@ PhLTestApplication >> newConfirm [
 { #category : 'confirmation' }
 PhLTestApplication >> newConfirmation [
 	^ PhLTestConfirmation new
+]
+
+{ #category : 'events' }
+PhLTestApplication >> newImageCreated [
+
+	requestAttributes at: #newImageCreated put: true.
+	super newImageCreated
 ]
 
 { #category : 'confirmation' }

@@ -71,6 +71,44 @@ PhLDirectoryBasedImageRepositoryTest >> testEmptyByDefault [
 	self assertEmpty: group imageNames
 ]
 
+{ #category : 'tests-action' }
+PhLDirectoryBasedImageRepositoryTest >> testFailedExtractionKeepsTheFolderThatWasThere [
+
+	| group notes |
+	group := self emptyGroup.
+	notes := ((group directoryForImageNamed: 'test') / 'notes.txt') ensureCreateFile.
+
+	self should: [ group extractTemplate: PhLFailingTemplate new to: 'test' ] raise: PhLDownloadError.
+
+	self assert: notes exists
+]
+
+{ #category : 'tests-action' }
+PhLDirectoryBasedImageRepositoryTest >> testFailedExtractionKeepsTheImageCreatedMeanwhile [
+
+	| group template |
+	group := self emptyGroup.
+	template := PhLFailingTemplate new.
+	template whileDownloadingDo: [
+		#( 'test.image' 'test.changes' ) do: [ :fileName |
+			((group directoryForImageNamed: 'test') / fileName) ensureCreateFile ] ].
+
+	self should: [ group extractTemplate: template to: 'test' ] raise: PhLDownloadError.
+
+	self assert: (group hasImageNamed: 'test')
+]
+
+{ #category : 'tests-action' }
+PhLDirectoryBasedImageRepositoryTest >> testFailedExtractionLeavesNoFolder [
+
+	| group |
+	group := self emptyGroup.
+
+	self should: [ group extractTemplate: PhLFailingTemplate new to: 'test' ] raise: PhLDownloadError.
+
+	self assertEmpty: group baseDirectory children
+]
+
 { #category : 'tests' }
 PhLDirectoryBasedImageRepositoryTest >> testIgnoreNonConformDirectories [
 	| group baseDirectory |

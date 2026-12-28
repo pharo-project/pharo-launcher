@@ -114,10 +114,13 @@ PhLVirtualMachine >> = aVM [
 
 { #category : 'comparing' }
 PhLVirtualMachine >> > aPhLVirtualMachine [ 
+	"A custom VM may have a name without version number: it is lower than the others"
+
 	self pharoVersion = aPhLVirtualMachine pharoVersion
 		ifTrue: [ ^ self is64bit ].
 		
-	^ self pharoVersion asNumber > aPhLVirtualMachine pharoVersion asNumber
+	^ (Number readFrom: self pharoVersion ifFail: [ 0 ])
+		> (Number readFrom: aPhLVirtualMachine pharoVersion ifFail: [ 0 ])
 ]
 
 { #category : 'querying' }
@@ -341,9 +344,8 @@ PhLVirtualMachine >> installedStamp [
 { #category : 'testing' }
 PhLVirtualMachine >> is64bit [
 	^ arch
-		ifNil: [ (self id last: 3) = 'x64' ] 
+		ifNil: [ self id endsWith: 'x64' ] 
 		ifNotNil: [ arch = '64' ]
-	
 ]
 
 { #category : 'testing' }
